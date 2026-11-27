@@ -1,0 +1,88 @@
+import Link from 'next/link';
+import FlyHero from '@/components/home/FlyHero';
+import TripStack from '@/components/home/TripStack';
+import TrailMap from '@/components/home/TrailMap';
+import Postcards from '@/components/home/Postcards';
+import Reviews from '@/components/home/Reviews';
+import Activities from '@/components/Activities';
+import { Split, StoryCard } from '@/components/ui';
+import { POSTS } from '@/lib/data';
+
+export default function Home() {
+  return (
+    <>
+      <FlyHero />
+
+      <section className="stack-sec" id="how">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <h2 className="h-l"><Split text="Pick your ride." /></h2>
+              <p className="lead rv">Ten cycling trips, from lakeside roads to high singletrack. Scroll the stack and stop at the one that fits your legs.</p>
+            </div>
+            <Link className="btn btn-ink rv" href="/trips">See all ten trips</Link>
+          </div>
+          <TripStack />
+        </div>
+      </section>
+
+      <TrailMap />
+
+      <section className="acts">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <h2 className="h-l"><Split text="Choose your ride." /></h2>
+              <p className="lead rv">Mountain biking, gravel, road and bikepacking. Eight ways into the same mountains.</p>
+            </div>
+            <Link className="btn btn-lime rv" href="/experiences">See every experience</Link>
+          </div>
+          <Activities />
+        </div>
+      </section>
+
+      <section className="cards-sec">
+        <div className="wrap">
+          <h2 className="h-l"><Split text="Notes from the road." /></h2>
+          <p className="lead rv">Drag them around. Each one came home with someone who is already planning the next ride.</p>
+          <Postcards />
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 60 }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="h-l"><Split text="Field notes." /></h2>
+            <Link className="btn btn-line rv" href="/journal">Read the journal</Link>
+          </div>
+          <div className="story-grid">{POSTS.slice(0, 3).map((p) => <StoryCard key={p.slug} p={p} />)}</div>
+        </div>
+      </section>
+
+      <section className="reviews">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <h2 className="h-l"><Split text="Sent home tired." /></h2>
+              <p className="lead rv">Notes from riders who came back dusty, happy and already looking at the next col.</p>
+            </div>
+            <Link className="btn btn-lime rv" href="/contact">Plan a ride</Link>
+          </div>
+        </div>
+        <Reviews />
+      </section>
+
+      <section className="cta">
+        <div className="cta-glow" />
+        <div className="wrap">
+          <h2 className="h-xl"><Split text="Ride this season." /></h2>
+          <p className="lead rv">Tell us when you are free and how you like to ride. We reply within a day with three trips that fit.</p>
+          <div className="btns rv">
+            <Link className="btn btn-lime" href="/contact">Plan a ride</Link>
+            <Link className="btn btn-line" href="/trips">Browse trips</Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

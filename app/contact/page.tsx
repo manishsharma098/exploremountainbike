@@ -1,0 +1,39 @@
+import { ContactForm, Faq } from '@/components/Interactive';
+import { Img, Split } from '@/components/ui';
+import { SITE } from '@/lib/data';
+
+export const metadata = { title: 'Plan a ride', description: 'Tell us how you want to ride in the Alps.' };
+
+export default function Contact() {
+  return (
+    <>
+      <section className="contact">
+        <div className="wrap"><div className="contact-grid">
+          <div>
+            <h1 className="h-l"><Split text="Tell us how | you want | to ride." /></h1>
+            <p className="lead rv">A few lines are enough. We reply within a day with ride ideas, honest prices and a time to talk.</p>
+            <ContactForm />
+          </div>
+          <div className="contact-side rv">
+            <div className="im"><Img k="hero-valley" priority sizes="(max-width: 809px) 100vw, 40vw" /><span className="pill pill-sm pill-lime">Three ride ideas within a day</span></div>
+            <div className="info">
+              <div><i /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+              <div><i />We reply within a day, Monday to Saturday</div>
+              <div><i />Zurich and Interlaken, by appointment</div>
+            </div>
+          </div>
+        </div></div>
+      </section>
+      <section className="wrap">
+        <div className="faq">
+          <div>
+            <h2 className="h-l"><Split text="Questions, | answered." /></h2>
+            <p className="lead rv">The things people ask most before they book. Anything else, write to us and a planner replies within a day.</p>
+            <a className="btn btn-ink rv" href={`mailto:${SITE.email}`}>Email a planner</a>
+          </div>
+          <Faq />
+        </div>
+      </section>
+    </>
+  );
+}

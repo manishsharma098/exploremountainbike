@@ -1,0 +1,26 @@
+import Link from 'next/link';
+import { SITE, LINKS } from '@/lib/data';
+import { Arrow, Img, Split } from './ui';
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-bg"><Img k="footer" alt="Rider with a mountain bike and alpine peaks" /></div>
+      <div className="footer-main">
+        <h2 className="h-xl"><Split text="See you on the road." /></h2>
+        <div className="col">
+          <Link className="btn btn-lime btn-sm" href="/contact">Plan a ride <Arrow /></Link>
+          <a className="btn btn-glass btn-sm" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </div>
+      </div>
+      <div className="footer-bar">
+        <nav>
+          {LINKS.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
+          <Link href="/contact">Plan a ride</Link>
+          <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <span>© {SITE.year} {SITE.brand}. Rides in the Alps.</span>
+      </div>
+    </footer>
+  );
+}

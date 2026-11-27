@@ -1,0 +1,107 @@
+import Image, { type ImageProps } from 'next/image';
+import Link from 'next/link';
+import type { CSSProperties, ReactNode } from 'react';
+import { IMG, fmtPrice, dest, imgAlt, type Trip, type Guide, type Post, type Review } from '@/lib/data';
+
+export const Arrow = () => (
+  <svg className="arr arr-svg" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const Mark = () => (
+  <span className="logo-mark">
+    <svg viewBox="0 0 24 16" aria-hidden="true">
+      <path d="M1.5 13.5 8 4.5l4 5 4-6.5 6.5 10.5" fill="none" stroke="#0b1410" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  </span>
+);
+
+/* Fills its positioned parent. */
+type ImgProps = {
+  k: string;
+  alt?: string;
+  priority?: boolean;
+  sizes?: string;
+  className?: string;
+} & Omit<ImageProps, 'src' | 'alt' | 'fill'>;
+
+export const Img = ({ k, alt, priority, sizes = '100vw', className = 'cover', ...rest }: ImgProps) => (
+  <Image src={IMG(k)} alt={alt ?? imgAlt(k)} fill sizes={sizes} quality={80} priority={priority} className={className} {...rest} />
+);
+
+/* Masked word-by-word heading reveal. Use "|" for a line break. */
+export const Split = ({ text }: { text: string }) => (
+  <span data-split="">
+    {text.split('|').map((line, li) => (
+      <span key={li}>
+        {li > 0 && <br />}
+        {line.trim().split(/\s+/).map((w, wi) => (
+          <span key={wi}>
+            {wi > 0 && ' '}
+            <span className="split-line" style={{ display: 'inline-block' }}><span>{w}</span></span>
+          </span>
+        ))}
+      </span>
+    ))}
+  </span>
+);
+
+export const TripCard = ({ t }: { t: Trip }) => {
+  const d = dest(t.dest)!;
+  return (
+    <Link className="tcard rv" href={`/trips/${t.slug}`}>
+      <div className="im">
+        <Img k={t.img} sizes="(max-width: 809px) 100vw, 50vw" />
+        <div className="pills">
+          <span className="pill pill-sm pill-lime">{t.activity}</span>
+          <span className="pill pill-sm pill-glass">{t.days} days</span>
+          <span className="pill pill-sm pill-glass">{t.level}</span>
+        </div>
+      </div>
+      <div className="row">
+        <div><div className="h-s">{t.name}</div><div className="loc">{d.name} · {d.country}</div></div>
+        <span className="price-tag"><small>from</small> {fmtPrice(t.price)}</span>
+      </div>
+    </Link>
+  );
+};
+
+export const StoryCard = ({ p, excerpt }: { p: Post; excerpt?: boolean }) => (
+  <Link className="story rv" href={`/journal/${p.slug}`}>
+    <div className="im"><Img k={p.img} sizes="(max-width: 809px) 100vw, 33vw" /><span className="pill pill-white">{p.cat}</span></div>
+    <div className="h-s">{p.title}</div>
+    {excerpt && <p>{p.excerpt}</p>}
+  </Link>
+);
+
+export const GuideCard = ({ g }: { g: Guide }) => {
+  const d = dest(g.dest)!;
+  return (
+    <div className="guide rv">
+      <div className="im"><Img k={g.img} sizes="(max-width: 809px) 100vw, 25vw" /><span className="pill pill-sm pill-white">{g.years} years guiding</span></div>
+      <b>{g.name}</b>
+      <div className="role">{g.role} · {d.name}</div>
+      <p>{g.bio}</p>
+    </div>
+  );
+};
+
+export const Who = ({ r }: { r: Review }) => (
+  <div className="who">
+    <span className="av"><Img k={r.img} sizes="40px" /></span>
+    <div><b>{r.who}</b><span>{r.city} · {r.trip}</span></div>
+  </div>
+);
+
+export const Thrill = ({ n }: { n: number }) => (
+  <span className="thrill">Thrill <i>{[1, 2, 3, 4, 5].map((i) => <b key={i} className={i <= n ? 'lit' : ''} />)}</i></span>
+);
+
+/* Full-bleed hero used by trips, trip, post and destination pages. */
+export const PageHero = ({ k, children, style }: { k: string; children: ReactNode; style?: CSSProperties }) => (
+  <section className="phero" style={style}>
+    <div className="bg"><Img k={k} priority /></div>
+    <div className="wrap">{children}</div>
+  </section>
+);
