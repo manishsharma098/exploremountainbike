@@ -9,19 +9,33 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     if (reduceMotion()) return;
-    // Defer Lenis so first paint / LCP are not blocked by smooth-scroll setup.
+    // Start Lenis only after the loader — avoids a second RAF loop during LCP/TBT window.
     let lenis: Lenis | null = null;
     let tick: ((t: number) => void) | null = null;
-    const id = window.setTimeout(() => {
+    let idle = 0;
+    const start = () => {
       lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
       window.__lenis = lenis;
       lenis.on('scroll', ScrollTrigger.update);
       tick = (t: number) => lenis!.raf(t * 1000);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
-    }, 1200);
+    };
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idle = window.requestIdleCallback(start, { timeout: 900 });
+      } else {
+        idle = window.setTimeout(start, 200) as unknown as number;
+      }
+    };
+    if (window.__loaderDone) schedule();
+    else window.addEventListener('loader:done', schedule, { once: true });
+    const safety = window.setTimeout(schedule, 2500);
     return () => {
-      window.clearTimeout(id);
+      window.removeEventListener('loader:done', schedule);
+      window.clearTimeout(safety);
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
       window.__lenis = null;

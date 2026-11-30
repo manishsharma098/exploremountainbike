@@ -30,8 +30,8 @@ export type SceneData = {
 export function analyse(img: HTMLImageElement): SceneData {
   const w = img.naturalWidth, h = img.naturalHeight;
 
-  // 1. edge map on a softened 640px copy
-  const AW = 640, AH = Math.round((AW * h) / w);
+  // 1. edge map on a small softened copy (keep light — runs on main thread)
+  const AW = 280, AH = Math.round((AW * h) / w);
   const a = canvas(AW, AH).getContext('2d', { willReadFrequently: true })!;
   a.filter = 'blur(1.2px)';
   a.drawImage(img, 0, 0, AW, AH);
@@ -68,7 +68,7 @@ export function analyse(img: HTMLImageElement): SceneData {
   const small = canvas(AW, AH), sc = small.getContext('2d')!, sd = sc.createImageData(AW, AH);
   for (let i = 0; i < sky.length; i++) { const v = sky[i] ? 255 : 0; sd.data[i * 4] = sd.data[i * 4 + 1] = sd.data[i * 4 + 2] = v; sd.data[i * 4 + 3] = 255; }
   sc.putImageData(sd, 0, 0);
-  const MW = 1024, MH = Math.round((MW * h) / w);
+  const MW = 512, MH = Math.round((MW * h) / w);
   const mask = canvas(MW, MH), mc = mask.getContext('2d')!;
   mc.fillStyle = '#000'; mc.fillRect(0, 0, MW, MH);
   mc.filter = 'blur(0.6px)'; mc.drawImage(small, 0, 0, MW, MH);

@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import Activities from '@/components/Activities';
+import LazyMount from '@/components/LazyMount';
 import { Arrow, Split, StoryCard } from '@/components/ui';
 import { POSTS } from '@/lib/data';
 
@@ -12,6 +12,7 @@ const TripStack = dynamic(() => import('@/components/home/TripStack'), { ssr: fa
 const TrailMap = dynamic(() => import('@/components/home/TrailMap'), { ssr: false });
 const Postcards = dynamic(() => import('@/components/home/Postcards'), { ssr: false });
 const Reviews = dynamic(() => import('@/components/home/Reviews'), { ssr: false });
+const Activities = dynamic(() => import('@/components/Activities'), { ssr: false });
 
 export default function Home() {
   return (
@@ -27,11 +28,15 @@ export default function Home() {
             </div>
             <Link className="btn btn-ink rv" href="/trips">See all ten trips</Link>
           </div>
-          <TripStack />
+          <LazyMount minHeight={720}>
+            <TripStack />
+          </LazyMount>
         </div>
       </section>
 
-      <TrailMap />
+      <LazyMount minHeight={900} rootMargin="600px 0px">
+        <TrailMap />
+      </LazyMount>
 
       <section className="acts">
         <div className="wrap">
@@ -42,7 +47,9 @@ export default function Home() {
             </div>
             <Link className="btn btn-lime rv" href="/experiences">See every experience</Link>
           </div>
-          <Activities />
+          <LazyMount minHeight={480}>
+            <Activities />
+          </LazyMount>
         </div>
       </section>
 
@@ -50,7 +57,9 @@ export default function Home() {
         <div className="wrap">
           <h2 className="h-l"><Split text="Notes from the road." /></h2>
           <p className="lead rv">Drag them around. Each one came home with someone who is already planning the next ride.</p>
-          <Postcards />
+          <LazyMount minHeight={360}>
+            <Postcards />
+          </LazyMount>
         </div>
       </section>
 
@@ -74,7 +83,9 @@ export default function Home() {
             <Link className="btn btn-lime rv" href="/contact">Plan a ride</Link>
           </div>
         </div>
-        <Reviews />
+        <LazyMount minHeight={320}>
+          <Reviews />
+        </LazyMount>
       </section>
 
       <section className="cta">

@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, reduceMotion } from '@/lib/gsap';
 import { SITE } from '@/lib/data';
-import { HERO_PHOTOS, heroSrc, loaderSrc, pickHeroStart, setHeroStart, type HeroPhoto } from '@/lib/heroStart';
+import { HERO_PHOTOS, loaderSrc, pickHeroStart, setHeroStart, type HeroPhoto } from '@/lib/heroStart';
 import { Mark } from './ui';
 
 const finish = () => {
@@ -61,7 +61,7 @@ export default function Preloader() {
         return;
       }
       show(k + 1);
-    }, 180);
+    }, 160);
 
     const o = { v: 0 };
     let shown = 0;
@@ -73,15 +73,16 @@ export default function Preloader() {
         setGone(true);
       },
     })
-      .from('.loader-stage', { scale: 0.72, opacity: 0, duration: 0.4, ease: 'expo.out' })
-      .from('.loader-count', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
+      .from('.loader-stage', { scale: 0.85, opacity: 0, duration: 0.28, ease: 'expo.out' })
+      .from('.loader-count', { opacity: 0, duration: 0.22, ease: 'power2.out' }, 0)
       .to(o, {
         v: 100,
-        duration: 1.15,
+        duration: 0.85,
         ease: 'none',
         onUpdate: () => {
           const n = Math.min(100, Math.floor(o.v));
-          if (n > shown) {
+          // update every ~3% to cut main-thread DOM thrash
+          if (n >= shown + 3 || n === 100) {
             shown = n;
             if (num) num.textContent = String(n);
           }
@@ -94,12 +95,12 @@ export default function Preloader() {
           show(last);
           setHeroStart(end);
         },
-      }, 0.04)
-      .to('.loader-count, .loader-bar, .loader-top', { opacity: 0, duration: 0.22 })
+      }, 0.02)
+      .to('.loader-count, .loader-bar, .loader-top', { opacity: 0, duration: 0.18 })
       .add(() => { show(last); setHeroStart(end); })
-      .to('.loader-stage', { width: innerWidth, height: innerHeight, borderRadius: 0, duration: 0.6, ease: 'expo.inOut' }, '<')
-      .add(() => { show(last); setHeroStart(end); finish(); }, '-=0.28')
-      .to(L, { opacity: 0, duration: 0.28 });
+      .to('.loader-stage', { width: innerWidth, height: innerHeight, borderRadius: 0, duration: 0.48, ease: 'expo.inOut' }, '<')
+      .add(() => { show(last); setHeroStart(end); finish(); }, '-=0.22')
+      .to(L, { opacity: 0, duration: 0.22 });
 
     return () => clearInterval(cyc);
   }, { scope: ref, dependencies: [sequence] });
@@ -113,22 +114,19 @@ export default function Preloader() {
         <span className="loader-tag">{SITE.tagline}</span>
       </div>
       <div className="loader-stage">
-        {sequence.map((photo, i) => {
-          const isLast = i === sequence.length - 1;
-          return (
-            <img
-              key={`${photo}-${i}`}
-              src={isLast ? heroSrc(photo) : loaderSrc(photo)}
-              alt=""
-              data-photo={photo}
-              width={isLast ? 1600 : 300}
-              height={isLast ? 1066 : 400}
-              decoding="async"
-              fetchPriority={isLast || i === 0 ? 'high' : 'low'}
-              className={i ? '' : 'on'}
-            />
-          );
-        })}
+        {sequence.map((photo, i) => (
+          <img
+            key={`${photo}-${i}`}
+            src={loaderSrc(photo)}
+            alt=""
+            data-photo={photo}
+            width={420}
+            height={280}
+            decoding="async"
+            fetchPriority={i === 0 ? 'high' : 'low'}
+            className={i ? '' : 'on'}
+          />
+        ))}
       </div>
       <div className="loader-count" aria-hidden="true"><span>0</span><sup>%</sup></div>
       <div className="loader-bar"><i /></div>
