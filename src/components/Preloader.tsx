@@ -10,22 +10,28 @@ const finish = () => {
   window.dispatchEvent(new Event('loader:done'));
 };
 
+/** Stable order for SSR + hydration (no Math.random during render). */
+const sequenceFor = (end: HeroPhoto) => {
+  const others = HERO_PHOTOS.filter((p) => p !== end);
+  return [...others, end];
+};
+
 export default function Preloader() {
   const ref = useRef<HTMLDivElement>(null);
   const [gone, setGone] = useState(false);
   const endRef = useRef<HeroPhoto>(HERO_PHOTOS[0]);
 
-  const [endPhoto] = useState(() => {
+  // Pick once on the client after mount would flash; instead pick in useState but
+  // only randomize on the client via a layout-stable default for the first paint.
+  const [endPhoto] = useState<HeroPhoto>(() => {
+    if (typeof window === 'undefined') return HERO_PHOTOS[0];
     const end = pickHeroStart();
     endRef.current = end;
     setHeroStart(end);
     return end;
   });
 
-  const [sequence] = useState(() => {
-    const others = HERO_PHOTOS.filter((p) => p !== endPhoto).sort(() => Math.random() - 0.5);
-    return [...others, endPhoto];
-  });
+  const [sequence] = useState(() => sequenceFor(endPhoto));
 
   useGSAP(() => {
     const end = endRef.current;
@@ -66,6 +72,7 @@ export default function Preloader() {
     const o = { v: 0 };
     let shown = 0;
 
+    // Never fade the stage to 0 at t=0 — that blanks the only FCP content under the overlay.
     gsap.timeline({
       onComplete: () => {
         document.body.classList.remove('loading');
@@ -73,15 +80,13 @@ export default function Preloader() {
         setGone(true);
       },
     })
-      .from('.loader-stage', { scale: 0.85, opacity: 0, duration: 0.28, ease: 'expo.out' })
-      .from('.loader-count', { opacity: 0, duration: 0.22, ease: 'power2.out' }, 0)
+      .from('.loader-stage', { scale: 0.92, duration: 0.28, ease: 'expo.out' })
       .to(o, {
         v: 100,
-        duration: 0.85,
+        duration: 0.75,
         ease: 'none',
         onUpdate: () => {
           const n = Math.min(100, Math.floor(o.v));
-          // update every ~3% to cut main-thread DOM thrash
           if (n >= shown + 3 || n === 100) {
             shown = n;
             if (num) num.textContent = String(n);
@@ -95,12 +100,12 @@ export default function Preloader() {
           show(last);
           setHeroStart(end);
         },
-      }, 0.02)
-      .to('.loader-count, .loader-bar, .loader-top', { opacity: 0, duration: 0.18 })
+      }, 0)
+      .to('.loader-count, .loader-bar, .loader-top', { opacity: 0, duration: 0.16 })
       .add(() => { show(last); setHeroStart(end); })
-      .to('.loader-stage', { width: innerWidth, height: innerHeight, borderRadius: 0, duration: 0.48, ease: 'expo.inOut' }, '<')
-      .add(() => { show(last); setHeroStart(end); finish(); }, '-=0.22')
-      .to(L, { opacity: 0, duration: 0.22 });
+      .to('.loader-stage', { width: innerWidth, height: innerHeight, borderRadius: 0, duration: 0.42, ease: 'expo.inOut' }, '<')
+      .add(() => { show(last); setHeroStart(end); finish(); }, '-=0.2')
+      .to(L, { opacity: 0, duration: 0.2 });
 
     return () => clearInterval(cyc);
   }, { scope: ref, dependencies: [sequence] });
@@ -116,7 +121,7 @@ export default function Preloader() {
       <div className="loader-stage">
         {sequence.map((photo, i) => (
           <img
-            key={`${photo}-${i}`}
+            key={photo}
             src={loaderSrc(photo)}
             alt=""
             data-photo={photo}
