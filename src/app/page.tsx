@@ -1,6 +1,5 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import LazyMount from '@/components/LazyMount';
 import { Arrow, Split, StoryCard } from '@/components/ui';
 import { POSTS } from '@/lib/data';
 
@@ -28,15 +27,11 @@ export default function Home() {
             </div>
             <Link className="btn btn-ink rv" href="/trips">See all ten trips</Link>
           </div>
-          <LazyMount minHeight={720}>
-            <TripStack />
-          </LazyMount>
+          <TripStack />
         </div>
       </section>
 
-      <LazyMount minHeight={900} rootMargin="600px 0px">
-        <TrailMap />
-      </LazyMount>
+      <TrailMap />
 
       <section className="acts">
         <div className="wrap">
@@ -47,9 +42,7 @@ export default function Home() {
             </div>
             <Link className="btn btn-lime rv" href="/experiences">See every experience</Link>
           </div>
-          <LazyMount minHeight={480}>
-            <Activities />
-          </LazyMount>
+          <Activities />
         </div>
       </section>
 
@@ -57,9 +50,7 @@ export default function Home() {
         <div className="wrap">
           <h2 className="h-l"><Split text="Notes from the road." /></h2>
           <p className="lead rv">Drag them around. Each one came home with someone who is already planning the next ride.</p>
-          <LazyMount minHeight={360}>
-            <Postcards />
-          </LazyMount>
+          <Postcards />
         </div>
       </section>
 
@@ -83,9 +74,7 @@ export default function Home() {
             <Link className="btn btn-lime rv" href="/contact">Plan a ride</Link>
           </div>
         </div>
-        <LazyMount minHeight={320}>
-          <Reviews />
-        </LazyMount>
+        <Reviews />
       </section>
 
       <section className="cta">

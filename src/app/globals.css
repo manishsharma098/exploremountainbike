@@ -118,11 +118,8 @@ html.loader-seen .loader { display: none !important; }
 body.loading { overflow: hidden; }
 
 /* ===== Reveal ===== */
-/* Visible by default so Lighthouse gets FCP without waiting for JS; PageFx still animates. */
+/* Stay visible by default — PageFx animates on scroll without leaving late-mounted blocks invisible. */
 .rv { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .rv { opacity: 0; transform: translateY(24px); }
-}
 .split-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .split-line > span { display: inline-block; will-change: transform; }
 
