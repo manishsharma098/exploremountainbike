@@ -1,7 +1,8 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ACTIVITIES, IMG } from '@/lib/data';
+import { ACTIVITIES, IMG, imgAlt } from '@/lib/data';
 
 /* Framer Activities: thumb sits left of the name on hover / when open. Click expands info in place. */
 export default function Activities() {
@@ -21,7 +22,7 @@ export default function Activities() {
             >
               <div className="act-name">
                 <div className="act-thumb">
-                  <img src={IMG(a.img)} alt="" width={168} height={112} decoding="async" />
+                  <Image src={IMG(a.img)} alt="" width={168} height={112} sizes="168px" quality={55} />
                 </div>
                 <div className="h-m">{a.name}</div>
               </div>
@@ -36,7 +37,7 @@ export default function Activities() {
             <div className={`act-panel${isOpen ? ' on' : ''}`} aria-hidden={!isOpen}>
               <div className="act-panel-in">
                 <div className="act-panel-im">
-                  <img src={IMG(a.img)} alt="" decoding="async" />
+                  <Image src={IMG(a.img)} alt={imgAlt(a.img)} fill sizes="(max-width: 809px) 100vw, 360px" quality={62} className="cover" />
                 </div>
                 <div className="act-panel-tx">
                   <b>{a.name}</b>

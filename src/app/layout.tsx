@@ -1,11 +1,28 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import dynamic from 'next/dynamic';
+import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Preloader from '@/components/Preloader';
-import SmoothScroll from '@/components/SmoothScroll';
-import PageFx from '@/components/PageFx';
+
+const SmoothScroll = dynamic(() => import('@/components/SmoothScroll'), { ssr: false });
+const PageFx = dynamic(() => import('@/components/PageFx'), { ssr: false });
+
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const body = Hanken_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-body',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: { default: 'Explore — Mountain biking and cycling adventures', template: '%s — Explore' },
@@ -16,13 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
-      </head>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <SmoothScroll />
         <Preloader />

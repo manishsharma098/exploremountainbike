@@ -26,8 +26,17 @@ type ImgProps = {
   className?: string;
 } & Omit<ImageProps, 'src' | 'alt' | 'fill'>;
 
-export const Img = ({ k, alt, priority, sizes = '100vw', className = 'cover', ...rest }: ImgProps) => (
-  <Image src={IMG(k)} alt={alt ?? imgAlt(k)} fill sizes={sizes} quality={72} priority={priority} className={className} {...rest} />
+export const Img = ({ k, alt, priority, sizes = '100vw', className = 'cover', quality, ...rest }: ImgProps) => (
+  <Image
+    src={IMG(k)}
+    alt={alt ?? imgAlt(k)}
+    fill
+    sizes={sizes}
+    quality={quality ?? (priority ? 70 : 62)}
+    priority={priority}
+    className={className}
+    {...rest}
+  />
 );
 
 /* Masked word-by-word heading reveal. Use "|" for a line break. */
@@ -101,7 +110,7 @@ export const Thrill = ({ n }: { n: number }) => (
 /* Full-bleed hero used by trips, trip, post and destination pages. */
 export const PageHero = ({ k, children, style }: { k: string; children: ReactNode; style?: CSSProperties }) => (
   <section className="phero" style={style}>
-    <div className="bg"><Img k={k} priority /></div>
+    <div className="bg"><Img k={k} priority sizes="100vw" quality={68} /></div>
     <div className="wrap">{children}</div>
   </section>
 );

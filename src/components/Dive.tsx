@@ -1,16 +1,22 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useMemo } from 'react';
 import { gsap, ScrollTrigger, useGSAP, onLoaderDone } from '@/lib/gsap';
 import { TRIPS, fmtPrice, byId, type Trip } from '@/lib/data';
+import { heroSrc } from '@/lib/heroStart';
 import { Arrow, Img } from './ui';
 
 const PICKS = ['jungfrau-downhill', 'lauterbrunnen-singletrack', 'dolomites-sella'].map((s) => byId(TRIPS, 'slug', s)).filter((t): t is Trip => !!t);
 
+/* Dive layers — high alpine start → valley descent (from /public/images). */
+const DIVE_TOP = 'kay-liedl-ZlJ6qFInqQE-unsplash';
+const DIVE_UNDER = 'greg-rosenke-8F47XWiUPrQ-unsplash';
+
 // seeded random so server and client render the same lines/bubbles
 const rng = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
-/* Experiences hero: scroll leaps off the cliff and dives underwater while a depth gauge counts down. */
+/* Experiences hero: scroll leaps off the cliff and dives underwater. */
 export default function Dive() {
   const ref = useRef<HTMLElement>(null);
   const { lines, bubbles } = useMemo(() => {
@@ -26,8 +32,6 @@ export default function Dive() {
   useGSAP(() => {
     const root = ref.current;
     if (!root) return;
-    const num = root.querySelector('.depth .num span'), fill = root.querySelector('.depth .track i');
-    const o = { d: 1860 };
     gsap.set('.dive-copy', { y: 40 });
     const tl = gsap.timeline({ defaults: { ease: 'none' } })
       .to('.dive-cta', { opacity: 0, duration: 0.1 }, 0)
@@ -39,8 +43,6 @@ export default function Dive() {
       .fromTo('.dive-under img', { scale: 1.6 }, { scale: 1, duration: 1.1 }, 0.75)
       .to('.speed', { opacity: 0, duration: 0.3 }, 0.9)
       .to('.bubbles', { opacity: 1, duration: 0.3 }, 0.95)
-      .to(o, { d: 640, duration: 1.85, onUpdate: () => { if (num) num.textContent = Math.round(o.d).toLocaleString('en-US'); } }, 0)
-      .fromTo(fill, { height: '0%' }, { height: '100%', duration: 1.85 }, 0)
       .to('.dive-copy', { opacity: 1, y: 0, duration: 0.3 }, 1.4)
       .fromTo('.dive-cards', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 1.5)
       .to({}, { duration: 0.3 });
@@ -51,17 +53,20 @@ export default function Dive() {
   return (
     <section className="dive" ref={ref}>
       <div className="dive-pin">
-        <div className="dive-layer dive-under" style={{ opacity: 0 }}><Img k="dive-under" priority alt="Forest singletrack at the bottom of a descent" className="" /></div>
+        <div className="dive-layer dive-under" style={{ opacity: 0 }}>
+          <Image src={heroSrc(DIVE_UNDER)} alt="Riders descending a dusty alpine trail into the valley" fill sizes="100vw" quality={68} priority className="cover" />
+        </div>
         <div className="bubbles">
           {bubbles.map((b, i) => <span key={i} style={{ left: `${b.l}%`, top: `${b.t}%`, width: b.s, height: b.s, animationDuration: `${b.d}s`, animationDelay: `-${b.dl}s` }} />)}
         </div>
-        <div className="dive-layer dive-top"><Img k="dive-top" priority alt="Mountain biker on a high alpine trail" className="" /></div>
+        <div className="dive-layer dive-top">
+          <Image src={heroSrc(DIVE_TOP)} alt="Mountain biker on a high alpine ridge" fill sizes="100vw" quality={68} priority className="cover" />
+        </div>
         <svg className="speed" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">
           {lines.map((l, i) => <line key={i} x1={l.x1.toFixed(1)} y1={l.y1.toFixed(1)} x2={l.x2.toFixed(1)} y2={l.y2.toFixed(1)} stroke={`rgba(255,255,255,${l.o.toFixed(2)})`} strokeWidth={l.w.toFixed(2)} />)}
         </svg>
         <h1 className="dive-title">Drop in.</h1>
         <div className="dive-cta"><i>↓</i>Scroll the descent</div>
-        <div className="depth"><div className="track"><i /></div><div className="num"><span>1,860</span><small>m</small></div></div>
         <div className="dive-copy">
           <h2 className="h-xl">The trail opens.</h2>
           <p>High singletrack, gravel lanes and road cols in the Alps and the Dolomites. Trips that start where the tarmac thins out.</p>
