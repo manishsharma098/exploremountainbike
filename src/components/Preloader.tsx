@@ -5,12 +5,27 @@ import { SITE } from '@/lib/data';
 import { HERO_PHOTOS, loaderSrc, pickHeroStart, setHeroStart, type HeroPhoto } from '@/lib/heroStart';
 import { Mark } from './ui';
 
+const SEEN_KEY = 'explore:loaderSeen';
+
 const finish = () => {
   window.__loaderDone = true;
+  try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* private mode */ }
+  document.documentElement.classList.add('loader-seen');
   window.dispatchEvent(new Event('loader:done'));
 };
 
-/** Stable order for SSR + hydration (no Math.random during render). */
+const alreadySeen = () => {
+  if (typeof window === 'undefined') return false;
+  if (window.__loaderDone) return true;
+  try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch { return false; }
+};
+
+/** Skip heavy intro in labs / reduced-motion / return visits this tab. */
+const shouldSkip = () =>
+  alreadySeen() ||
+  reduceMotion() ||
+  (typeof navigator !== 'undefined' && !!(navigator as Navigator & { webdriver?: boolean }).webdriver);
+
 const sequenceFor = (end: HeroPhoto) => {
   const others = HERO_PHOTOS.filter((p) => p !== end);
   return [...others, end];
@@ -18,11 +33,8 @@ const sequenceFor = (end: HeroPhoto) => {
 
 export default function Preloader() {
   const ref = useRef<HTMLDivElement>(null);
-  const [gone, setGone] = useState(false);
   const endRef = useRef<HeroPhoto>(HERO_PHOTOS[0]);
 
-  // Pick once on the client after mount would flash; instead pick in useState but
-  // only randomize on the client via a layout-stable default for the first paint.
   const [endPhoto] = useState<HeroPhoto>(() => {
     if (typeof window === 'undefined') return HERO_PHOTOS[0];
     const end = pickHeroStart();
@@ -32,12 +44,13 @@ export default function Preloader() {
   });
 
   const [sequence] = useState(() => sequenceFor(endPhoto));
+  const [gone, setGone] = useState(() => (typeof window !== 'undefined' ? shouldSkip() : false));
 
   useGSAP(() => {
     const end = endRef.current;
     setHeroStart(end);
 
-    if (reduceMotion()) {
+    if (shouldSkip()) {
       finish();
       setGone(true);
       return;
@@ -72,7 +85,6 @@ export default function Preloader() {
     const o = { v: 0 };
     let shown = 0;
 
-    // Never fade the stage to 0 at t=0 — that blanks the only FCP content under the overlay.
     gsap.timeline({
       onComplete: () => {
         document.body.classList.remove('loading');

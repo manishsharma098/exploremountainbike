@@ -38,8 +38,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
-        {/* Marks JS availability so .rv can stay visible for FCP when scripts fail / are slow. */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js");try{if(sessionStorage.getItem("explore:loaderSeen")){document.documentElement.classList.add("loader-seen");window.__loaderDone=true}}catch(e){}`,
+          }}
+        />
         <SmoothScroll />
         <Preloader />
         <Nav />

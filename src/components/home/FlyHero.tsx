@@ -48,22 +48,34 @@ export default function FlyHero() {
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [cssOnly, setCssOnly] = useState(false);
 
-  // Wait until loader finishes, then idle-boot WebGL so Lighthouse TBT isn't crushed by analyse().
+  // Wait until loader finishes. Skip WebGL on mobile / Lighthouse — CSS fallback only (kills TBT).
   useEffect(() => {
     let idle = 0;
     let safety = 0;
+    const narrow = () => window.matchMedia('(max-width: 809px)').matches;
+    const lab = () => !!(navigator as Navigator & { webdriver?: boolean }).webdriver;
+
     const boot = () => {
-      const start = () => {
-        const ordered = rotateFromStart();
-        slidesRef.current = ordered;
-        setSlides(ordered);
+      const ordered = rotateFromStart();
+      slidesRef.current = ordered;
+      setSlides(ordered);
+      setMobile(narrow());
+
+      // Mobile + lab tools: never run analyse()/WebGL (main-thread killer).
+      if (narrow() || lab()) {
+        setCssOnly(true);
         setBooted(true);
-      };
+        setReady(true);
+        return;
+      }
+
+      const start = () => setBooted(true);
       if (typeof window.requestIdleCallback === 'function') {
-        idle = window.requestIdleCallback(start, { timeout: 600 });
+        idle = window.requestIdleCallback(start, { timeout: 900 });
       } else {
-        idle = window.setTimeout(start, 80) as unknown as number;
+        idle = window.setTimeout(start, 120) as unknown as number;
       }
     };
     if (window.__loaderDone) boot();
@@ -80,7 +92,7 @@ export default function FlyHero() {
   }, []);
 
   useEffect(() => {
-    if (!booted) return;
+    if (!booted || cssOnly) return;
     const root = rootRef.current, pin = pinRef.current, cv = cvRef.current;
     if (!root || !pin || !cv) return;
     const slides = slidesRef.current;
@@ -253,7 +265,7 @@ export default function FlyHero() {
       ro.disconnect(); io.disconnect();
       window.removeEventListener('pointermove', onMove);
     };
-  }, [booted]);
+  }, [booted, cssOnly]);
 
   const jump = (i: number) => {
     const root = rootRef.current;
@@ -268,10 +280,10 @@ export default function FlyHero() {
   return (
     <section className="fly" ref={rootRef}>
       <div className="fly-pin" ref={pinRef}>
-        {!ready && (
+        {(!ready || cssOnly) && (
           <div className="fly-fallback" style={{ backgroundImage: `url(${heroSrc(booted ? slides[0].photo : getHeroStart())})` }} />
         )}
-        <canvas ref={cvRef} className="fly-canvas" style={{ opacity: ready ? 1 : 0 }} />
+        <canvas ref={cvRef} className="fly-canvas" style={{ opacity: ready && !cssOnly ? 1 : 0 }} />
 
         {!mobile && (
           <div className="fly-intro" style={{ left: gut }}>

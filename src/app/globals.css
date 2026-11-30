@@ -103,6 +103,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ===== Preloader ===== */
 .loader { position: fixed; inset: 0; z-index: 1000; background: var(--ink); color: var(--chalk); }
+html.loader-seen .loader { display: none !important; }
 .loader-top { position: absolute; top: 24px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; }
 .loader-top .logo { background: none; backdrop-filter: none; padding: 0; height: auto; gap: 8px; font-size: 18px; }
 .loader-top .logo-mark { width: 26px; height: 26px; } .loader-top .logo-mark svg { width: 16px; }
