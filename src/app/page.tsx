@@ -5,7 +5,7 @@ import TrailMap from '@/components/home/TrailMap';
 import Postcards from '@/components/home/Postcards';
 import Reviews from '@/components/home/Reviews';
 import Activities from '@/components/Activities';
-import { Split, StoryCard } from '@/components/ui';
+import { Arrow, Split, StoryCard } from '@/components/ui';
 import { POSTS } from '@/lib/data';
 
 export default function Home() {
@@ -49,13 +49,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec" style={{ paddingTop: 60 }}>
+      <section className="sec field-notes">
         <div className="wrap">
           <div className="sec-head">
             <h2 className="h-l"><Split text="Field notes." /></h2>
             <Link className="btn btn-line rv" href="/journal">Read the journal</Link>
           </div>
-          <div className="story-grid">{POSTS.slice(0, 3).map((p) => <StoryCard key={p.slug} p={p} />)}</div>
+          <div className="story-grid">{POSTS.slice(0, 3).map((p) => <StoryCard key={p.slug} p={p} excerpt />)}</div>
         </div>
       </section>
 
@@ -78,8 +78,8 @@ export default function Home() {
           <h2 className="h-xl"><Split text="Ride this season." /></h2>
           <p className="lead rv">Tell us when you are free and how you like to ride. We reply within a day with three trips that fit.</p>
           <div className="btns rv">
-            <Link className="btn btn-lime" href="/contact">Plan a ride</Link>
-            <Link className="btn btn-line" href="/trips">Browse trips</Link>
+            <Link className="btn btn-lime" href="/contact">Plan a ride <Arrow /></Link>
+            <Link className="btn btn-ghost" href="/trips">Browse trips <Arrow /></Link>
           </div>
         </div>
       </section>

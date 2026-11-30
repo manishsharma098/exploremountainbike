@@ -27,7 +27,7 @@ type ImgProps = {
 } & Omit<ImageProps, 'src' | 'alt' | 'fill'>;
 
 export const Img = ({ k, alt, priority, sizes = '100vw', className = 'cover', ...rest }: ImgProps) => (
-  <Image src={IMG(k)} alt={alt ?? imgAlt(k)} fill sizes={sizes} quality={80} priority={priority} className={className} {...rest} />
+  <Image src={IMG(k)} alt={alt ?? imgAlt(k)} fill sizes={sizes} quality={72} priority={priority} className={className} {...rest} />
 );
 
 /* Masked word-by-word heading reveal. Use "|" for a line break. */
