@@ -9,9 +9,9 @@ import { Arrow, Img } from './ui';
 
 const PICKS = ['jungfrau-downhill', 'lauterbrunnen-singletrack', 'dolomites-sella'].map((s) => byId(TRIPS, 'slug', s)).filter((t): t is Trip => !!t);
 
-/* Dive layers — high alpine start → valley descent (from /public/images). */
-const DIVE_TOP = 'kay-liedl-ZlJ6qFInqQE-unsplash';
-const DIVE_UNDER = 'greg-rosenke-8F47XWiUPrQ-unsplash';
+/* Dive layers — high alpine start → forest trail (from /public/images). */
+const DIVE_TOP = 'dz2vmf907cjewzkgzxnx';
+const DIVE_UNDER = 'scviyrgei5csln0w0dya';
 
 // seeded random so server and client render the same lines/bubbles
 const rng = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };

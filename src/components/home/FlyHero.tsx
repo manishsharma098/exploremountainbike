@@ -6,12 +6,12 @@ import { analyse, clamp, createRenderer, loadImage, smooth, type SceneData } fro
 import { getHeroStart, heroSrc, heroStartIndex } from '@/lib/heroStart';
 import { goTo } from '../SmoothScroll';
 
-// Photos from /public/images — same set as the loader.
+// Photos from /public/images — the 4 hero shots.
 const SLIDES = [
-  { photo: 'john-gough-hiIa41IoVZs-unsplash', d: { hero: 'PATAGONIA' }, t: { slug: 'matterhorn-mtb', name: 'Fitz Roy Trek', place: 'El Chaltén, Argentina', days: 9, level: 'Hard', price: 4200 } },
-  { photo: 'kay-liedl-ZlJ6qFInqQE-unsplash', d: { hero: 'FAROE' }, t: { slug: 'lauterbrunnen-singletrack', name: 'Sea Stack Coast', place: 'Vágar, Faroe Islands', days: 7, level: 'Moderate', price: 2800 } },
-  { photo: 'greg-rosenke-8F47XWiUPrQ-unsplash', d: { hero: 'WADI RUM' }, t: { slug: 'lucerne-lakeside-loop', name: 'Desert by Balloon', place: 'Wadi Rum, Jordan', days: 5, level: 'Easy', price: 1900 } },
-  { photo: 'benjamin-hassel-oh14CAfw6bw-unsplash', d: { hero: 'BANFF' }, t: { slug: 'interlaken-alpine-road', name: 'Glacier Lakes by Canoe', place: 'Banff, Canada', days: 6, level: 'Easy', price: 2300 } },
+  { photo: 'dz2vmf907cjewzkgzxnx', d: { hero: 'PATAGONIA' }, t: { slug: 'matterhorn-mtb', name: 'Fitz Roy Trek', place: 'El Chaltén, Argentina', days: 9, level: 'Hard', price: 4200 } },
+  { photo: 'gmomfi44gz39qw1a2ejy', d: { hero: 'FAROE' }, t: { slug: 'lauterbrunnen-singletrack', name: 'Sea Stack Coast', place: 'Vágar, Faroe Islands', days: 7, level: 'Moderate', price: 2800 } },
+  { photo: 's2s5nlxvw2wb5ume1vfb', d: { hero: 'WADI RUM' }, t: { slug: 'lucerne-lakeside-loop', name: 'Desert by Balloon', place: 'Wadi Rum, Jordan', days: 5, level: 'Easy', price: 1900 } },
+  { photo: 'scviyrgei5csln0w0dya', d: { hero: 'BANFF' }, t: { slug: 'interlaken-alpine-road', name: 'Glacier Lakes by Canoe', place: 'Banff, Canada', days: 6, level: 'Easy', price: 2300 } },
 ];
 
 const rotateFromStart = () => {

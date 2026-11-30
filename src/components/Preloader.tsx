@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, reduceMotion } from '@/lib/gsap';
 import { SITE } from '@/lib/data';
-import { HERO_PHOTOS, loaderSrc, pickHeroStart, setHeroStart, type HeroPhoto } from '@/lib/heroStart';
+import { HERO_PHOTOS, LOADER_PHOTOS, loaderSrc, pickHeroStart, setHeroStart, type HeroPhoto } from '@/lib/heroStart';
 import { Mark } from './ui';
 
 const SEEN_KEY = 'explore:loaderSeen';
@@ -26,10 +26,8 @@ const shouldSkip = () =>
   reduceMotion() ||
   (typeof navigator !== 'undefined' && !!(navigator as Navigator & { webdriver?: boolean }).webdriver);
 
-const sequenceFor = (end: HeroPhoto) => {
-  const others = HERO_PHOTOS.filter((p) => p !== end);
-  return [...others, end];
-};
+/** Loader cycles extras, then lands on the hero start photo. */
+const sequenceFor = (end: HeroPhoto) => [...LOADER_PHOTOS, end];
 
 export default function Preloader() {
   const ref = useRef<HTMLDivElement>(null);
