@@ -1,15 +1,24 @@
-/** Hero + loader photos from /public/images */
+/** Home fly-hero slides — the 4 main shots. */
 export const HERO_PHOTOS = [
-  'john-gough-hiIa41IoVZs-unsplash',
-  'kay-liedl-ZlJ6qFInqQE-unsplash',
-  'greg-rosenke-8F47XWiUPrQ-unsplash',
-  'benjamin-hassel-oh14CAfw6bw-unsplash',
+  'dz2vmf907cjewzkgzxnx',
+  'gmomfi44gz39qw1a2ejy',
+  's2s5nlxvw2wb5ume1vfb',
+  'scviyrgei5csln0w0dya',
+] as const;
+
+/** Extra shots for the first-visit loader (ends on a HERO_PHOTOS frame). */
+export const LOADER_PHOTOS = [
+  'c8bzu3k0vrrodrn8np9s',
+  'hfzb0nzafi6ejjyboqhk',
+  'itoshnv6zahbwgoihuoy',
+  'y18ivquydgybak5de1pm',
 ] as const;
 
 export type HeroPhoto = (typeof HERO_PHOTOS)[number];
+export type LoaderPhoto = (typeof LOADER_PHOTOS)[number] | HeroPhoto;
 
-export const heroSrc = (photo: HeroPhoto | string) => `/images/${photo}.webp`;
-export const loaderSrc = (photo: HeroPhoto | string) => `/img/loader/${photo}.webp`;
+export const heroSrc = (photo: string) => `/images/${photo}.webp`;
+export const loaderSrc = (photo: string) => `/img/loader/${photo}.webp`;
 
 export const pickHeroStart = (): HeroPhoto =>
   HERO_PHOTOS[Math.floor(Math.random() * HERO_PHOTOS.length)];

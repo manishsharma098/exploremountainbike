@@ -1,6 +1,5 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import Activities from '@/components/Activities';
 import { Arrow, Split, StoryCard } from '@/components/ui';
 import { POSTS } from '@/lib/data';
 
@@ -12,6 +11,7 @@ const TripStack = dynamic(() => import('@/components/home/TripStack'), { ssr: fa
 const TrailMap = dynamic(() => import('@/components/home/TrailMap'), { ssr: false });
 const Postcards = dynamic(() => import('@/components/home/Postcards'), { ssr: false });
 const Reviews = dynamic(() => import('@/components/home/Reviews'), { ssr: false });
+const Activities = dynamic(() => import('@/components/Activities'), { ssr: false });
 
 export default function Home() {
   return (

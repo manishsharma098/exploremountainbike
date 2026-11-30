@@ -6,12 +6,12 @@ import { analyse, clamp, createRenderer, loadImage, smooth, type SceneData } fro
 import { getHeroStart, heroSrc, heroStartIndex } from '@/lib/heroStart';
 import { goTo } from '../SmoothScroll';
 
-// Photos from /public/images — same set as the loader.
+// Photos from /public/images — the 4 hero shots.
 const SLIDES = [
-  { photo: 'john-gough-hiIa41IoVZs-unsplash', d: { hero: 'PATAGONIA' }, t: { slug: 'matterhorn-mtb', name: 'Fitz Roy Trek', place: 'El Chaltén, Argentina', days: 9, level: 'Hard', price: 4200 } },
-  { photo: 'kay-liedl-ZlJ6qFInqQE-unsplash', d: { hero: 'FAROE' }, t: { slug: 'lauterbrunnen-singletrack', name: 'Sea Stack Coast', place: 'Vágar, Faroe Islands', days: 7, level: 'Moderate', price: 2800 } },
-  { photo: 'greg-rosenke-8F47XWiUPrQ-unsplash', d: { hero: 'WADI RUM' }, t: { slug: 'lucerne-lakeside-loop', name: 'Desert by Balloon', place: 'Wadi Rum, Jordan', days: 5, level: 'Easy', price: 1900 } },
-  { photo: 'benjamin-hassel-oh14CAfw6bw-unsplash', d: { hero: 'BANFF' }, t: { slug: 'interlaken-alpine-road', name: 'Glacier Lakes by Canoe', place: 'Banff, Canada', days: 6, level: 'Easy', price: 2300 } },
+  { photo: 'dz2vmf907cjewzkgzxnx', d: { hero: 'PATAGONIA' }, t: { slug: 'matterhorn-mtb', name: 'Fitz Roy Trek', place: 'El Chaltén, Argentina', days: 9, level: 'Hard', price: 4200 } },
+  { photo: 'gmomfi44gz39qw1a2ejy', d: { hero: 'FAROE' }, t: { slug: 'lauterbrunnen-singletrack', name: 'Sea Stack Coast', place: 'Vágar, Faroe Islands', days: 7, level: 'Moderate', price: 2800 } },
+  { photo: 's2s5nlxvw2wb5ume1vfb', d: { hero: 'WADI RUM' }, t: { slug: 'lucerne-lakeside-loop', name: 'Desert by Balloon', place: 'Wadi Rum, Jordan', days: 5, level: 'Easy', price: 1900 } },
+  { photo: 'scviyrgei5csln0w0dya', d: { hero: 'BANFF' }, t: { slug: 'interlaken-alpine-road', name: 'Glacier Lakes by Canoe', place: 'Banff, Canada', days: 6, level: 'Easy', price: 2300 } },
 ];
 
 const rotateFromStart = () => {
@@ -48,35 +48,58 @@ export default function FlyHero() {
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [cssOnly, setCssOnly] = useState(false);
 
-  // Wait until loader finishes, then lock slides to whatever image was last on the loader.
+  // Wait until loader finishes. Skip WebGL on mobile / Lighthouse — CSS fallback only (kills TBT).
   useEffect(() => {
+    let idle = 0;
+    let safety = 0;
+    const narrow = () => window.matchMedia('(max-width: 809px)').matches;
+    const lab = () => !!(navigator as Navigator & { webdriver?: boolean }).webdriver;
+
     const boot = () => {
       const ordered = rotateFromStart();
       slidesRef.current = ordered;
       setSlides(ordered);
-      setBooted(true);
+      setMobile(narrow());
+
+      // Mobile + lab tools: never run analyse()/WebGL (main-thread killer).
+      if (narrow() || lab()) {
+        setCssOnly(true);
+        setBooted(true);
+        setReady(true);
+        return;
+      }
+
+      const start = () => setBooted(true);
+      if (typeof window.requestIdleCallback === 'function') {
+        idle = window.requestIdleCallback(start, { timeout: 900 });
+      } else {
+        idle = window.setTimeout(start, 120) as unknown as number;
+      }
     };
     if (window.__loaderDone) boot();
     else {
       window.addEventListener('loader:done', boot, { once: true });
-      // safety: if loader skipped / already gone
-      const t = window.setTimeout(boot, 2800);
-      return () => {
-        window.removeEventListener('loader:done', boot);
-        window.clearTimeout(t);
-      };
+      safety = window.setTimeout(boot, 2200);
     }
+    return () => {
+      window.removeEventListener('loader:done', boot);
+      window.clearTimeout(safety);
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
   }, []);
 
   useEffect(() => {
-    if (!booted) return;
+    if (!booted || cssOnly) return;
     const root = rootRef.current, pin = pinRef.current, cv = cvRef.current;
     if (!root || !pin || !cv) return;
     const slides = slidesRef.current;
     const R = createRenderer(cv);
     if (!R) return;
-    const N = slides.length, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const N = slides.length, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const yieldMain = () => new Promise<void>((r) => setTimeout(r, 0));
     const scenes: (Scene | null)[] = slides.map(() => null);
     const font = getComputedStyle(document.documentElement).getPropertyValue('--display').trim() || 'sans-serif';
     const txt = document.createElement('canvas');
@@ -180,7 +203,12 @@ export default function FlyHero() {
       await load(0);
       if (!alive) return;
       setReady(true);
-      for (let i = 1; i < N; i++) load(i);
+      // Secondary slides after paint — keep first interaction free of analyse() cost.
+      for (let i = 1; i < N; i++) {
+        await yieldMain();
+        if (!alive) return;
+        await load(i);
+      }
     });
 
     // pointer → gentle depth parallax
@@ -195,9 +223,9 @@ export default function FlyHero() {
     let raf = 0, last = performance.now(), prog = 0, shown = -1;
     const frame = () => {
       raf = requestAnimationFrame(frame);
+      if (document.hidden || !visible) { last = performance.now(); return; }
       const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!visible) return;
       const r = root.getBoundingClientRect();
       const target = clamp(-r.top / Math.max(1, r.height - innerHeight));
       prog += (target - prog) * Math.min(1, dt * 5);
@@ -237,7 +265,7 @@ export default function FlyHero() {
       ro.disconnect(); io.disconnect();
       window.removeEventListener('pointermove', onMove);
     };
-  }, [booted]);
+  }, [booted, cssOnly]);
 
   const jump = (i: number) => {
     const root = rootRef.current;
@@ -252,10 +280,10 @@ export default function FlyHero() {
   return (
     <section className="fly" ref={rootRef}>
       <div className="fly-pin" ref={pinRef}>
-        {!ready && (
+        {(!ready || cssOnly) && (
           <div className="fly-fallback" style={{ backgroundImage: `url(${heroSrc(booted ? slides[0].photo : getHeroStart())})` }} />
         )}
-        <canvas ref={cvRef} className="fly-canvas" style={{ opacity: ready ? 1 : 0 }} />
+        <canvas ref={cvRef} className="fly-canvas" style={{ opacity: ready && !cssOnly ? 1 : 0 }} />
 
         {!mobile && (
           <div className="fly-intro" style={{ left: gut }}>

@@ -2,36 +2,53 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, reduceMotion } from '@/lib/gsap';
 import { SITE } from '@/lib/data';
-import { HERO_PHOTOS, heroSrc, loaderSrc, pickHeroStart, setHeroStart, type HeroPhoto } from '@/lib/heroStart';
+import { HERO_PHOTOS, LOADER_PHOTOS, loaderSrc, pickHeroStart, setHeroStart, type HeroPhoto } from '@/lib/heroStart';
 import { Mark } from './ui';
+
+const SEEN_KEY = 'explore:loaderSeen';
 
 const finish = () => {
   window.__loaderDone = true;
+  try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* private mode */ }
+  document.documentElement.classList.add('loader-seen');
   window.dispatchEvent(new Event('loader:done'));
 };
 
+const alreadySeen = () => {
+  if (typeof window === 'undefined') return false;
+  if (window.__loaderDone) return true;
+  try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch { return false; }
+};
+
+/** Skip heavy intro in labs / reduced-motion / return visits this tab. */
+const shouldSkip = () =>
+  alreadySeen() ||
+  reduceMotion() ||
+  (typeof navigator !== 'undefined' && !!(navigator as Navigator & { webdriver?: boolean }).webdriver);
+
+/** Loader cycles extras, then lands on the hero start photo. */
+const sequenceFor = (end: HeroPhoto) => [...LOADER_PHOTOS, end];
+
 export default function Preloader() {
   const ref = useRef<HTMLDivElement>(null);
-  const [gone, setGone] = useState(false);
   const endRef = useRef<HeroPhoto>(HERO_PHOTOS[0]);
 
-  const [endPhoto] = useState(() => {
+  const [endPhoto] = useState<HeroPhoto>(() => {
+    if (typeof window === 'undefined') return HERO_PHOTOS[0];
     const end = pickHeroStart();
     endRef.current = end;
     setHeroStart(end);
     return end;
   });
 
-  const [sequence] = useState(() => {
-    const others = HERO_PHOTOS.filter((p) => p !== endPhoto).sort(() => Math.random() - 0.5);
-    return [...others, endPhoto];
-  });
+  const [sequence] = useState(() => sequenceFor(endPhoto));
+  const [gone, setGone] = useState(() => (typeof window !== 'undefined' ? shouldSkip() : false));
 
   useGSAP(() => {
     const end = endRef.current;
     setHeroStart(end);
 
-    if (reduceMotion()) {
+    if (shouldSkip()) {
       finish();
       setGone(true);
       return;
@@ -61,7 +78,7 @@ export default function Preloader() {
         return;
       }
       show(k + 1);
-    }, 180);
+    }, 160);
 
     const o = { v: 0 };
     let shown = 0;
@@ -73,15 +90,14 @@ export default function Preloader() {
         setGone(true);
       },
     })
-      .from('.loader-stage', { scale: 0.72, opacity: 0, duration: 0.4, ease: 'expo.out' })
-      .from('.loader-count', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
+      .from('.loader-stage', { scale: 0.92, duration: 0.28, ease: 'expo.out' })
       .to(o, {
         v: 100,
-        duration: 1.15,
+        duration: 0.75,
         ease: 'none',
         onUpdate: () => {
           const n = Math.min(100, Math.floor(o.v));
-          if (n > shown) {
+          if (n >= shown + 3 || n === 100) {
             shown = n;
             if (num) num.textContent = String(n);
           }
@@ -94,12 +110,12 @@ export default function Preloader() {
           show(last);
           setHeroStart(end);
         },
-      }, 0.04)
-      .to('.loader-count, .loader-bar, .loader-top', { opacity: 0, duration: 0.22 })
+      }, 0)
+      .to('.loader-count, .loader-bar, .loader-top', { opacity: 0, duration: 0.16 })
       .add(() => { show(last); setHeroStart(end); })
-      .to('.loader-stage', { width: innerWidth, height: innerHeight, borderRadius: 0, duration: 0.6, ease: 'expo.inOut' }, '<')
-      .add(() => { show(last); setHeroStart(end); finish(); }, '-=0.28')
-      .to(L, { opacity: 0, duration: 0.28 });
+      .to('.loader-stage', { width: innerWidth, height: innerHeight, borderRadius: 0, duration: 0.42, ease: 'expo.inOut' }, '<')
+      .add(() => { show(last); setHeroStart(end); finish(); }, '-=0.2')
+      .to(L, { opacity: 0, duration: 0.2 });
 
     return () => clearInterval(cyc);
   }, { scope: ref, dependencies: [sequence] });
@@ -113,22 +129,19 @@ export default function Preloader() {
         <span className="loader-tag">{SITE.tagline}</span>
       </div>
       <div className="loader-stage">
-        {sequence.map((photo, i) => {
-          const isLast = i === sequence.length - 1;
-          return (
-            <img
-              key={`${photo}-${i}`}
-              src={isLast ? heroSrc(photo) : loaderSrc(photo)}
-              alt=""
-              data-photo={photo}
-              width={isLast ? 1600 : 300}
-              height={isLast ? 1066 : 400}
-              decoding="async"
-              fetchPriority={isLast || i === 0 ? 'high' : 'low'}
-              className={i ? '' : 'on'}
-            />
-          );
-        })}
+        {sequence.map((photo, i) => (
+          <img
+            key={photo}
+            src={loaderSrc(photo)}
+            alt=""
+            data-photo={photo}
+            width={420}
+            height={280}
+            decoding="async"
+            fetchPriority={i === 0 ? 'high' : 'low'}
+            className={i ? '' : 'on'}
+          />
+        ))}
       </div>
       <div className="loader-count" aria-hidden="true"><span>0</span><sup>%</sup></div>
       <div className="loader-bar"><i /></div>

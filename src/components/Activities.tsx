@@ -13,7 +13,7 @@ export default function Activities() {
       {ACTIVITIES.map((a) => {
         const isOpen = open === a.name;
         return (
-          <div className={`act-row rv${isOpen ? ' open' : ''}`} key={a.name}>
+          <div className={`act-row${isOpen ? ' open' : ''}`} key={a.name}>
             <button
               type="button"
               className="act-hit"

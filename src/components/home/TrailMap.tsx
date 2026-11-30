@@ -124,7 +124,7 @@ export default function TrailMap() {
         <svg className="trail-svg"><path className="route-bg" /><path className="route" /></svg>
         {TRAIL.map((s) => <div className="trail-stop" key={s.name}><div className="dot" /><span className="lbl">{s.name}</span></div>)}
         <div className="trail-pop">
-          <div className="im">{TRAIL.map((s, i) => <img key={s.name} src={IMG(s.img)} alt="" style={{ opacity: i ? 0 : 1 }} />)}</div>
+          <div className="im">{TRAIL.map((s, i) => <img key={s.name} src={IMG(s.img)} alt="" width={320} height={180} loading={i ? 'lazy' : 'eager'} decoding="async" style={{ opacity: i ? 0 : 1 }} />)}</div>
           <div className="tx">
             <div className="nm">{TRAIL[0].name}</div>
             <div className="pills" style={{ gap: 6 }}>
