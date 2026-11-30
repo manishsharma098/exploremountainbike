@@ -1,17 +1,23 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { IMG, fmtPrice } from '@/lib/data';
+import { fmtPrice } from '@/lib/data';
 import { analyse, clamp, createRenderer, loadImage, smooth, type SceneData } from '@/lib/flyScene';
+import { getHeroStart, heroSrc, heroStartIndex } from '@/lib/heroStart';
 import { goTo } from '../SmoothScroll';
 
-// Overlay matches the Framer Fly Through Hero dump exactly. Photos stay on current frames.
+// Photos from /public/images — same set as the loader.
 const SLIDES = [
-  { photo: 'hero-zermatt', d: { hero: 'PATAGONIA' }, t: { slug: 'fitz-roy-trek', name: 'Fitz Roy Trek', place: 'El Chaltén, Argentina', days: 9, level: 'Hard', price: 4200 } },
-  { photo: 'hero-valley', d: { hero: 'FAROE' }, t: { slug: 'sea-stack-coast', name: 'Sea Stack Coast', place: 'Vágar, Faroe Islands', days: 7, level: 'Moderate', price: 2800 } },
-  { photo: 'hero-lucerne', d: { hero: 'WADI RUM' }, t: { slug: 'desert-by-balloon', name: 'Desert by Balloon', place: 'Wadi Rum, Jordan', days: 5, level: 'Easy', price: 1900 } },
-  { photo: 'hero-lakes', d: { hero: 'BANFF' }, t: { slug: 'glacier-lakes-by-canoe', name: 'Glacier Lakes by Canoe', place: 'Banff, Canada', days: 6, level: 'Easy', price: 2300 } },
+  { photo: 'john-gough-hiIa41IoVZs-unsplash', d: { hero: 'PATAGONIA' }, t: { slug: 'matterhorn-mtb', name: 'Fitz Roy Trek', place: 'El Chaltén, Argentina', days: 9, level: 'Hard', price: 4200 } },
+  { photo: 'kay-liedl-ZlJ6qFInqQE-unsplash', d: { hero: 'FAROE' }, t: { slug: 'lauterbrunnen-singletrack', name: 'Sea Stack Coast', place: 'Vágar, Faroe Islands', days: 7, level: 'Moderate', price: 2800 } },
+  { photo: 'greg-rosenke-8F47XWiUPrQ-unsplash', d: { hero: 'WADI RUM' }, t: { slug: 'lucerne-lakeside-loop', name: 'Desert by Balloon', place: 'Wadi Rum, Jordan', days: 5, level: 'Easy', price: 1900 } },
+  { photo: 'benjamin-hassel-oh14CAfw6bw-unsplash', d: { hero: 'BANFF' }, t: { slug: 'interlaken-alpine-road', name: 'Glacier Lakes by Canoe', place: 'Banff, Canada', days: 6, level: 'Easy', price: 2300 } },
 ];
+
+const rotateFromStart = () => {
+  const i = heroStartIndex(SLIDES);
+  return i <= 0 ? SLIDES : [...SLIDES.slice(i), ...SLIDES.slice(0, i)];
+};
 
 const WORD_WIDTH = 0.68; // leave room so letters sit in open sky, not buried in peaks
 const TAIL = 0.35;       // extra scroll after the last slide
@@ -36,16 +42,42 @@ const Arrow = () => (
 
 export default function FlyHero() {
   const rootRef = useRef<HTMLElement>(null), pinRef = useRef<HTMLDivElement>(null), cvRef = useRef<HTMLCanvasElement>(null), hintRef = useRef<HTMLDivElement>(null);
+  const slidesRef = useRef(SLIDES);
+  const [slides, setSlides] = useState(SLIDES);
+  const [booted, setBooted] = useState(false);
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [mobile, setMobile] = useState(false);
+
+  // Wait until loader finishes, then lock slides to whatever image was last on the loader.
   useEffect(() => {
+    const boot = () => {
+      const ordered = rotateFromStart();
+      slidesRef.current = ordered;
+      setSlides(ordered);
+      setBooted(true);
+    };
+    if (window.__loaderDone) boot();
+    else {
+      window.addEventListener('loader:done', boot, { once: true });
+      // safety: if loader skipped / already gone
+      const t = window.setTimeout(boot, 2800);
+      return () => {
+        window.removeEventListener('loader:done', boot);
+        window.clearTimeout(t);
+      };
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!booted) return;
     const root = rootRef.current, pin = pinRef.current, cv = cvRef.current;
     if (!root || !pin || !cv) return;
+    const slides = slidesRef.current;
     const R = createRenderer(cv);
     if (!R) return;
-    const N = SLIDES.length, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const scenes: (Scene | null)[] = SLIDES.map(() => null);
+    const N = slides.length, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scenes: (Scene | null)[] = slides.map(() => null);
     const font = getComputedStyle(document.documentElement).getPropertyValue('--display').trim() || 'sans-serif';
     const txt = document.createElement('canvas');
     let W = 1, H = 1, alive = true, layout: WordLayout = { key: '', pw: 1, ph: 1, size: 100, cy: 0 };
@@ -59,7 +91,7 @@ export default function FlyHero() {
       if (layout.key === key) return layout;
       const ctx = txt.getContext('2d')!;
       setFont(ctx, 100);
-      const widest = Math.max(1, ...SLIDES.map((s) => ctx.measureText(s.d.hero).width));
+      const widest = Math.max(1, ...slides.map((s) => ctx.measureText(s.d.hero).width));
       const ar = W / H;
       // slightly smaller + higher so most of the word lives in open sky
       const size = Math.min((100 * WORD_WIDTH * pw) / widest, ph * (ar > 2 ? 0.18 : ar < 1 ? 0.17 : 0.2));
@@ -77,7 +109,7 @@ export default function FlyHero() {
       const kx = ar > ia ? 1 : ar / ia, ky = ar > ia ? ia / ar : 1;
       const ctx = txt.getContext('2d')!;
       setFont(ctx, L.size);
-      const span = Math.min(0.96, (ctx.measureText(SLIDES[i].d.hero).width / L.pw) * 1.05);
+      const span = Math.min(0.96, (ctx.measureText(slides[i].d.hero).width / L.pw) * 1.05);
       // aim skyline at the bottom of the word so ~70% of the glyph stays in sky
       const base = (L.cy + L.size * 0.38) / L.ph;
       let zoom = 1, shift = 0;
@@ -115,7 +147,7 @@ export default function FlyHero() {
       ctx.textBaseline = 'middle';
       ctx.shadowColor = 'rgba(0,0,0,.4)';
       ctx.shadowBlur = L.size * 0.22;
-      ctx.fillText(SLIDES[i].d.hero, L.pw / 2, L.cy);
+      ctx.fillText(slides[i].d.hero, L.pw / 2, L.cy);
       if (s.tTxt) R.gl.deleteTexture(s.tTxt);
       s.tTxt = R.texture(txt);
       s.txtKey = L.key;
@@ -123,7 +155,7 @@ export default function FlyHero() {
 
     const load = async (i: number) => {
       try {
-        const img = await loadImage(IMG(SLIDES[i].photo));
+        const img = await loadImage(heroSrc(slides[i].photo));
         if (!alive) return;
         const data = analyse(img);
         scenes[i] = { data, tImg: R.texture(img), tSky: R.texture(data.mask), tDep: R.texture(data.depth), tTxt: null, zoom: 1, shift: 0 };
@@ -205,23 +237,23 @@ export default function FlyHero() {
       ro.disconnect(); io.disconnect();
       window.removeEventListener('pointermove', onMove);
     };
-  }, []);
+  }, [booted]);
 
   const jump = (i: number) => {
     const root = rootRef.current;
     if (!root) return;
     const span = root.offsetHeight - innerHeight;
     // land on slide i once its transition has finished
-    goTo(root.offsetTop + (span * i) / (SLIDES.length - 1 + TAIL));
+    goTo(root.offsetTop + (span * i) / (slides.length - 1 + TAIL));
   };
 
-  const s = SLIDES[active];
+  const s = slides[active];
   const gut = mobile ? 18 : 40;
   return (
     <section className="fly" ref={rootRef}>
       <div className="fly-pin" ref={pinRef}>
         {!ready && (
-          <div className="fly-fallback" style={{ backgroundImage: `url(${IMG(SLIDES[0].photo)})` }} />
+          <div className="fly-fallback" style={{ backgroundImage: `url(${heroSrc(booted ? slides[0].photo : getHeroStart())})` }} />
         )}
         <canvas ref={cvRef} className="fly-canvas" style={{ opacity: ready ? 1 : 0 }} />
 
@@ -238,7 +270,7 @@ export default function FlyHero() {
 
         {!mobile && (
           <div className="fly-steps" style={{ right: gut }}>
-            {SLIDES.map((x, i) => (
+            {slides.map((x, i) => (
               <button key={x.t.slug} className={i === active ? 'on' : ''} onClick={() => jump(i)}>
                 <span>{x.t.place}</span><i />
               </button>
@@ -254,7 +286,7 @@ export default function FlyHero() {
           {mobile && (
             <div className="fly-bar">
               <div className="fly-bar-name"><i />{s.t.place}</div>
-              <div className="fly-dots">{SLIDES.map((x, i) => <span key={x.t.slug} className={i === active ? 'on' : ''} />)}</div>
+              <div className="fly-dots">{slides.map((x, i) => <span key={x.t.slug} className={i === active ? 'on' : ''} />)}</div>
             </div>
           )}
           <Link className="fly-trip" href={`/trips/${s.t.slug}`} style={mobile ? undefined : { right: gut }}>

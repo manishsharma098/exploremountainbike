@@ -1,12 +1,17 @@
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import FlyHero from '@/components/home/FlyHero';
-import TripStack from '@/components/home/TripStack';
-import TrailMap from '@/components/home/TrailMap';
-import Postcards from '@/components/home/Postcards';
-import Reviews from '@/components/home/Reviews';
 import Activities from '@/components/Activities';
 import { Arrow, Split, StoryCard } from '@/components/ui';
 import { POSTS } from '@/lib/data';
+
+const FlyHero = dynamic(() => import('@/components/home/FlyHero'), {
+  ssr: false,
+  loading: () => <section className="fly fly-skeleton" aria-hidden="true" />,
+});
+const TripStack = dynamic(() => import('@/components/home/TripStack'), { ssr: false });
+const TrailMap = dynamic(() => import('@/components/home/TrailMap'), { ssr: false });
+const Postcards = dynamic(() => import('@/components/home/Postcards'), { ssr: false });
+const Reviews = dynamic(() => import('@/components/home/Reviews'), { ssr: false });
 
 export default function Home() {
   return (

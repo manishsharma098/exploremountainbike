@@ -9,13 +9,23 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     if (reduceMotion()) return;
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-    window.__lenis = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    const tick = (t: number) => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => { gsap.ticker.remove(tick); lenis.destroy(); window.__lenis = null; };
+    // Defer Lenis so first paint / LCP are not blocked by smooth-scroll setup.
+    let lenis: Lenis | null = null;
+    let tick: ((t: number) => void) | null = null;
+    const id = window.setTimeout(() => {
+      lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+      window.__lenis = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
+      tick = (t: number) => lenis!.raf(t * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }, 1200);
+    return () => {
+      window.clearTimeout(id);
+      if (tick) gsap.ticker.remove(tick);
+      lenis?.destroy();
+      window.__lenis = null;
+    };
   }, []);
 
   // new page: jump to top and re-measure triggers

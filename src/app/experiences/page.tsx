@@ -1,6 +1,11 @@
-import Dive from '@/components/Dive';
+import dynamic from 'next/dynamic';
 import Activities from '@/components/Activities';
 import { Split } from '@/components/ui';
+
+const Dive = dynamic(() => import('@/components/Dive'), {
+  ssr: false,
+  loading: () => <section className="dive dive-skeleton" aria-hidden="true" />,
+});
 
 export const metadata = { title: 'Experiences', description: 'Mountain biking, gravel, road cycling and bikepacking.' };
 

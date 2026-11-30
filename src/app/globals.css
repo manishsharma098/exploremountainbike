@@ -10,8 +10,8 @@
   --glass: rgba(11, 20, 16, .42);
   --glass-2: rgba(12, 18, 15, .34);
   --blur: blur(22px) saturate(1.3);
-  --display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --body: 'Hanken Grotesk', system-ui, sans-serif;
+  --display: var(--font-display), system-ui, sans-serif;
+  --body: var(--font-body), system-ui, sans-serif;
   --wrap: 1320px;
   --gut: 40px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -107,10 +107,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .loader-top .logo { background: none; backdrop-filter: none; padding: 0; height: auto; gap: 8px; font-size: 18px; }
 .loader-top .logo-mark { width: 26px; height: 26px; } .loader-top .logo-mark svg { width: 16px; }
 .loader-tag { font-size: 13px; color: rgba(247, 248, 245, .8); }
-.loader-stage { position: absolute; left: 50%; top: 50%; width: 300px; height: 386px; transform: translate(-50%, -50%); border-radius: 20px; overflow: hidden; }
+.loader-stage { position: absolute; left: 50%; top: 50%; width: 300px; height: 400px; transform: translate(-50%, -50%); border-radius: 20px; overflow: hidden; contain: layout paint; background: var(--ink-2); }
 .loader-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .loader-stage img.on { opacity: 1; }
-.loader-count { position: absolute; right: 24px; bottom: -.12em; font-family: var(--display); font-weight: 800; font-size: 220px; line-height: 1; letter-spacing: -.055em; display: flex; align-items: flex-start; }
+.loader-count { position: absolute; right: 24px; bottom: 0; height: 1.05em; font-family: var(--display); font-weight: 800; font-size: 220px; line-height: 1; letter-spacing: -.055em; display: flex; align-items: flex-start; contain: layout style; will-change: opacity; }
 .loader-count sup { font-size: 64px; color: var(--lime); margin-top: .1em; margin-left: 4px; letter-spacing: 0; }
 .loader-bar { position: absolute; left: 24px; bottom: 28px; width: 230px; height: 2px; background: rgba(255, 255, 255, .14); }
 .loader-bar i { display: block; height: 100%; width: 0; background: var(--lime); }
@@ -128,6 +128,8 @@ body.loading { overflow: hidden; }
 
 /* ===== Home: fly-through hero (WebGL) ===== */
 .fly { position: relative; height: 520vh; }
+.fly { min-height: 300vh; }
+.fly-skeleton { min-height: 100vh; background: var(--ink); }
 .fly-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #0b1410; color: #fff; }
 .fly-fallback { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .fly-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 1.2s cubic-bezier(.22,.8,.2,1); }
@@ -233,7 +235,7 @@ body.loading { overflow: hidden; }
 .act-panel.on { grid-template-rows: 1fr; pointer-events: auto; }
 .act-panel-in { overflow: hidden; display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; padding: 0 24px; opacity: 0; transform: translateY(-8px); transition: opacity .4s ease, transform .45s var(--ease), padding .55s var(--ease); }
 .act-panel.on .act-panel-in { opacity: 1; transform: none; padding: 8px 24px 32px; }
-.act-panel-im { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: rgba(255,255,255,.06); }
+.act-panel-im { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: rgba(255,255,255,.06); }
 .act-panel-im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .act-panel-tx b { display: block; font-family: var(--display); font-size: 28px; letter-spacing: -.03em; margin-bottom: 10px; }
 .act-panel-tx p { font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.72); max-width: 520px; margin-bottom: 18px; }
@@ -444,6 +446,7 @@ body.loading { overflow: hidden; }
 
 /* ===== Experiences dive ===== */
 .dive { position: relative; height: 420vh; background: var(--ink); }
+.dive-skeleton { height: 100vh; background: var(--ink); }
 .dive-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; color: #fff; }
 .dive-layer { position: absolute; inset: 0; will-change: transform, opacity; }
 .dive-layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -454,11 +457,6 @@ body.loading { overflow: hidden; }
 .dive-cta i { width: 28px; height: 28px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-style: normal; animation: bob 1.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(4px); } }
 .speed { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; }
-.depth { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); height: 260px; z-index: 4; display: flex; align-items: center; gap: 12px; }
-.depth .track { width: 6px; height: 100%; border-radius: 6px; background: rgba(255,255,255,.2); position: relative; overflow: hidden; }
-.depth .track i { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--lime); border-radius: 6px; }
-.depth .num { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: -.04em; white-space: nowrap; }
-.depth .num small { font-size: 14px; font-family: var(--body); font-weight: 600; margin-left: 2px; }
 .bubbles { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; }
 .bubbles span { position: absolute; border: 1.5px solid rgba(255,255,255,.35); border-radius: 50%; animation: rise linear infinite; }
 @keyframes rise { from { transform: translateY(0); } to { transform: translateY(-120vh); } }
@@ -558,7 +556,6 @@ html.is-404 .nf { position: fixed; inset: 0; z-index: 200; height: 100%; min-hei
   .dive-copy { left: 20px; right: 20px; bottom: 210px; } .dive-copy .h-xl { font-size: 56px; }
   .dive-cards { left: 20px; right: 20px; bottom: 20px; overflow-x: auto; }
   .mini { flex: none; width: 140px; }
-  .depth { right: 14px; height: 180px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

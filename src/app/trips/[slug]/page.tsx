@@ -40,7 +40,7 @@ export default function Trip({ params }: Params) {
 
       <section className="sec gallery-sec">
         <div className="wrap split" style={{ gridTemplateColumns: '1.1fr 1fr' }}>
-          <div className="im rv"><Img k={t.gallery} sizes="(max-width: 809px) 100vw, 50vw" /></div>
+          <div className="im rv"><Img k={t.gallery} sizes="(max-width: 809px) 100vw, 50vw" quality={60} /></div>
           <div className="side rv">
             <p>Photos from the route, taken on our last departure.</p>
             <div className="pills"><span className="pill pill-sm pill-ink">Real route</span><span className="pill pill-sm pill-lime">{d.name}</span></div>
