@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { ContactForm, Faq } from '@/components/Interactive';
 import { Img, Split } from '@/components/ui';
 import { SITE } from '@/lib/data';
@@ -11,8 +12,8 @@ export default function Contact() {
         <div className="wrap"><div className="contact-grid">
           <div>
             <h1 className="h-l"><Split text="Tell us how | you want | to ride." /></h1>
-            <p className="lead rv">A few lines are enough. We reply within a day with ride ideas, honest prices and a time to talk.</p>
-            <ContactForm />
+            <p className="lead rv">Pick a destination and tour, send a few lines, and we hold a spot for free. A planner replies within a day with dates and price.</p>
+            <Suspense fallback={null}><ContactForm /></Suspense>
           </div>
           <div className="contact-side rv">
             <div className="im"><Img k="hero-valley" priority sizes="(max-width: 809px) 100vw, 40vw" /><span className="pill pill-sm pill-lime">Three ride ideas within a day</span></div>

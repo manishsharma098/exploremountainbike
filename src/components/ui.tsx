@@ -76,6 +76,33 @@ export const TripCard = ({ t }: { t: Trip }) => {
   );
 };
 
+/* Destination index rail card: open trip details or book in one step. */
+export const DestTourCard = ({ t }: { t: Trip }) => {
+  const d = dest(t.dest)!;
+  return (
+    <article className="dest-tour">
+      <Link className="im" href={`/trips/${t.slug}`}>
+        <Img k={t.img} sizes="(max-width: 809px) 78vw, 360px" />
+        <div className="pills">
+          <span className="pill pill-sm pill-lime">{t.activity}</span>
+          <span className="pill pill-sm pill-glass">{t.days} days</span>
+          <span className="pill pill-sm pill-glass">{t.level}</span>
+        </div>
+      </Link>
+      <div className="dest-tour-body">
+        <Link href={`/trips/${t.slug}`}>
+          <div className="h-s">{t.name}</div>
+          <div className="loc">{d.name} · from {fmtPrice(t.price)}</div>
+        </Link>
+        <div className="dest-tour-actions">
+          <Link className="btn btn-line btn-sm" href={`/trips/${t.slug}`}>See tour</Link>
+          <Link className="btn btn-lime btn-sm" href={`/trips/${t.slug}#book`}>Book this ride</Link>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 export const StoryCard = ({ p, excerpt }: { p: Post; excerpt?: boolean }) => (
   <Link className="story rv" href={`/journal/${p.slug}`}>
     <div className="im"><Img k={p.img} sizes="(max-width: 809px) 100vw, 33vw" /><span className="pill pill-white">{p.cat}</span></div>

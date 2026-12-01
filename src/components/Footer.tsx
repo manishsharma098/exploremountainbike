@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE, LINKS } from '@/lib/data';
+import { SITE, LINKS, PHOTO_CREDITS } from '@/lib/data';
 import { Arrow, Img, Split } from './ui';
 
 export default function Footer() {
@@ -21,6 +21,18 @@ export default function Footer() {
         </nav>
         <span>© {SITE.year} {SITE.brand}. Rides in the Alps.</span>
       </div>
+      <p className="photo-credits">
+        Photos via{' '}
+        <a href="https://unsplash.com/?utm_source=explore_mountain_bike&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>
+        {' · '}
+        {PHOTO_CREDITS.map((p, i) => (
+          <span key={p.href}>
+            {i > 0 && ', '}
+            <a href={`${p.href}?utm_source=explore_mountain_bike&utm_medium=referral`} target="_blank" rel="noopener">{p.name}</a>
+          </span>
+        ))}
+        {' '}and other photographers on Unsplash.
+      </p>
     </footer>
   );
 }

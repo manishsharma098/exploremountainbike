@@ -1,7 +1,8 @@
 'use client';
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { FAQ } from '@/lib/data';
+import { DESTS, FAQ, TRIPS, byId, dest } from '@/lib/data';
 import { Arrow } from './ui';
 
 export function Faq() {
@@ -19,6 +20,10 @@ export function Faq() {
 }
 
 export function ContactForm() {
+  const sp = useSearchParams();
+  const selectedDest = dest(sp.get('dest') || '');
+  const selectedTrip = byId(TRIPS, 'slug', sp.get('trip') || '');
+  const whereDefault = selectedTrip?.name || selectedDest?.name || 'Surprise us';
   const [sent, setSent] = useState(false);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,13 +33,24 @@ export function ContactForm() {
   };
   return (
     <form className="form rv" onSubmit={submit} noValidate>
+      {(selectedTrip || selectedDest) && (
+        <p className="form-pick full">
+          Booking{selectedTrip ? `: ${selectedTrip.name}` : ''}{selectedDest ? ` · ${selectedDest.name}` : ''}. Hold a spot free — confirm with a deposit within a week.
+        </p>
+      )}
       <label>Your name<input name="name" placeholder="Maria Lindgren" required /></label>
       <label>Email<input name="email" type="email" placeholder="you@email.com" required /></label>
-      <label>Where to<select name="where"><option>Surprise us</option><option>Mountain biking</option><option>Road cycling</option><option>Gravel</option><option>Bikepacking</option></select></label>
+      <label>Where to / which tour
+        <select name="where" defaultValue={whereDefault}>
+          <option>Surprise us</option>
+          {DESTS.map((d) => <option key={d.slug} value={d.name}>{d.name}</option>)}
+          {TRIPS.map((t) => <option key={t.slug} value={t.name}>{t.name}</option>)}
+        </select>
+      </label>
       <label>When<input name="when" placeholder="Next June, about a week" /></label>
-      <label className="full">Anything else<textarea name="msg" placeholder="Who is coming, what you like to ride, what you want to skip." /></label>
-      <button className="btn btn-lime" type="submit" disabled={sent}>Send it over <Arrow /></button>
-      {sent && <p className="form-ok" style={{ display: 'block' }}>Thanks — a planner will reply within a day.</p>}
+      <label className="full">Anything else<textarea name="msg" placeholder="Who is coming, what you like to ride, what you want to skip." defaultValue={selectedTrip ? `I want to book ${selectedTrip.name}.` : ''} /></label>
+      <button className="btn btn-lime" type="submit" disabled={sent}>Book / send enquiry <Arrow /></button>
+      {sent && <p className="form-ok" style={{ display: 'block' }}>Thanks — a planner will reply within a day with dates and next steps.</p>}
     </form>
   );
 }

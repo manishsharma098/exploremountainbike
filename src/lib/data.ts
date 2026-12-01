@@ -119,25 +119,85 @@ export const TRIPS = [
 
 export const DESTS = [
   { slug: 'zermatt', name: 'Zermatt', country: 'Valais', season: 'Jun to Sep', img: 'd-zermatt', hero: 'ZERMATT',
-    blurb: 'Car-free village, high singletrack and the Matterhorn at the end of almost every climb.' },
+    blurb: 'Car-free village, high singletrack and the Matterhorn at the end of almost every climb.',
+    about: 'Zermatt sits at the end of the valley with no cars and the Matterhorn in the frame wherever you look. Days start on quiet lanes, climb onto high singletrack and finish back in a village that still feels like a place to sleep, not a traffic jam. We plan around weather and snowline so the hardest riding is the kind you chose, not the kind the mountain forced.',
+    facts: [
+      ['Terrain', 'High alpine singletrack, hut links and steep valley climbs'],
+      ['Best for', 'Strong MTB riders who want big days and thin air'],
+      ['Pace', 'Hard riding with hut nights and long descents'],
+    ] },
   { slug: 'lauterbrunnen', name: 'Lauterbrunnen', country: 'Bern', season: 'May to Oct', img: 'd-lauterbrunnen', hero: 'LAUTERBRUNNEN',
-    blurb: 'A deep valley of waterfalls, forest trails and cliff paths you ride rather than walk.' },
+    blurb: 'A deep valley of waterfalls, forest trails and cliff paths you ride rather than walk.',
+    about: 'Lauterbrunnen is a narrow green trench lined with waterfalls. Trails leave the valley floor, cut through forest and hang along cliff edges before dropping back toward the village. It is steep, wet when the weather turns and quiet once you leave the main road. We ride the lines that stay fun when day hikers fill the floor below.',
+    facts: [
+      ['Terrain', 'Forest singletrack, cliff paths and waterfall valleys'],
+      ['Best for', 'Trail riders who like technical descents with views'],
+      ['Pace', 'Moderate days with room to push when the trail opens'],
+    ] },
   { slug: 'lucerne', name: 'Lucerne', country: 'Switzerland', season: 'Apr to Oct', img: 'd-lucerne', hero: 'LUCERNE',
-    blurb: 'A lake you can ride around, smooth roads and an easy place to start a first alpine week.' },
+    blurb: 'A lake you can ride around, smooth roads and an easy place to start a first alpine week.',
+    about: 'Lucerne is the soft landing into alpine riding. Smooth lakeside roads, a steamer when the legs want a rest and one gentle col with the city behind you. Hotels, cafes and bike shops sit close together, so the week feels simple: ride in the morning, swim or sit by the water in the afternoon, sleep well and go again. Ideal if it is your first time on Swiss roads.',
+    facts: [
+      ['Terrain', 'Lakeside roads, short cols and quiet country lanes'],
+      ['Best for', 'First alpine week, easy road cycling, mixed groups'],
+      ['Pace', 'Easy to moderate with steamer and cafe stops'],
+    ] },
   { slug: 'interlaken', name: 'Interlaken', country: 'Bern', season: 'May to Sep', img: 'd-interlaken', hero: 'INTERLAKEN',
-    blurb: 'Two lakes and a fan of cols. Road, gravel and trail all leave from the same town.' },
+    blurb: 'Two lakes and a fan of cols. Road, gravel and trail all leave from the same town.',
+    about: 'Interlaken sits between Lake Thun and Lake Brienz with roads and tracks leaving in every direction. One day you climb a classic col, the next you roll gravel under the peaks or take a trail that finishes at the water. It is a base that lets a group mix road, gravel and harder riding without packing up every night.',
+    facts: [
+      ['Terrain', 'Cols, lake loops and mixed gravel under the Oberland'],
+      ['Best for', 'Road and gravel riders who want variety from one base'],
+      ['Pace', 'Moderate days shaped around weather and light'],
+    ] },
   { slug: 'grindelwald', name: 'Grindelwald', country: 'Bern', season: 'Jun to Sep', img: 'd-grindelwald', hero: 'GRINDELWALD',
-    blurb: 'The Eiger above the meadows, gravel lanes between farms and descents that finish at a bakery.' },
+    blurb: 'The Eiger above the meadows, gravel lanes between farms and descents that finish at a bakery.',
+    about: 'Grindelwald puts the Eiger north face over the meadows. Gravel lanes link farms, the climbs are honest and the descents often finish at a bakery rather than a parking lot. Days feel open and alpine without being only about summit suffering. We pick tracks by the cloud on the face and how the gravel is draining.',
+    facts: [
+      ['Terrain', 'Farm gravel, meadow tracks and Eiger-side climbs'],
+      ['Best for', 'Gravel riders who want big views without race pace'],
+      ['Pace', 'Moderate loops with long lunch stops'],
+    ] },
   { slug: 'ticino', name: 'Ticino', country: 'Switzerland', season: 'Apr to Oct', img: 'd-ticino', hero: 'TICINO',
-    blurb: 'Warm stone, clear rivers and gravel roads that feel a long way south of the high Alps.' },
+    blurb: 'Warm stone, clear rivers and gravel roads that feel a long way south of the high Alps.',
+    about: 'Ticino feels warmer and greener than the high Alps. Roman stone bridges, granite gorges and gravel that drops toward clear rivers. Lunch still happens after two, and the riding sits between adventure and holiday. We use the valleys that stay quiet when the lakeside towns fill up.',
+    facts: [
+      ['Terrain', 'Gravel gorges, stone bridges and warm valley roads'],
+      ['Best for', 'Gravel and adventure riders who like heat and water'],
+      ['Pace', 'Moderate days with river and cafe stops'],
+    ] },
   { slug: 'st-moritz', name: 'St. Moritz', country: 'Graubünden', season: 'Jun to Sep', img: 'd-moritz', hero: 'ST MORITZ',
-    blurb: 'High lakes, the Bernina and long bikepacking days once you leave the promenade.' },
+    blurb: 'High lakes, the Bernina and long bikepacking days once you leave the promenade.',
+    about: 'St. Moritz is the start, not the whole story. Once you leave the promenade the Engadin opens into high lakes, the Bernina and long days with a loaded bike. Hut beds, one night under the stars and routes that ask for fitness more than fashion. We keep groups small so the traverse stays flexible when weather moves in.',
+    facts: [
+      ['Terrain', 'High Engadin lakes, Bernina links and hut-to-hut tracks'],
+      ['Best for', 'Bikepacking and strong riders who want distance'],
+      ['Pace', 'Hard loaded days with hut nights'],
+    ] },
   { slug: 'zurich', name: 'Zurich', country: 'Switzerland', season: 'Apr to Oct', img: 'd-zurich', hero: 'ZURICH',
-    blurb: 'The simplest place to begin. Lakeside paths first, then a train toward the real climbs.' },
+    blurb: 'The simplest place to begin. Lakeside paths first, then a train toward the real climbs.',
+    about: 'Zurich is the easy gate. Start on lakeside paths, settle into the bikes and the group, then roll or take a train toward the first real mountains. It suits people flying in, families mixing fitness levels and anyone who wants alpine riding without landing straight on a hard col. When the weather turns, the train is part of the plan, not a failure.',
+    facts: [
+      ['Terrain', 'Lakeside paths into the first alpine climbs'],
+      ['Best for', 'Easy road weeks, first-timers and mixed groups'],
+      ['Pace', 'Easy days with train backup if needed'],
+    ] },
   { slug: 'jungfrau', name: 'Jungfrau', country: 'Bern', season: 'Jul to Sep', img: 'd-jungfrau', hero: 'JUNGFRAU',
-    blurb: 'Big vert, lift-assisted descents and trails that start where the railway stops.' },
+    blurb: 'Big vert, lift-assisted descents and trails that start where the railway stops.',
+    about: 'Jungfrau riding is about height. Uplifts and the railway put you where the trails begin, then the day is descents, bike-park lines and one big natural run when conditions are right. Guides watch which trail is running and which lift makes sense that morning. It is hard on the legs in a different way from long climbs: repeated high-speed focus.',
+    facts: [
+      ['Terrain', 'Lift-assisted downhill, bike-park and natural alpine lines'],
+      ['Best for', 'Downhill and enduro riders who want big vert'],
+      ['Pace', 'Hard descent days with uplift between runs'],
+    ] },
   { slug: 'dolomites', name: 'Dolomites', country: 'Italy', season: 'Jun to Sep', img: 'd-dolomites', hero: 'DOLOMITES',
-    blurb: 'Sella, Gardena and the pale towers. Road cols in the morning, trail when the light drops.' },
+    blurb: 'Sella, Gardena and the pale towers. Road cols in the morning, trail when the light drops.',
+    about: 'The Dolomites give you pale towers, four passes around the Sella and rifugio dinners that feel earned. Mornings often take the classic road cols while they are still quiet; afternoons can drop onto trail when the light softens. It sits just over the border from our Swiss bases, so it fits as a week on its own or a second chapter after the Oberland.',
+    facts: [
+      ['Terrain', 'Sella Ronda cols, rifugio links and high trail'],
+      ['Best for', 'MTB and road riders who want iconic Italian Alps'],
+      ['Pace', 'Moderate to hard with early starts'],
+    ] },
 ];
 
 export const GUIDES = [
@@ -236,7 +296,22 @@ export const fmtPrice = (n: number) => '€' + n.toLocaleString('en-US');
 export const byId = <T, K extends keyof T>(arr: T[], key: K, val: T[K]) => arr.find((x) => x[key] === val);
 export const dest = (slug: string) => byId(DESTS, 'slug', slug);
 export const guide = (id: string) => byId(GUIDES, 'id', id);
-export const LINKS: [string, string][] = [['/trips', 'Trips'], ['/experiences', 'Experiences'], ['/journal', 'Journal'], ['/about', 'About']];
+export const LINKS: [string, string][] = [
+  ['/trips', 'Trips'],
+  ['/experiences', 'Experiences'],
+  ['/journal', 'Journal'],
+  ['/about', 'About'],
+];
+
+/* Unsplash photographers used on this site — keep credit in the footer. */
+export const PHOTO_CREDITS: { name: string; href: string }[] = [
+  { name: 'Kay Liedl', href: 'https://unsplash.com/@kayliedl' },
+  { name: 'Greg Rosenke', href: 'https://unsplash.com/@gregrosenke' },
+  { name: 'John Gough', href: 'https://unsplash.com/@johnnyg' },
+  { name: 'Nathanael Desmeules', href: 'https://unsplash.com/@ndesmeules' },
+  { name: 'Dmitrii Vaccinium', href: 'https://unsplash.com/@vaccinium' },
+  { name: 'Benjamin Hassel', href: 'https://unsplash.com/@benjaminhassel' },
+];
 
 export type Trip = (typeof TRIPS)[number];
 export type Dest = (typeof DESTS)[number];

@@ -1,9 +1,21 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { BookButton, TripBook } from '@/components/TripBook';
 import { GuideCard, Img, PageHero, Split, TripCard, Who } from '@/components/ui';
 import { TRIPS, REVIEWS, fmtPrice, byId, dest, guide } from '@/lib/data';
 
-const DATES: [string, string, number][] = [['Jun 8, 2027', 'Jun 16, 2027', 3], ['Jul 13, 2027', 'Jul 21, 2027', 6], ['Sep 6, 2027', 'Sep 14, 2027', 0]];
+const DATES = [
+  { start: 'Jun 8, 2027', end: 'Jun 16, 2027', spots: 3 },
+  { start: 'Jul 13, 2027', end: 'Jul 21, 2027', spots: 6 },
+  { start: 'Sep 6, 2027', end: 'Sep 14, 2027', spots: 0 },
+];
+
+const INCLUDED = [
+  'Stays and most meals',
+  'Local transfers and guide',
+  'Route support where needed',
+  'Small group — 8 riders max',
+];
 
 type Params = { params: { slug: string } };
 
@@ -22,7 +34,7 @@ export default function Trip({ params }: Params) {
   const more = [1, 2, 3].map((n) => TRIPS[(i + n + 4) % TRIPS.length]);
 
   return (
-    <>
+    <TripBook tripName={t.name} tripSlug={t.slug} destName={d.name} price={t.price} days={t.days} dates={DATES}>
       <PageHero k={t.img}>
         <div>
           <p className="small rv" style={{ marginBottom: 14, opacity: 0.9 }}>{d.name} · {d.country}</p>
@@ -35,25 +47,33 @@ export default function Trip({ params }: Params) {
             <span className="pill pill-sm pill-glass">from {fmtPrice(t.price)}</span>
           </div>
         </div>
-        <Link className="btn btn-lime rv" href="/contact">Plan this ride</Link>
+        <BookButton className="btn btn-lime rv">Book this ride</BookButton>
       </PageHero>
 
       <section className="sec gallery-sec">
-        <div className="wrap split" style={{ gridTemplateColumns: '1.1fr 1fr' }}>
+        <div className="wrap split trip-split">
           <div className="im rv"><Img k={t.gallery} sizes="(max-width: 809px) 100vw, 50vw" quality={60} /></div>
-          <div className="side rv">
-            <p>Photos from the route, taken on our last departure.</p>
-            <div className="pills"><span className="pill pill-sm pill-ink">Real route</span><span className="pill pill-sm pill-lime">{d.name}</span></div>
+          <div className="side rv trip-about">
+            <h2 className="h-s">What you are booking</h2>
+            <p>{t.blurb} Based in {t.place}, with a local guide who rides this route all season.</p>
+            <ul className="trip-includes">
+              {INCLUDED.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <div className="pills">
+              <span className="pill pill-sm pill-ink">Real route</span>
+              <span className="pill pill-sm pill-lime">{d.name}</span>
+            </div>
+            <BookButton className="btn btn-ink btn-sm trip-about-book">Book this ride</BookButton>
           </div>
         </div>
       </section>
 
       <section className="sec" style={{ paddingTop: 0 }}>
-        <div className="wrap split" style={{ gridTemplateColumns: '1fr 1.4fr' }}>
+        <div className="wrap split trip-days-split">
           <div>
             <h2 className="h-l"><Split text="How the days unfold." /></h2>
             <p className="lead rv" style={{ fontSize: 16, margin: '18px 0 26px' }}>A rough outline. Every trip is reshaped around your dates, your pace and who is coming with you.</p>
-            <Link className="btn btn-ink rv" href="/contact">Ask about dates</Link>
+            <BookButton className="btn btn-ink rv trip-about-book">Pick dates & book</BookButton>
           </div>
           <div className="days-card rv">
             <h3>Days 1 to 2</h3>
@@ -68,9 +88,12 @@ export default function Trip({ params }: Params) {
 
       <section className="wrap">
         <div className="price-band rv">
-          <div><b>{fmtPrice(t.price)}<small>per person</small></b><p>Stays, transfers, guides and most meals included. Bike hire can be added. Groups of eight or fewer.</p></div>
+          <div>
+            <b>{fmtPrice(t.price)}<small>per person</small></b>
+            <p>Stays, transfers, guides and most meals included. Bike hire can be added. Groups of eight or fewer. Book here — no payment until a planner confirms.</p>
+          </div>
           <div className="btns">
-            <Link className="btn btn-lime btn-sm" href="/contact">Plan this ride</Link>
+            <BookButton className="btn btn-lime btn-sm">Book this ride</BookButton>
             <Link className="btn btn-line btn-sm" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.2)' }} href="/trips">All trips</Link>
           </div>
         </div>
@@ -80,15 +103,17 @@ export default function Trip({ params }: Params) {
         <div className="wrap">
           <div className="sec-head"><div>
             <h2 className="h-l"><Split text="Pick your dates." /></h2>
-            <p className="lead rv" style={{ fontSize: 16 }}>Small groups, so spots go fast. Hold one for free and confirm within a week.</p>
+            <p className="lead rv" style={{ fontSize: 16 }}>Choose a departure, then hold a spot free. Confirm with a deposit within a week — same flow as a tour booking page.</p>
           </div></div>
-          {DATES.map(([a, b, n]) => (
-            <div className={`date-row rv ${n ? '' : 'full'}`} key={a}>
-              <div className="d">{a}<small>to</small><span>{b}</span></div>
+          {DATES.map((row) => (
+            <div className={`date-row rv ${row.spots ? '' : 'full'}`} key={row.start}>
+              <div className="d">{row.start}<small>to</small><span>{row.end}</span></div>
               <div className="r">
-                <span className="pill pill-sm pill-line">{n} spots left</span>
-                <span className={`pill pill-sm ${n ? 'pill-lime' : 'pill-line'}`}>{n === 0 ? 'Full' : n < 5 ? 'Few spots' : 'Open'}</span>
-                <Link className="btn btn-ink" href="/contact">Hold a spot</Link>
+                <span className="pill pill-sm pill-line">{row.spots} spots left</span>
+                <span className={`pill pill-sm ${row.spots ? 'pill-lime' : 'pill-line'}`}>{row.spots === 0 ? 'Full' : row.spots < 5 ? 'Few spots' : 'Open'}</span>
+                <BookButton className="btn btn-ink" date={row.start} disabled={row.spots === 0}>
+                  {row.spots ? 'Hold a spot' : 'Full'}
+                </BookButton>
               </div>
             </div>
           ))}
@@ -117,6 +142,6 @@ export default function Trip({ params }: Params) {
           <div className="trip-grid g3">{more.map((x) => <TripCard key={x.slug} t={x} />)}</div>
         </div>
       </section>
-    </>
+    </TripBook>
   );
 }
