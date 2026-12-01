@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Static HTML for Cloudflare. No Node server, so the image optimizer stays off.
+  output: 'export',
   images: {
-    // WebP only — AVIF on-demand encode is slow (esp. cold cache / first visit).
+    unoptimized: true,
     formats: ['image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1280, 1600],
     imageSizes: [48, 64, 96, 128, 256, 384],
