@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import localFont from 'next/font/local';
 import './globals.css';
+import Analytics from '@/components/Analytics';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: `document.documentElement.classList.add("js","loader-seen");window.__loaderDone=true;`,
           }}
         />
+        <Analytics />
         <SmoothScroll />
         <Nav />
         <main>{children}</main>
