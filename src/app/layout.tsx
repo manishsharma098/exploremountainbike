@@ -5,7 +5,6 @@ import localFont from 'next/font/local';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import Preloader from '@/components/Preloader';
 
 const SmoothScroll = dynamic(() => import('@/components/SmoothScroll'), { ssr: false });
 const PageFx = dynamic(() => import('@/components/PageFx'), { ssr: false });
@@ -25,6 +24,7 @@ const body = localFont({
   style: 'normal',
   variable: '--font-body',
   display: 'swap',
+  preload: false, // display font is enough for LCP; body can swap in
 });
 
 export const metadata: Metadata = {
@@ -40,11 +40,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add("js");try{if(sessionStorage.getItem("explore:loaderSeen")){document.documentElement.classList.add("loader-seen");window.__loaderDone=true}}catch(e){}`,
+            // No intro loader — mark ready immediately so hero / scroll / FX boot without waiting.
+            __html: `document.documentElement.classList.add("js","loader-seen");window.__loaderDone=true;`,
           }}
         />
         <SmoothScroll />
-        <Preloader />
         <Nav />
         <main>{children}</main>
         <Footer />

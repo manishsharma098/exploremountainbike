@@ -23,7 +23,7 @@ html.lenis, html.lenis body { height: auto; }
 body { font-family: var(--body); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--paper); overflow-x: hidden; }
 body.dark { background: var(--ink); color: var(--chalk); }
 img { display: block; max-width: 100%; }
-img.cover, .fly-slide img, .loader-stage img, .act-float img, .trail-pop img, .dive-layer img { object-fit: cover; }
+img.cover, .fly-slide img, .act-float img, .trail-pop img, .dive-layer img { object-fit: cover; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .wrap { width: 100%; max-width: calc(var(--wrap) + var(--gut) * 2); padding: 0 var(--gut); margin: 0 auto; }
@@ -102,22 +102,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mobile-menu a:active, .mobile-menu a:hover { color: var(--chalk); }
 .mobile-menu .btn { font-family: var(--body); font-size: 16px; font-weight: 600; letter-spacing: 0; margin-top: 28px; align-self: flex-start; padding: 0 22px; border-bottom: none; color: var(--ink); }
 
-/* ===== Preloader ===== */
-.loader { position: fixed; inset: 0; z-index: 1000; background: var(--ink); color: var(--chalk); }
-html.loader-seen .loader { display: none !important; }
-.loader-top { position: absolute; top: 24px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; }
-.loader-top .logo { background: none; backdrop-filter: none; padding: 0; height: auto; gap: 8px; font-size: 18px; }
-.loader-top .logo-mark { width: 26px; height: 26px; } .loader-top .logo-mark svg { width: 16px; }
-.loader-tag { font-size: 13px; color: rgba(247, 248, 245, .8); }
-.loader-stage { position: absolute; left: 50%; top: 50%; width: 300px; height: 400px; transform: translate(-50%, -50%); border-radius: 20px; overflow: hidden; contain: layout paint; background: var(--ink-2); }
-.loader-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.loader-stage img.on { opacity: 1; }
-.loader-count { position: absolute; right: 24px; bottom: 0; width: 3.2ch; height: 1.05em; font-family: var(--display); font-weight: 800; font-size: 220px; line-height: 1; letter-spacing: -.055em; display: flex; justify-content: flex-end; align-items: flex-start; contain: layout style; will-change: opacity; }
-.loader-count sup { font-size: 64px; color: var(--lime); margin-top: .1em; margin-left: 4px; letter-spacing: 0; }
-.loader-bar { position: absolute; left: 24px; bottom: 28px; width: 230px; height: 2px; background: rgba(255, 255, 255, .14); }
-.loader-bar i { display: block; height: 100%; width: 0; background: var(--lime); }
-body.loading { overflow: hidden; }
-
 /* ===== Reveal ===== */
 /* Stay visible by default — PageFx animates on scroll without leaving late-mounted blocks invisible. */
 .rv { opacity: 1; transform: none; }
@@ -134,7 +118,7 @@ body.loading { overflow: hidden; }
 .fly { min-height: 300vh; }
 .fly-skeleton { min-height: 100vh; background: var(--ink); }
 .fly-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #0b1410; color: #fff; }
-.fly-fallback { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.fly-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .fly-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 1.2s cubic-bezier(.22,.8,.2,1); }
 .fly-intro { position: absolute; bottom: 44px; max-width: 380px; z-index: 2; }
 .fly-intro h1 { margin: 0 0 22px; font-family: var(--body); font-size: 16px; line-height: 1; font-weight: 400; letter-spacing: 0; text-shadow: 0 1px 18px rgba(0,0,0,.3); }
@@ -665,8 +649,7 @@ body:has(.trip-book-bar) { padding-bottom: 88px; }
 /* ===== 404 ===== */
 html.is-404 .nav,
 html.is-404 .footer,
-html.is-404 .mobile-menu,
-html.is-404 .loader { display: none !important; }
+html.is-404 .mobile-menu { display: none !important; }
 html.is-404 body { background: var(--ink); }
 .nf { position: relative; height: 100vh; min-height: 600px; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; }
 html.is-404 .nf { position: fixed; inset: 0; z-index: 200; height: 100%; min-height: 0; }
@@ -700,8 +683,6 @@ html.is-404 .nf { position: fixed; inset: 0; z-index: 200; height: 100%; min-hei
   .sec-head { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 36px; }
   .nav { padding: 0 16px; top: 12px; }
   .nav-links { display: none; } .burger { display: grid; }
-  .loader-count { font-size: 120px; } .loader-count sup { font-size: 36px; }
-  .loader-stage { width: 220px; height: 284px; }
   .stack-card { height: 520px; padding: 24px; top: 76px; border-radius: 24px; }
   .stack-card p { font-size: 16px; }
   .trail-head { left: 20px; right: 20px; top: 80px; }

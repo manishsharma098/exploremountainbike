@@ -43,7 +43,8 @@ export default function PageFx() {
       document.querySelectorAll<HTMLElement>('.tcard .im img, .story .im img, .dcard .im img, .guide .im img, .featured .im img').forEach((img) => {
         if (reduce) return;
         stops.push(inView(img, () => {
-          animate(img, { clipPath: ['inset(7% 7% 7% 7%)', 'inset(0% 0% 0% 0%)'] }, { duration: 0.9, ease: EASE });
+          // transform/opacity stay composited — clipPath was flagging in PSI
+          animate(img, { opacity: [0, 1], scale: [1.06, 1] }, { duration: 0.9, ease: EASE });
         }, { margin: '0px 0px -4% 0px' }));
       });
 

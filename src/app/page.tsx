@@ -1,12 +1,11 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Arrow, Split, StoryCard } from '@/components/ui';
+import LazyMount from '@/components/LazyMount';
+import FlyHero from '@/components/home/FlyHero';
 import { POSTS } from '@/lib/data';
+import { DEFAULT_HERO, heroSrc828, heroSrcSet, HERO_SIZES } from '@/lib/heroStart';
 
-const FlyHero = dynamic(() => import('@/components/home/FlyHero'), {
-  ssr: false,
-  loading: () => <section className="fly fly-skeleton" aria-hidden="true" />,
-});
 const TripStack = dynamic(() => import('@/components/home/TripStack'), { ssr: false });
 const TrailMap = dynamic(() => import('@/components/home/TrailMap'), { ssr: false });
 const Postcards = dynamic(() => import('@/components/home/Postcards'), { ssr: false });
@@ -16,6 +15,14 @@ const Activities = dynamic(() => import('@/components/Activities'), { ssr: false
 export default function Home() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href={heroSrc828(DEFAULT_HERO)}
+        imageSrcSet={heroSrcSet(DEFAULT_HERO)}
+        imageSizes={HERO_SIZES}
+        fetchPriority="high"
+      />
       <FlyHero />
 
       <section className="stack-sec" id="how">
@@ -27,11 +34,15 @@ export default function Home() {
             </div>
             <Link className="btn btn-ink rv" href="/trips">See all ten trips</Link>
           </div>
-          <TripStack />
+          <LazyMount minHeight={520}>
+            <TripStack />
+          </LazyMount>
         </div>
       </section>
 
-      <TrailMap />
+      <LazyMount minHeight={640}>
+        <TrailMap />
+      </LazyMount>
 
       <section className="acts">
         <div className="wrap">
@@ -42,7 +53,9 @@ export default function Home() {
             </div>
             <Link className="btn btn-lime rv" href="/experiences">See every experience</Link>
           </div>
-          <Activities />
+          <LazyMount minHeight={420}>
+            <Activities />
+          </LazyMount>
         </div>
       </section>
 
@@ -50,7 +63,9 @@ export default function Home() {
         <div className="wrap">
           <h2 className="h-l"><Split text="Notes from the road." /></h2>
           <p className="lead rv">Drag them around. Each one came home with someone who is already planning the next ride.</p>
-          <Postcards />
+          <LazyMount minHeight={360}>
+            <Postcards />
+          </LazyMount>
         </div>
       </section>
 
@@ -74,7 +89,9 @@ export default function Home() {
             <Link className="btn btn-lime rv" href="/contact">Plan a ride</Link>
           </div>
         </div>
-        <Reviews />
+        <LazyMount minHeight={280}>
+          <Reviews />
+        </LazyMount>
       </section>
 
       <section className="cta">

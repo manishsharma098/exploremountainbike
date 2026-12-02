@@ -6,40 +6,32 @@ export const HERO_PHOTOS = [
   'scviyrgei5csln0w0dya',
 ] as const;
 
-/** Extra shots for the first-visit loader (ends on a HERO_PHOTOS frame). */
-export const LOADER_PHOTOS = [
-  'c8bzu3k0vrrodrn8np9s',
-  'hfzb0nzafi6ejjyboqhk',
-  'itoshnv6zahbwgoihuoy',
-  'y18ivquydgybak5de1pm',
-] as const;
-
 export type HeroPhoto = (typeof HERO_PHOTOS)[number];
-export type LoaderPhoto = (typeof LOADER_PHOTOS)[number] | HeroPhoto;
+
+/** Stable default for SSR / preload (first slide). */
+export const DEFAULT_HERO = HERO_PHOTOS[0];
 
 export const heroSrc = (photo: string) => `/images/${photo}.webp`;
-export const loaderSrc = (photo: string) => `/img/loader/${photo}.webp`;
+export const heroSrc828 = (photo: string) => `/img/hero/${photo}-828.webp`;
+export const heroSrc1080 = (photo: string) => `/img/hero/${photo}-1080.webp`;
 
-export const pickHeroStart = (): HeroPhoto =>
-  HERO_PHOTOS[Math.floor(Math.random() * HERO_PHOTOS.length)];
+/** Responsive srcset for the CSS/SSR hero (static export — no runtime optimizer). */
+export const heroSrcSet = (photo: string) =>
+  `${heroSrc828(photo)} 828w, ${heroSrc1080(photo)} 1080w, ${heroSrc(photo)} 1400w`;
 
-export const setHeroStart = (photo: HeroPhoto) => {
-  if (typeof window === 'undefined') return;
-  window.__heroStart = photo;
-  try { sessionStorage.setItem('heroStart', photo); } catch { /* private mode */ }
-};
+export const HERO_SIZES = '100vw';
 
 const isHeroPhoto = (v: string | undefined | null): v is HeroPhoto =>
   !!v && (HERO_PHOTOS as readonly string[]).includes(v);
 
 export const getHeroStart = (): HeroPhoto => {
-  if (typeof window === 'undefined') return HERO_PHOTOS[0];
+  if (typeof window === 'undefined') return DEFAULT_HERO;
   if (isHeroPhoto(window.__heroStart)) return window.__heroStart;
   try {
     const s = sessionStorage.getItem('heroStart');
     if (isHeroPhoto(s)) return s;
   } catch { /* private mode */ }
-  return HERO_PHOTOS[0];
+  return DEFAULT_HERO;
 };
 
 export const heroStartIndex = (photos: { photo: string }[]) => {
