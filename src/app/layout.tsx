@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   description: 'Mountain biking, road cycling, gravel and bikepacking adventures. Trails, tours and holidays from Explore Mountain Bike.',
   metadataBase: new URL('https://exploremountainbike.com'),
   icons: { icon: '/icon.svg' },
+  verification: {
+    google: '22tHshzgPGqVbSw3pY938HPOjktj40XGx_R9-Y-EVP0',
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
