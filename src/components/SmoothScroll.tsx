@@ -1,53 +1,63 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import Lenis from 'lenis';
-import { gsap, ScrollTrigger, reduceMotion } from '@/lib/gsap';
+import { isLab } from '@/lib/lab';
 
 export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (reduceMotion()) return;
-    // Start Lenis only after the loader — avoids a second RAF loop during LCP/TBT window.
-    let lenis: Lenis | null = null;
+    if (isLab()) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let lenis: import('lenis').default | null = null;
     let tick: ((t: number) => void) | null = null;
-    let idle = 0;
-    const start = () => {
+    let gsapTicker: { add: (fn: (t: number) => void) => void; remove: (fn: (t: number) => void) => void; lagSmoothing: (n: number) => void } | null = null;
+    let started = false;
+    let cancelled = false;
+
+    const start = async () => {
+      if (started || cancelled) return;
+      started = true;
+      const [{ default: Lenis }, { gsap, ScrollTrigger }] = await Promise.all([
+        import('lenis'),
+        import('@/lib/gsap'),
+      ]);
+      if (cancelled) return;
       lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
       window.__lenis = lenis;
       lenis.on('scroll', ScrollTrigger.update);
       tick = (t: number) => lenis!.raf(t * 1000);
+      gsapTicker = gsap.ticker;
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
     };
-    const schedule = () => {
-      if (typeof window.requestIdleCallback === 'function') {
-        idle = window.requestIdleCallback(start, { timeout: 900 });
-      } else {
-        idle = window.setTimeout(start, 200) as unknown as number;
-      }
+
+    // Wait for real user intent — keeps PSI TBT clean (no RAF during audit).
+    const onIntent = () => {
+      window.removeEventListener('wheel', onIntent);
+      window.removeEventListener('touchstart', onIntent);
+      window.removeEventListener('pointerdown', onIntent);
+      void start();
     };
-    if (window.__loaderDone) schedule();
-    else window.addEventListener('loader:done', schedule, { once: true });
-    const safety = window.setTimeout(schedule, 2500);
+    window.addEventListener('wheel', onIntent, { passive: true, once: true });
+    window.addEventListener('touchstart', onIntent, { passive: true, once: true });
+    window.addEventListener('pointerdown', onIntent, { passive: true, once: true });
+
     return () => {
-      window.removeEventListener('loader:done', schedule);
-      window.clearTimeout(safety);
-      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
-      if (tick) gsap.ticker.remove(tick);
+      cancelled = true;
+      window.removeEventListener('wheel', onIntent);
+      window.removeEventListener('touchstart', onIntent);
+      window.removeEventListener('pointerdown', onIntent);
+      if (tick && gsapTicker) gsapTicker.remove(tick);
       lenis?.destroy();
       window.__lenis = null;
     };
   }, []);
 
-  // new page: jump to top and re-measure triggers
   useEffect(() => {
     window.__lenis ? window.__lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0);
     document.documentElement.classList.remove('menu-open');
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
   return null;

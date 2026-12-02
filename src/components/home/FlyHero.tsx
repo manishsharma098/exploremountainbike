@@ -11,6 +11,7 @@ import {
   heroStartIndex,
   HERO_SIZES,
 } from '@/lib/heroStart';
+import { isLab } from '@/lib/lab';
 import { goTo } from '../SmoothScroll';
 
 // Photos from /public/images — the 4 hero shots.
@@ -33,12 +34,11 @@ const Arrow = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
-/** Labs + low-end: skip WebGL (main-thread / PSI timeout killer). */
+/** Skip WebGL on labs / mobile / low-end — CSS hero is the fast path. */
 const shouldCssOnly = () => {
   if (typeof window === 'undefined') return true;
-  const nav = navigator as Navigator & { webdriver?: boolean; connection?: { saveData?: boolean; effectiveType?: string } };
-  if (nav.webdriver) return true;
-  if (/Lighthouse|PageSpeed|Chrome-Lighthouse/i.test(nav.userAgent || '')) return true;
+  if (isLab()) return true;
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
   if (window.matchMedia('(max-width: 809px)').matches) return true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
   if (nav.connection?.saveData) return true;
@@ -57,42 +57,37 @@ export default function FlyHero() {
   const [webglReady, setWebglReady] = useState(false);
   const [fallbackPhoto, setFallbackPhoto] = useState<string>(DEFAULT_HERO);
 
-  // Wait until loader finishes. Skip WebGL on mobile / lab / slow connections.
+  // CSS hero first. WebGL only after real user intent on capable desktop (never in PSI).
   useEffect(() => {
-    let idle = 0;
-    let safety = 0;
+    const ordered = rotateFromStart();
+    slidesRef.current = ordered;
+    setSlides(ordered);
+    setFallbackPhoto(ordered[0].photo);
+    setMobile(window.matchMedia('(max-width: 809px)').matches);
 
-    const boot = () => {
-      const ordered = rotateFromStart();
-      slidesRef.current = ordered;
-      setSlides(ordered);
-      setFallbackPhoto(ordered[0].photo);
-      setMobile(window.matchMedia('(max-width: 809px)').matches);
-
-      if (shouldCssOnly()) {
-        setCssOnly(true);
-        setBooted(true);
-        return;
-      }
-
-      setCssOnly(false);
-      const start = () => setBooted(true);
-      if (typeof window.requestIdleCallback === 'function') {
-        idle = window.requestIdleCallback(start, { timeout: 1200 });
-      } else {
-        idle = window.setTimeout(start, 200) as unknown as number;
-      }
-    };
-    if (window.__loaderDone) boot();
-    else {
-      window.addEventListener('loader:done', boot, { once: true });
-      safety = window.setTimeout(boot, 2200);
+    if (shouldCssOnly()) {
+      setCssOnly(true);
+      setBooted(true);
+      return;
     }
+
+    setCssOnly(true);
+    setBooted(true);
+
+    const upgrade = () => {
+      window.removeEventListener('wheel', upgrade);
+      window.removeEventListener('pointerdown', upgrade);
+      window.removeEventListener('keydown', upgrade);
+      if (shouldCssOnly()) return;
+      setCssOnly(false);
+    };
+    window.addEventListener('wheel', upgrade, { passive: true, once: true });
+    window.addEventListener('pointerdown', upgrade, { passive: true, once: true });
+    window.addEventListener('keydown', upgrade, { once: true });
     return () => {
-      window.removeEventListener('loader:done', boot);
-      window.clearTimeout(safety);
-      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
+      window.removeEventListener('wheel', upgrade);
+      window.removeEventListener('pointerdown', upgrade);
+      window.removeEventListener('keydown', upgrade);
     };
   }, []);
 

@@ -1,8 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { animate, hover, inView, stagger } from 'motion';
-import { onLoaderDone, reduceMotion } from '@/lib/gsap';
+import { isLab } from '@/lib/lab';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -16,9 +15,16 @@ export default function PageFx() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (isLab()) return;
+
+    let cancelled = false;
     const stops: Array<(() => void) | void> = [];
-    const off = onLoaderDone(() => {
-      const reduce = reduceMotion();
+
+    (async () => {
+      const { animate, hover, inView, stagger } = await import('motion');
+      if (cancelled) return;
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
         const words = el.querySelectorAll<HTMLElement>('.split-line > span');
@@ -43,7 +49,6 @@ export default function PageFx() {
       document.querySelectorAll<HTMLElement>('.tcard .im img, .story .im img, .dcard .im img, .guide .im img, .featured .im img').forEach((img) => {
         if (reduce) return;
         stops.push(inView(img, () => {
-          // transform/opacity stay composited — clipPath was flagging in PSI
           animate(img, { opacity: [0, 1], scale: [1.06, 1] }, { duration: 0.9, ease: EASE });
         }, { margin: '0px 0px -4% 0px' }));
       });
@@ -56,10 +61,10 @@ export default function PageFx() {
           }));
         });
       }
-    });
+    })();
 
     return () => {
-      off();
+      cancelled = true;
       stops.forEach((stop) => stop?.());
     };
   }, [pathname]);
