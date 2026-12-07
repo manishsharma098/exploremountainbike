@@ -1,9 +1,14 @@
 'use client';
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
+import type { DateRange } from 'react-day-picker';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { DESTS, FAQ, TRIPS, byId, dest } from '@/lib/data';
+import { DESTS, FAQ, SITE, TRIPS, byId, dest } from '@/lib/data';
+import { BookCalendar } from './BookCalendar';
 import { Arrow } from './ui';
+
+const formatDay = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export function Faq() {
   const [open, setOpen] = useState(-1);
@@ -25,12 +30,69 @@ export function ContactForm() {
   const selectedTrip = byId(TRIPS, 'slug', sp.get('trip') || '');
   const whereDefault = selectedTrip?.name || selectedDest?.name || 'Surprise us';
   const [sent, setSent] = useState(false);
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const [sending, setSending] = useState(false);
+  const [range, setRange] = useState<DateRange | undefined>();
+  const [dateError, setDateError] = useState(false);
+
+  const whenLabel =
+    range?.from && range?.to
+      ? `${formatDay(range.from)} → ${formatDay(range.to)}`
+      : range?.from
+        ? formatDay(range.from)
+        : '';
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!e.currentTarget.reportValidity()) return;
-    // hook this up to your form backend / email API
-    setSent(true);
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    if (!range?.from || !range?.to) {
+      setDateError(true);
+      return;
+    }
+    setDateError(false);
+    setSending(true);
+
+    const fd = new FormData(form);
+    const name = String(fd.get('name') || '');
+    const email = String(fd.get('email') || '');
+    const where = String(fd.get('where') || '');
+    const msg = String(fd.get('msg') || '');
+    const payload = {
+      name,
+      email,
+      where,
+      when: whenLabel,
+      message: msg,
+      _subject: `Explore enquiry — ${where}`,
+      _template: 'table',
+      _replyto: email,
+    };
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('send failed');
+      setSent(true);
+    } catch {
+      // Fallback: open mail app so enquiry still reaches hello@
+      const body = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Where: ${where}`,
+        `When: ${whenLabel}`,
+        '',
+        msg,
+      ].join('\n');
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Explore enquiry — ${where}`)}&body=${encodeURIComponent(body)}`;
+      setSent(true);
+    } finally {
+      setSending(false);
+    }
   };
+
   return (
     <form className="form rv" onSubmit={submit} noValidate>
       {(selectedTrip || selectedDest) && (
@@ -40,16 +102,30 @@ export function ContactForm() {
       )}
       <label>Your name<input name="name" placeholder="Maria Lindgren" required /></label>
       <label>Email<input name="email" type="email" placeholder="you@email.com" required /></label>
-      <label>Where to / which tour
+      <label className="full">Where to / which tour
         <select name="where" defaultValue={whereDefault}>
           <option>Surprise us</option>
           {DESTS.map((d) => <option key={d.slug} value={d.name}>{d.name}</option>)}
           {TRIPS.map((t) => <option key={t.slug} value={t.name}>{t.name}</option>)}
         </select>
       </label>
-      <label>When<input name="when" placeholder="Next June, about a week" /></label>
+      <div className={`full form-when ${dateError ? 'bad' : ''}`}>
+        <span>When</span>
+        <input type="hidden" name="when" value={whenLabel} />
+        <BookCalendar
+          range={range}
+          onChange={(next) => {
+            setRange(next);
+            if (next?.from && next?.to) setDateError(false);
+          }}
+          suggestedDays={7}
+        />
+        {dateError && <p className="form-hint">Pick a start and end date on the calendar.</p>}
+      </div>
       <label className="full">Anything else<textarea name="msg" placeholder="Who is coming, what you like to ride, what you want to skip." defaultValue={selectedTrip ? `I want to book ${selectedTrip.name}.` : ''} /></label>
-      <button className="btn btn-lime" type="submit" disabled={sent}>Book / send enquiry <Arrow /></button>
+      <button className="btn btn-lime" type="submit" disabled={sent || sending}>
+        {sending ? 'Sending…' : sent ? 'Enquiry sent' : 'Book / send enquiry'} {!sent && <Arrow />}
+      </button>
       {sent && <p className="form-ok" style={{ display: 'block' }}>Thanks — a planner will reply within a day with dates and next steps.</p>}
     </form>
   );
