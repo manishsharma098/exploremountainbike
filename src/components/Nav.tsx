@@ -12,7 +12,7 @@ export default function Nav() {
   return (
     <>
       <header className="nav">
-        <Link className="logo" href="/"><Mark />{SITE.brand}</Link>
+        <Link className="logo" href="/" aria-label={SITE.brand}><Mark /></Link>
         <nav className="nav-links">
           {LINKS.map(([h, l]) => <Link key={h} href={h} className={pathname.startsWith(h) ? 'active' : ''}>{l}</Link>)}
           <Link className="btn btn-lime" href="/contact">Plan a ride <Arrow /></Link>

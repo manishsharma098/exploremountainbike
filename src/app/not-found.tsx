@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { Img, Mark, Split } from '@/components/ui';
-import { SITE } from '@/lib/data';
 
 export default function NotFound() {
   const ref = useRef<HTMLElement>(null);
@@ -22,8 +21,7 @@ export default function NotFound() {
       <div className="bg"><Img k="lost" priority alt="Fog over a green mountain ridge" /></div>
       <div className="in wrap">
         <div className="nf-top">
-          <Mark />
-          <span className="nf-brand">{SITE.brand}</span>
+          <Mark className="nf-logo" />
           <span className="pill pill-sm pill-lime">404</span>
         </div>
         <h1 className="h-xl"><Split text="Off the route." /></h1>

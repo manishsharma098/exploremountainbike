@@ -9,12 +9,16 @@ export const Arrow = () => (
   </svg>
 );
 
-export const Mark = () => (
-  <span className="logo-mark">
-    <svg viewBox="0 0 24 16" aria-hidden="true">
-      <path d="M1.5 13.5 8 4.5l4 5 4-6.5 6.5 10.5" fill="none" stroke="#0b1410" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  </span>
+/** Full brand mark — replaces old lime circle + text. */
+export const Mark = ({ className = '' }: { className?: string }) => (
+  <img
+    className={`logo-img ${className}`.trim()}
+    src="/logo.webp"
+    alt="Explore Mountain Bike"
+    width={240}
+    height={65}
+    decoding="async"
+  />
 );
 
 /* Fills its positioned parent. */
