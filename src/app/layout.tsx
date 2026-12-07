@@ -32,7 +32,10 @@ export const metadata: Metadata = {
   title: { default: 'Explore — Mountain biking and cycling adventures', template: '%s — Explore' },
   description: 'Mountain biking, road cycling, gravel and bikepacking adventures. Trails, tours and holidays from Explore Mountain Bike.',
   metadataBase: new URL('https://exploremountainbike.com'),
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/favicon.png' },
+  openGraph: {
+    images: [{ url: '/og.png', width: 1200, height: 400 }],
+  },
   verification: {
     google: '22tHshzgPGqVbSw3pY938HPOjktj40XGx_R9-Y-EVP0',
   },
