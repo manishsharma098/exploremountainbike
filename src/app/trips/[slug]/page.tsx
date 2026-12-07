@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import LiveTrip from '@/components/LiveTrip';
 import { BookButton, TripBook } from '@/components/TripBook';
 import { GuideCard, Img, PageHero, Split, TripCard, Who } from '@/components/ui';
 import { TRIPS, REVIEWS, fmtPrice, byId, dest, guide } from '@/lib/data';
+import { LIVE_TOURS, displayTitle, liveBySlug, livePlace } from '@/lib/liveTours';
 
 const DATES = [
   { start: 'Jun 8, 2027', end: 'Jun 16, 2027', spots: 3 },
@@ -19,15 +21,27 @@ const INCLUDED = [
 
 type Params = { params: { slug: string } };
 
-export const generateStaticParams = () => TRIPS.map((t) => ({ slug: t.slug }));
+export const generateStaticParams = () => {
+  const slugs = new Set<string>([...TRIPS.map((t) => t.slug), ...LIVE_TOURS.map((t) => t.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
+};
+
 export const generateMetadata = ({ params }: Params) => {
   const t = byId(TRIPS, 'slug', params.slug);
-  return t ? { title: t.name, description: t.blurb } : {};
+  if (t) return { title: t.name, description: t.blurb };
+  const live = liveBySlug(params.slug);
+  if (!live) return {};
+  const title = displayTitle(live.title);
+  return { title, description: `${title}${livePlace(live) ? ` in ${livePlace(live)}` : ''}.` };
 };
 
 export default function Trip({ params }: Params) {
   const t = byId(TRIPS, 'slug', params.slug);
-  if (!t) notFound();
+  if (!t) {
+    const live = liveBySlug(params.slug);
+    if (!live) notFound();
+    return <LiveTrip t={live} />;
+  }
   const d = dest(t.dest)!, g = guide(t.guide)!;
   const r = REVIEWS.find((x) => x.trip === t.name) || REVIEWS[0];
   const i = TRIPS.indexOf(t);

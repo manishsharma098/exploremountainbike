@@ -2,6 +2,7 @@ import Image, { type ImageProps } from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { IMG, fmtPrice, dest, imgAlt, type Trip, type Guide, type Post, type Review } from '@/lib/data';
+import { displayTitle, liveMoney, livePlace, type LiveTour } from '@/lib/liveTours';
 
 export const Arrow = () => (
   <svg className="arr arr-svg" viewBox="0 0 16 16" aria-hidden="true">
@@ -81,6 +82,25 @@ export const TripCard = ({ t }: { t: Trip }) => {
 };
 
 /* Destination index rail card: open trip details or book in one step. */
+export const LiveTourCard = ({ t }: { t: LiveTour }) => (
+  <Link className="tcard rv" href={`/trips/${t.slug}`}>
+    <div className="im">
+      {t.image ? <img className="cover" src={t.image} alt="" /> : <div className="ph cover" />}
+      <div className="pills">
+        {t.duration ? <span className="pill pill-sm pill-glass">{t.duration}</span> : null}
+        {t.rating != null ? <span className="pill pill-sm pill-lime">{t.rating.toFixed(1)}</span> : null}
+      </div>
+    </div>
+    <div className="row">
+      <div>
+        <div className="h-s">{displayTitle(t.title)}</div>
+        <div className="loc">{livePlace(t)}</div>
+      </div>
+      {t.price != null ? <span className="price-tag"><small>from</small> {liveMoney(t)}</span> : null}
+    </div>
+  </Link>
+);
+
 export const DestTourCard = ({ t }: { t: Trip }) => {
   const d = dest(t.dest)!;
   return (
@@ -139,9 +159,11 @@ export const Thrill = ({ n }: { n: number }) => (
 );
 
 /* Full-bleed hero used by trips, trip, post and destination pages. */
-export const PageHero = ({ k, children, style }: { k: string; children: ReactNode; style?: CSSProperties }) => (
+export const PageHero = ({ k, src, alt = '', children, style }: { k?: string; src?: string; alt?: string; children: ReactNode; style?: CSSProperties }) => (
   <section className="phero" style={style}>
-    <div className="bg"><Img k={k} priority sizes="100vw" quality={68} /></div>
+    <div className="bg">
+      {src ? <img className="cover" src={src} alt={alt} /> : k ? <Img k={k} priority sizes="100vw" quality={68} alt={alt} /> : null}
+    </div>
     <div className="wrap">{children}</div>
   </section>
 );
