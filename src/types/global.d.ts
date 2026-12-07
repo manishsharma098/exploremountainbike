@@ -1,5 +1,7 @@
 import type Lenis from 'lenis';
 
+declare module '*.css';
+
 declare global {
   interface Window {
     __lenis?: Lenis | null;

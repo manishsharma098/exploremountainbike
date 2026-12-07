@@ -30,9 +30,9 @@ export default function Home() {
           <div className="sec-head">
             <div>
               <h2 className="h-l"><Split text="Pick your ride." /></h2>
-              <p className="lead rv">Ten cycling trips, from lakeside roads to high singletrack. Scroll the stack and stop at the one that fits your legs.</p>
+              <p className="lead rv">Live cycling tours you can book. Scroll the stack and stop at the one that fits your legs.</p>
             </div>
-            <Link className="btn btn-ink rv" href="/trips">See all ten trips</Link>
+            <Link className="btn btn-ink rv" href="/trips">See all trips</Link>
           </div>
           <LazyMount minHeight={520}>
             <TripStack />

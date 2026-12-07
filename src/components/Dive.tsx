@@ -3,11 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useMemo } from 'react';
 import { gsap, ScrollTrigger, useGSAP, onLoaderDone } from '@/lib/gsap';
-import { TRIPS, fmtPrice, byId, type Trip } from '@/lib/data';
+import { LIVE_TOURS, displayTitle, liveMoney } from '@/lib/liveTours';
 import { heroSrc } from '@/lib/heroStart';
-import { Arrow, Img } from './ui';
+import { Arrow } from './ui';
 
-const PICKS = ['jungfrau-downhill', 'lauterbrunnen-singletrack', 'dolomites-sella'].map((s) => byId(TRIPS, 'slug', s)).filter((t): t is Trip => !!t);
+const PICKS = LIVE_TOURS.slice(0, 3);
 
 /* Dive layers — high alpine start → forest trail (from /public/images). */
 const DIVE_TOP = 'dz2vmf907cjewzkgzxnx';
@@ -75,8 +75,14 @@ export default function Dive() {
         <div className="dive-cards">
           {PICKS.map((t) => (
             <Link className="mini" href={`/trips/${t.slug}`} key={t.slug}>
-              <div className="im"><Img k={t.img} sizes="160px" /></div>
-              <div className="tx"><b>{t.name}</b><div className="pills"><span className="pill pill-glass">{t.days} days</span><span className="pill pill-lime">from {fmtPrice(t.price)}</span></div></div>
+              <div className="im">{t.image ? <img className="cover" src={t.image} alt="" /> : null}</div>
+              <div className="tx">
+                <b>{displayTitle(t.title)}</b>
+                <div className="pills">
+                  {t.duration ? <span className="pill pill-glass">{t.duration}</span> : null}
+                  {t.price != null ? <span className="pill pill-lime">from {liveMoney(t)}</span> : null}
+                </div>
+              </div>
             </Link>
           ))}
         </div>

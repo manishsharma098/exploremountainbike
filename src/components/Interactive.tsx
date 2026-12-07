@@ -3,7 +3,7 @@ import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { DateRange } from 'react-day-picker';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { DESTS, FAQ, SITE, TRIPS, byId, dest } from '@/lib/data';
+import { DESTS, FAQ, SITE, dest } from '@/lib/data';
 import { BookCalendar } from './BookCalendar';
 import { Arrow } from './ui';
 
@@ -24,13 +24,17 @@ export function Faq() {
   );
 }
 
+/* Public Web3Forms access key (safe in client). Env override for local swaps. */
+const WEB3FORMS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || 'a751e9ba-14b6-47ce-9442-ecd7aa9aedf6';
+
 export function ContactForm() {
   const sp = useSearchParams();
   const selectedDest = dest(sp.get('dest') || '');
-  const selectedTrip = byId(TRIPS, 'slug', sp.get('trip') || '');
-  const whereDefault = selectedTrip?.name || selectedDest?.name || 'Surprise us';
+  const whereDefault = selectedDest?.name || 'Surprise us';
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
   const [range, setRange] = useState<DateRange | undefined>();
   const [dateError, setDateError] = useState(false);
 
@@ -50,6 +54,7 @@ export function ContactForm() {
       return;
     }
     setDateError(false);
+    setError('');
     setSending(true);
 
     const fd = new FormData(form);
@@ -57,27 +62,30 @@ export function ContactForm() {
     const email = String(fd.get('email') || '');
     const where = String(fd.get('where') || '');
     const msg = String(fd.get('msg') || '');
-    const payload = {
-      name,
-      email,
-      where,
-      when: whenLabel,
-      message: msg,
-      _subject: `Explore enquiry — ${where}`,
-      _template: 'table',
-      _replyto: email,
-    };
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+      if (!WEB3FORMS_KEY) throw new Error('missing-key');
+
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Explore enquiry — ${where}`,
+          from_name: name,
+          name,
+          email,
+          replyto: email,
+          where,
+          when: whenLabel,
+          message: msg || '(no extra note)',
+        }),
       });
-      if (!res.ok) throw new Error('send failed');
+      const data = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+      if (!res.ok || !data?.success) throw new Error(data?.message || 'send failed');
       setSent(true);
     } catch {
-      // Fallback: open mail app so enquiry still reaches hello@
+      // Fallback so the enquiry still reaches hello@ if the API is down / not keyed
       const body = [
         `Name: ${name}`,
         `Email: ${email}`,
@@ -87,6 +95,7 @@ export function ContactForm() {
         msg,
       ].join('\n');
       window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Explore enquiry — ${where}`)}&body=${encodeURIComponent(body)}`;
+      setError('Opened your email app to send to hello@. If nothing opened, email us directly.');
       setSent(true);
     } finally {
       setSending(false);
@@ -95,18 +104,17 @@ export function ContactForm() {
 
   return (
     <form className="form rv" onSubmit={submit} noValidate>
-      {(selectedTrip || selectedDest) && (
+      {selectedDest && (
         <p className="form-pick full">
-          Booking{selectedTrip ? `: ${selectedTrip.name}` : ''}{selectedDest ? ` · ${selectedDest.name}` : ''}. Hold a spot free — confirm with a deposit within a week.
+          Enquiry for {selectedDest.name}. Tell us your dates and we reply within a day.
         </p>
       )}
       <label>Your name<input name="name" placeholder="Maria Lindgren" required /></label>
       <label>Email<input name="email" type="email" placeholder="you@email.com" required /></label>
-      <label className="full">Where to / which tour
+      <label className="full">Where to
         <select name="where" defaultValue={whereDefault}>
           <option>Surprise us</option>
           {DESTS.map((d) => <option key={d.slug} value={d.name}>{d.name}</option>)}
-          {TRIPS.map((t) => <option key={t.slug} value={t.name}>{t.name}</option>)}
         </select>
       </label>
       <div className={`full form-when ${dateError ? 'bad' : ''}`}>
@@ -122,11 +130,12 @@ export function ContactForm() {
         />
         {dateError && <p className="form-hint">Pick a start and end date on the calendar.</p>}
       </div>
-      <label className="full">Anything else<textarea name="msg" placeholder="Who is coming, what you like to ride, what you want to skip." defaultValue={selectedTrip ? `I want to book ${selectedTrip.name}.` : ''} /></label>
+      <label className="full">Anything else<textarea name="msg" placeholder="Who is coming, what you like to ride, what you want to skip." /></label>
       <button className="btn btn-lime" type="submit" disabled={sent || sending}>
-        {sending ? 'Sending…' : sent ? 'Enquiry sent' : 'Book / send enquiry'} {!sent && <Arrow />}
+        {sending ? 'Sending…' : sent && !error ? 'Enquiry sent' : 'Book / send enquiry'} {!sent && <Arrow />}
       </button>
-      {sent && <p className="form-ok" style={{ display: 'block' }}>Thanks — a planner will reply within a day with dates and next steps.</p>}
+      {sent && !error && <p className="form-ok" style={{ display: 'block' }}>Thanks — a planner will reply within a day with dates and next steps.</p>}
+      {error ? <p className="form-hint full">{error}</p> : null}
     </form>
   );
 }

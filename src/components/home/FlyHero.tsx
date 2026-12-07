@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { fmtPrice } from '@/lib/data';
 import type { SceneData } from '@/lib/flyScene';
 import {
   DEFAULT_HERO,
@@ -14,12 +13,12 @@ import {
 import { isLab } from '@/lib/lab';
 import { goTo } from '../SmoothScroll';
 
-// Photos from /public/images — the 4 hero shots.
+// Photos from /public/images — the 4 hero shots (mood only, no dummy booking).
 const SLIDES = [
-  { photo: 'dz2vmf907cjewzkgzxnx', d: { hero: 'PATAGONIA' }, t: { slug: 'matterhorn-mtb', name: 'Fitz Roy Trek', place: 'El Chaltén, Argentina', days: 9, level: 'Hard', price: 4200 } },
-  { photo: 'gmomfi44gz39qw1a2ejy', d: { hero: 'FAROE' }, t: { slug: 'lauterbrunnen-singletrack', name: 'Sea Stack Coast', place: 'Vágar, Faroe Islands', days: 7, level: 'Moderate', price: 2800 } },
-  { photo: 's2s5nlxvw2wb5ume1vfb', d: { hero: 'WADI RUM' }, t: { slug: 'lucerne-lakeside-loop', name: 'Desert by Balloon', place: 'Wadi Rum, Jordan', days: 5, level: 'Easy', price: 1900 } },
-  { photo: 'scviyrgei5csln0w0dya', d: { hero: 'BANFF' }, t: { slug: 'interlaken-alpine-road', name: 'Glacier Lakes by Canoe', place: 'Banff, Canada', days: 6, level: 'Easy', price: 2300 } },
+  { photo: 'dz2vmf907cjewzkgzxnx', d: { hero: 'PATAGONIA' }, t: { name: 'High singletrack', place: 'El Chaltén, Argentina' } },
+  { photo: 'gmomfi44gz39qw1a2ejy', d: { hero: 'FAROE' }, t: { name: 'Sea stack coast', place: 'Vágar, Faroe Islands' } },
+  { photo: 's2s5nlxvw2wb5ume1vfb', d: { hero: 'WADI RUM' }, t: { name: 'Desert trails', place: 'Wadi Rum, Jordan' } },
+  { photo: 'scviyrgei5csln0w0dya', d: { hero: 'BANFF' }, t: { name: 'Glacier lakes', place: 'Banff, Canada' } },
 ];
 
 const rotateFromStart = () => {
@@ -345,7 +344,7 @@ export default function FlyHero() {
         {!mobile && (
           <div className="fly-steps" style={{ right: gut }}>
             {slides.map((x, i) => (
-              <button key={x.t.slug} className={i === active ? 'on' : ''} onClick={() => jump(i)}>
+              <button key={x.photo} className={i === active ? 'on' : ''} onClick={() => jump(i)}>
                 <span>{x.t.place}</span><i />
               </button>
             ))}
@@ -360,17 +359,15 @@ export default function FlyHero() {
           {mobile && (
             <div className="fly-bar">
               <div className="fly-bar-name"><i />{s.t.place}</div>
-              <div className="fly-dots">{slides.map((x, i) => <span key={x.t.slug} className={i === active ? 'on' : ''} />)}</div>
+              <div className="fly-dots">{slides.map((x, i) => <span key={x.photo} className={i === active ? 'on' : ''} />)}</div>
             </div>
           )}
-          <Link className="fly-trip" href={`/trips/${s.t.slug}`} style={mobile ? undefined : { right: gut }}>
+          <Link className="fly-trip" href="/trips" style={mobile ? undefined : { right: gut }}>
             <div key={active} className="fly-trip-in">
               <div className="fly-trip-name">{s.t.name}</div>
               <div className="fly-trip-place">{s.t.place}</div>
               <div className="fly-trip-pills">
-                <span>{s.t.days} days</span>
-                <span>{s.t.level}</span>
-                <span className="lime">from {fmtPrice(s.t.price)}</span>
+                <span className="lime">See live tours</span>
               </div>
             </div>
           </Link>

@@ -2,8 +2,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { TRIPS, fmtPrice } from '@/lib/data';
-import { Img } from '../ui';
+import { LIVE_TOURS, displayTitle, liveMoney, livePlace } from '@/lib/liveTours';
 
 /* Sticky cards: each one scales back and darkens as the next slides over it. */
 export default function TripStack() {
@@ -19,18 +18,19 @@ export default function TripStack() {
     });
   }, { scope: ref });
 
+  const tours = LIVE_TOURS.slice(0, 5);
+
   return (
     <div className="stack" ref={ref}>
-      {TRIPS.slice(0, 5).map((t) => (
+      {tours.map((t) => (
         <Link className="stack-card" key={t.slug} href={`/trips/${t.slug}`}>
-          <Img k={t.img} sizes="(max-width: 1400px) 100vw, 1320px" />
-          <h3 className="h-l">{t.name}</h3>
-          <p>{t.blurb}</p>
+          {t.image ? <img src={t.image} alt="" /> : null}
+          <h3 className="h-l">{displayTitle(t.title)}</h3>
+          <p>{livePlace(t)}{t.duration ? ` · ${t.duration}` : ''}</p>
           <div className="pills">
-            <span className="pill pill-lime">{t.activity}</span>
-            <span className="pill pill-glass">{t.days} days</span>
-            <span className="pill pill-glass">{t.level}</span>
-            <span className="pill pill-glass">from {fmtPrice(t.price)}</span>
+            {t.duration ? <span className="pill pill-lime">{t.duration}</span> : null}
+            {t.rating != null ? <span className="pill pill-glass">{t.rating.toFixed(1)}</span> : null}
+            {t.price != null ? <span className="pill pill-glass">from {liveMoney(t)}</span> : null}
           </div>
           <div className="shade" />
         </Link>

@@ -70,7 +70,7 @@ for (const t of tours) {
   t.slug = slug;
 }
 
-const out = tours.slice(0, 48);
+const out = tours.slice(0, 240);
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/live-tours.json', JSON.stringify(out, null, 2) + '\n');
 console.log(`Wrote ${out.length} tours (${tours.length} matched)`);

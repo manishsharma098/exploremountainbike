@@ -17,7 +17,6 @@ export default function Footer() {
         <nav>
           {LINKS.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
           <Link href="/contact">Plan a ride</Link>
-          <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
         </nav>
         <span>© {SITE.year} {SITE.brand}. Rides in the Alps.</span>
       </div>

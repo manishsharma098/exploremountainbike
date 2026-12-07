@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DestTourCard, GuideCard, PageHero, Split } from '@/components/ui';
-import { DESTS, TRIPS, GUIDES, byId } from '@/lib/data';
+import { LiveTourCard, GuideCard, PageHero, Split } from '@/components/ui';
+import { DESTS, GUIDES, byId } from '@/lib/data';
+import { LIVE_TOURS } from '@/lib/liveTours';
 
 type Params = { params: { slug: string } };
 
@@ -14,7 +15,13 @@ export const generateMetadata = ({ params }: Params) => {
 export default function Destination({ params }: Params) {
   const d = byId(DESTS, 'slug', params.slug);
   if (!d) notFound();
-  const trips = TRIPS.filter((t) => t.dest === d.slug), guides = GUIDES.filter((g) => g.dest === d.slug);
+  const guides = GUIDES.filter((g) => g.dest === d.slug);
+  const needle = d.name.toLowerCase();
+  const live = LIVE_TOURS.filter((t) => {
+    const hay = `${t.city} ${t.country} ${t.title}`.toLowerCase();
+    return hay.includes(needle) || (d.country && hay.includes(d.country.toLowerCase()));
+  }).slice(0, 6);
+
   return (
     <>
       <PageHero k={d.img}>
@@ -25,7 +32,7 @@ export default function Destination({ params }: Params) {
         </div>
         <div className="pills rv" style={{ gap: 10, alignItems: 'center' }}>
           <span className="pill pill-glass">Best time · {d.season}</span>
-          <Link className="btn btn-lime btn-sm" href={`/contact?dest=${d.slug}`}>Book a ride here</Link>
+          <Link className="btn btn-lime btn-sm" href={`/contact?dest=${d.slug}`}>Plan a ride here</Link>
         </div>
       </PageHero>
 
@@ -34,7 +41,7 @@ export default function Destination({ params }: Params) {
           <div>
             <h2 className="h-l"><Split text="Why ride | here." /></h2>
             <p className="lead rv" style={{ fontSize: 16, marginTop: 18 }}>{d.about}</p>
-            <Link className="btn btn-ink rv" href={`/contact?dest=${d.slug}`} style={{ marginTop: 28 }}>Book a ride here</Link>
+            <Link className="btn btn-ink rv" href={`/contact?dest=${d.slug}`} style={{ marginTop: 28 }}>Plan a ride here</Link>
           </div>
           <div className="days-card rv">
             {d.facts.map(([label, text]) => (
@@ -53,19 +60,22 @@ export default function Destination({ params }: Params) {
             <div>
               <h2 className="h-l"><Split text="Rides here." /></h2>
               <p className="lead rv" style={{ fontSize: 16 }}>
-                Choose a tour, open details, or book — we hold a spot free and confirm within a week.
+                Live tours you can book. Open a ride for the price and booking page.
               </p>
             </div>
             <Link className="btn btn-line rv" href="/trips">See all trips</Link>
           </div>
-          <div className="dest-rail">
-            {trips.map((t) => <DestTourCard key={t.slug} t={t} />)}
-            <Link className="dest-tour dest-tour-ask" href={`/contact?dest=${d.slug}`}>
-              <span className="h-s">Private week in {d.name}</span>
-              <span>Different dates or a private group? Tell us what you need.</span>
-              <span className="btn btn-ink btn-sm">Book a private week</span>
-            </Link>
-          </div>
+          {live.length > 0 ? (
+            <div className="trip-grid g3">{live.map((t) => <LiveTourCard key={t.slug} t={t} />)}</div>
+          ) : (
+            <div className="dest-rail">
+              <Link className="dest-tour dest-tour-ask" href={`/contact?dest=${d.slug}`}>
+                <span className="h-s">Private week in {d.name}</span>
+                <span>Tell us when you want to ride and we will send three options.</span>
+                <span className="btn btn-ink btn-sm">Plan a private week</span>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
