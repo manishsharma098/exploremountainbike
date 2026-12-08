@@ -1,8 +1,13 @@
 import Link from 'next/link';
 import { Img, Split, StoryCard } from '@/components/ui';
 import { POSTS } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Field notes', description: 'Gear, routes and stories from cycling trips in the Alps.' };
+export const metadata = pageMeta(
+  '/journal',
+  'Field Notes',
+  'Gear, routes and trail notes from mountain bike tours and cycling holidays.',
+);
 
 export default function Journal() {
   const [f, ...rest] = POSTS;

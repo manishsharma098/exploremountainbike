@@ -3,13 +3,14 @@ import { notFound } from 'next/navigation';
 import { LiveTourCard, GuideCard, PageHero, Split } from '@/components/ui';
 import { DESTS, GUIDES, byId } from '@/lib/data';
 import { LIVE_TOURS } from '@/lib/liveTours';
+import { pageMeta } from '@/lib/seo';
 
 type Params = { params: { slug: string } };
 
 export const generateStaticParams = () => DESTS.map((d) => ({ slug: d.slug }));
 export const generateMetadata = ({ params }: Params) => {
   const d = byId(DESTS, 'slug', params.slug);
-  return d ? { title: d.name, description: d.blurb } : {};
+  return d ? pageMeta(`/destinations/${d.slug}`, `${d.name} Mountain Bike Tours`, d.blurb) : {};
 };
 
 export default function Destination({ params }: Params) {

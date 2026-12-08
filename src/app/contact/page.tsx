@@ -2,8 +2,13 @@ import { Suspense } from 'react';
 import { ContactForm, Faq } from '@/components/Interactive';
 import { Img, Split } from '@/components/ui';
 import { SITE } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Plan a ride', description: 'Tell us how you want to ride in the Alps.' };
+export const metadata = pageMeta(
+  '/contact',
+  'Plan a Mountain Bike Tour',
+  'Plan a mountain bike tour or cycling holiday. Tell us the dates and how you like to ride.',
+);
 
 export default function Contact() {
   return (

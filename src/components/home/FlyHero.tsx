@@ -332,7 +332,7 @@ export default function FlyHero() {
 
         {!mobile && (
           <div className="fly-intro" style={{ left: gut }}>
-            <h1>Trips for people who would rather be outside. Small groups, big places, guides who grew up there.</h1>
+            <h1>Mountain bike tours for people who would rather be outside. Small groups, big places, guides who grew up there.</h1>
             <div className="fly-btns">
               <Link className="fly-btn fly-btn-lime" href="/trips">Find your trip <Arrow /></Link>
               <Link className="fly-btn fly-btn-glass" href="/about">How it works</Link>
@@ -357,10 +357,13 @@ export default function FlyHero() {
 
         <div className={mobile ? 'fly-mobile' : 'fly-contents'} style={mobile ? { left: gut, right: gut } : undefined}>
           {mobile && (
-            <div className="fly-bar">
-              <div className="fly-bar-name"><i />{s.t.place}</div>
-              <div className="fly-dots">{slides.map((x, i) => <span key={x.photo} className={i === active ? 'on' : ''} />)}</div>
-            </div>
+            <>
+              <h1 className="fly-mobile-h1">Mountain bike tours for people who would rather be outside. Small groups, big places, guides who grew up there.</h1>
+              <div className="fly-bar">
+                <div className="fly-bar-name"><i />{s.t.place}</div>
+                <div className="fly-dots">{slides.map((x, i) => <span key={x.photo} className={i === active ? 'on' : ''} />)}</div>
+              </div>
+            </>
           )}
           <Link className="fly-trip" href="/trips" style={mobile ? undefined : { right: gut }}>
             <div key={active} className="fly-trip-in">

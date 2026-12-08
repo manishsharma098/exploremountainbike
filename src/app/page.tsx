@@ -5,6 +5,16 @@ import LazyMount from '@/components/LazyMount';
 import FlyHero from '@/components/home/FlyHero';
 import { POSTS } from '@/lib/data';
 import { DEFAULT_HERO, heroSrc828, heroSrcSet, HERO_SIZES } from '@/lib/heroStart';
+import { pageMeta } from '@/lib/seo';
+
+const homeTitle = 'Mountain Bike Tours & Cycling Holidays | Explore Mountain Bike';
+const homeDescription = 'Book mountain bike tours, gravel rides, road cycling and bikepacking holidays. Live prices, small groups, and guides who know the trails.';
+
+export const metadata = {
+  ...pageMeta('/', homeTitle, homeDescription),
+  // Root page does not receive the layout title template.
+  title: { absolute: homeTitle },
+};
 
 const TripStack = dynamic(() => import('@/components/home/TripStack'), { ssr: false });
 const TrailMap = dynamic(() => import('@/components/home/TrailMap'), { ssr: false });
@@ -30,7 +40,7 @@ export default function Home() {
           <div className="sec-head">
             <div>
               <h2 className="h-l"><Split text="Pick your ride." /></h2>
-              <p className="lead rv">Live cycling tours you can book. Scroll the stack and stop at the one that fits your legs.</p>
+              <p className="lead rv">Live mountain bike tours and cycling holidays you can book. Scroll the stack and stop at the one that fits your legs.</p>
             </div>
             <Link className="btn btn-ink rv" href="/trips">See all trips</Link>
           </div>

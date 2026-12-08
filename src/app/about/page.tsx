@@ -2,8 +2,13 @@ import Link from 'next/link';
 import { AboutFx } from '@/components/Interactive';
 import { GuideCard, Img, Split } from '@/components/ui';
 import { DESTS, GUIDES, SITE } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'About', description: 'We ride every route before you do.' };
+export const metadata = pageMeta(
+  '/about',
+  'About',
+  'Explore Mountain Bike runs small-group mountain bike tours and cycling holidays with local guides.',
+);
 
 const STATS = [['10', '', 'routes, each one ridden first'], ['8', '', 'riders at most in a group'], ['24', 'h', 'to reply to every message'], ['0', '', 'coach tours or surprise detours']];
 const RULES = [

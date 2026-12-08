@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import LiveTrip from '@/components/LiveTrip';
 import { LIVE_TOURS, displayTitle, liveBySlug, livePlace } from '@/lib/liveTours';
+import { pageMeta } from '@/lib/seo';
 
 type Params = { params: { slug: string } };
 
@@ -10,7 +11,9 @@ export const generateMetadata = ({ params }: Params) => {
   const live = liveBySlug(params.slug);
   if (!live) return {};
   const title = displayTitle(live.title);
-  return { title, description: `${title}${livePlace(live) ? ` in ${livePlace(live)}` : ''}.` };
+  const place = livePlace(live);
+  const description = [title, place, live.duration].filter(Boolean).join('. ') + '. Book this cycling tour.';
+  return pageMeta(`/trips/${live.slug}`, title, description);
 };
 
 export default function Trip({ params }: Params) {

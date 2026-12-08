@@ -65,7 +65,7 @@ export default function Dive() {
         <svg className="speed" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">
           {lines.map((l, i) => <line key={i} x1={l.x1.toFixed(1)} y1={l.y1.toFixed(1)} x2={l.x2.toFixed(1)} y2={l.y2.toFixed(1)} stroke={`rgba(255,255,255,${l.o.toFixed(2)})`} strokeWidth={l.w.toFixed(2)} />)}
         </svg>
-        <h1 className="dive-title">Drop in.</h1>
+        <p className="dive-title">Drop in.</p>
         <div className="dive-cta"><i>↓</i>Scroll the descent</div>
         <div className="dive-copy">
           <h2 className="h-xl">The trail opens.</h2>

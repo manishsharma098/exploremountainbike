@@ -2,14 +2,19 @@ import { Suspense } from 'react';
 import TripsBrowse from '@/components/TripsBrowse';
 import { PageHero, Split } from '@/components/ui';
 import { LIVE_TOURS } from '@/lib/liveTours';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Trips', description: 'Live cycling and mountain bike tours you can book.' };
+export const metadata = pageMeta(
+  '/trips',
+  'Mountain Bike Tours',
+  'Mountain bike tours, e-bike rides and cycling holidays you can book. See the place, the time and the live price.',
+);
 
 export default function Trips() {
   return (
     <>
       <PageHero k="hero-lakes" style={{ height: '58vh', minHeight: 380 }}>
-        <h1 className="h-xl"><Split text="Rides you | can book." /></h1>
+        <h1 className="h-xl"><Split text="Mountain bike | tours you | can book." /></h1>
         <div className="phero-side rv">
           <p>Live cycling tours from the catalogue, with the price and time shown up front. Book on the operator page.</p>
           <div className="pills">

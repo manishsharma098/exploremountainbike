@@ -175,6 +175,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .fly-trip-pills span { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .fly-trip-pills .lime { background: var(--lime); color: var(--ink); }
 .fly-mobile { position: absolute; bottom: 96px; display: flex; flex-direction: column; gap: 10px; z-index: 2; }
+.fly-mobile-h1 { margin: 0; font-family: var(--body); font-size: 15px; line-height: 1.35; font-weight: 400; color: #fff; text-shadow: 0 1px 18px rgba(0,0,0,.45); }
 .fly-mobile .fly-trip { position: relative; width: auto; bottom: auto; }
 .fly-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; padding: 0 8px 0 16px; border-radius: 999px; background: rgba(10,17,13,.5); font-family: var(--body); }
 .fly-bar-name { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

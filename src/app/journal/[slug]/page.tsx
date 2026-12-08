@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHero, Split, StoryCard } from '@/components/ui';
 import { POSTS, POST_BODY, byId } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 
 type Params = { params: { slug: string } };
 
 export const generateStaticParams = () => POSTS.map((p) => ({ slug: p.slug }));
 export const generateMetadata = ({ params }: Params) => {
   const p = byId(POSTS, 'slug', params.slug);
-  return p ? { title: p.title, description: p.excerpt } : {};
+  return p ? pageMeta(`/journal/${p.slug}`, p.title, p.excerpt) : {};
 };
 
 export default function Post({ params }: Params) {

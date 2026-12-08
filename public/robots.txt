@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://www.exploremountainbike.com
+Sitemap: https://www.exploremountainbike.com/sitemap.xml
