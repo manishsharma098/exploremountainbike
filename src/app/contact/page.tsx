@@ -32,22 +32,26 @@ export default function Contact() {
             <p className="lead rv">Pick a destination and tour, send a few lines, and we hold a spot for free. A planner replies within a day with dates and price.</p>
             <Suspense fallback={null}><ContactForm /></Suspense>
           </div>
-          <div className="contact-side rv">
-            <div className="im"><Img k="hero-valley" priority sizes="(max-width: 809px) 100vw, 40vw" /><span className="pill pill-sm pill-lime">Three ride ideas within a day</span></div>
-            <div className="info">
-              <div><i /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
-              <div><i />We reply within a day, Monday to Saturday</div>
-              <div><i />Zurich and Interlaken, by appointment</div>
+          <div className="pin-center">
+            <div className="contact-side rv">
+              <div className="im"><Img k="hero-valley" priority sizes="(max-width: 809px) 100vw, 40vw" /><span className="pill pill-sm pill-lime">Three ride ideas within a day</span></div>
+              <div className="info">
+                <div><i /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+                <div><i />We reply within a day, Monday to Saturday</div>
+                <div><i />Zurich and Interlaken, by appointment</div>
+              </div>
             </div>
           </div>
         </div></div>
       </section>
       <section className="wrap">
         <div className="faq">
-          <div>
-            <h2 className="h-l"><Split text="Questions, | answered." /></h2>
-            <p className="lead rv">The things people ask most before they book. Anything else, write to us and a planner replies within a day.</p>
-            <a className="btn btn-ink rv" href={`mailto:${SITE.email}`}>Email a planner</a>
+          <div className="pin-center">
+            <div>
+              <h2 className="h-l"><Split text="Questions, | answered." /></h2>
+              <p className="lead rv">The things people ask most before they book. Anything else, write to us and a planner replies within a day.</p>
+              <a className="btn btn-ink rv" href={`mailto:${SITE.email}`}>Email a planner</a>
+            </div>
           </div>
           <Faq />
         </div>

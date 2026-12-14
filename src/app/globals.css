@@ -510,7 +510,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ===== Contact ===== */
 .contact { padding: 140px 0 100px; }
-.contact-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; max-width: 1120px; margin: 0 auto; }
+.contact-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; max-width: 1120px; margin: 0 auto; align-items: start; }
+.pin-center { position: sticky; align-self: start; height: auto; }
+.contact-grid .pin-center { top: max(96px, calc(50dvh - 290px)); }
+.faq .pin-center { top: max(96px, calc(50dvh - 147px)); }
 .contact .h-l { font-size: 96px; line-height: .9; letter-spacing: -.055em; }
 .contact .lead { font-size: 16px; margin: 32px 0 36px; max-width: 560px; color: var(--ink); opacity: .8; }
 .form { background: #fff; border-radius: 24px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -532,7 +535,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .info div { display: flex; align-items: center; gap: 12px; }
 .info i { width: 14px; height: 14px; border-radius: 4px; background: var(--lime); flex: none; }
 .info a { text-decoration: underline; text-underline-offset: 3px; }
-.faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; max-width: 1120px; margin: 0 auto; padding: 100px 0 160px; }
+.faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; max-width: 1120px; margin: 0 auto; padding: 100px 0 160px; align-items: start; }
 .faq .h-l { font-size: 64px; }
 .faq .lead { font-size: 16px; margin: 22px 0 28px; color: var(--ink); opacity: .75; }
 .faq-item { border-bottom: 1px solid rgba(11,20,16,.12); }
@@ -815,6 +818,7 @@ html.is-404 .nf { position: fixed; inset: 0; z-index: 200; height: 100%; min-hei
   .dest-grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
   .guide-grid, .rules { grid-template-columns: 1fr; }
   .contact { padding: 120px 0 60px; } .contact-grid, .faq { grid-template-columns: 1fr; gap: 40px; }
+  .pin-center, .contact-grid .pin-center, .faq .pin-center { position: static; top: auto; }
   .contact .h-l { font-size: 52px; } .form { grid-template-columns: 1fr; }
   .faq { padding: 60px 0 100px; } .faq .h-l { font-size: 44px; } .faq-q { font-size: 19px; }
   .split, .featured, .meet, .trip-split, .trip-days-split { grid-template-columns: 1fr; gap: 28px; }
