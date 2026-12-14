@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE, LINKS, PHOTO_CREDITS } from '@/lib/data';
+import { SITE, LINKS, DESTS, PHOTO_CREDITS } from '@/lib/data';
 import { Arrow, Img, Split } from './ui';
 
 export default function Footer() {
@@ -13,6 +13,11 @@ export default function Footer() {
           <a className="btn btn-glass btn-sm" href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>
       </div>
+      <nav className="footer-places" aria-label="Places">
+        {DESTS.map((d) => (
+          <Link key={d.slug} href={`/destinations/${d.slug}`}>{d.name}</Link>
+        ))}
+      </nav>
       <div className="footer-bar">
         <nav>
           {LINKS.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}

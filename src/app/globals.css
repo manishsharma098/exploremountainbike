@@ -316,6 +316,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer-main { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px 32px 28px; }
 .footer-main .h-xl { margin-bottom: 26px; color: #fff; font-size: clamp(48px, 7vw, 100px); line-height: .92; max-width: 14ch; }
 .footer-main .col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-places { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 48px 16px; }
+.footer-places a { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.82); transition: color .25s; }
+.footer-places a:hover { color: var(--lime); }
 .footer-bar { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 26px; margin: 0 32px 28px; border-radius: 18px; border: 1px solid rgba(255,255,255,.14); background: rgba(11,20,16,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .footer-bar nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .footer-bar a, .footer-bar span { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.92); transition: color .25s; }
@@ -327,6 +330,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .phero .bg { position: absolute; left: 0; right: 0; top: -7.5%; height: 115%; will-change: transform; }
 .phero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,20,16,.25) 0%, rgba(11,20,16,0) 35%, rgba(11,20,16,.55) 100%); }
 .phero .wrap { position: relative; z-index: 2; padding-bottom: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.phero-copy { max-width: 680px; }
+.phero h1.place-title { font-size: clamp(48px, 5.6vw, 80px); max-width: 16ch; margin: 18px 0 22px; }
 .phero .lead { color: rgba(255,255,255,.86); }
 .phero-side { max-width: 320px; }
 .phero-side p { font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.86); margin-bottom: 20px; }
@@ -482,6 +487,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .dcard:hover .im img { transform: scale(1.07); }
 .dcard .im .pill { position: absolute; left: 12px; bottom: 12px; }
 .dcard b { display: block; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.03em; line-height: 1.1; }
+.dest-faq { display: grid; gap: 28px; max-width: 720px; margin-top: 36px; }
+.dest-faq h3 { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.03em; margin-bottom: 8px; }
+.dest-faq p { font-size: 16px; line-height: 1.6; color: var(--muted); }
 .dcard span { font-size: 13px; color: var(--muted); }
 .guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 24px; }
 .guide .im { position: relative; aspect-ratio: 310 / 400; border-radius: 20px; overflow: hidden; margin-bottom: 18px; }
@@ -777,6 +785,7 @@ html.is-404 .nf { position: fixed; inset: 0; z-index: 200; height: 100%; min-hei
   .footer { min-height: 540px; }
   .footer-main { padding: 40px 20px 22px; }
   .footer-main .h-xl { font-size: 48px; max-width: none; }
+  .footer-places { margin: 0 20px 12px; }
   .footer-bar { flex-direction: column; gap: 12px; align-items: flex-start; padding: 18px 18px; margin: 0 16px 20px; }
   .photo-credits { margin: 0 16px 20px; }
   .dest-index { padding-top: 64px; }

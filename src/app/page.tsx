@@ -1,9 +1,10 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { Arrow, Split, StoryCard } from '@/components/ui';
+import { Arrow, Img, Split, StoryCard } from '@/components/ui';
 import LazyMount from '@/components/LazyMount';
 import FlyHero from '@/components/home/FlyHero';
 import { BLOGS } from '@/data/blogs';
+import { DESTS } from '@/lib/data';
 import { DEFAULT_HERO, heroSrc828, heroSrcSet, HERO_SIZES } from '@/lib/heroStart';
 import { pageMeta } from '@/lib/seo';
 
@@ -21,6 +22,8 @@ const TrailMap = dynamic(() => import('@/components/home/TrailMap'), { ssr: fals
 const Postcards = dynamic(() => import('@/components/home/Postcards'), { ssr: false });
 const Reviews = dynamic(() => import('@/components/home/Reviews'), { ssr: false });
 const Activities = dynamic(() => import('@/components/Activities'), { ssr: false });
+
+const ridePlaces = [...DESTS].sort((a, b) => Number(b.slug === 'dolomites') - Number(a.slug === 'dolomites'));
 
 export default function Home() {
   return (
@@ -53,6 +56,25 @@ export default function Home() {
       <LazyMount minHeight={640}>
         <TrailMap />
       </LazyMount>
+
+      <section className="sec">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <h2 className="h-l"><Split text="Where we ride." /></h2>
+              <p className="lead rv">Mountain bike tours and cycling holidays in the Alps. The Dolomites week is the one people ask for first.</p>
+            </div>
+          </div>
+          <div className="dest-grid">
+            {ridePlaces.map((d) => (
+              <Link className="dcard rv" href={`/destinations/${d.slug}`} key={d.slug}>
+                <div className="im"><Img k={d.img} sizes="(max-width: 809px) 50vw, 20vw" /><span className="pill pill-sm pill-white">{d.season}</span></div>
+                <b>{d.linkLabel}</b><span>{d.country}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="acts">
         <div className="wrap">

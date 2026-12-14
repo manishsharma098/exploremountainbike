@@ -45,7 +45,7 @@ export default function Post({ params }: Params) {
             {places.map((d, i) => (
               <span key={d!.slug}>
                 {i > 0 && ' · '}
-                <Link href={`/destinations/${d!.slug}`}>{d!.name}</Link>
+                <Link href={`/destinations/${d!.slug}`}>{places.length === 1 ? d!.linkLabel : d!.name}</Link>
               </span>
             ))}
           </p>

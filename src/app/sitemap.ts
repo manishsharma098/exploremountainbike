@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/journal', priority: 0.7 },
     { path: '/about', priority: 0.6 },
     { path: '/contact', priority: 0.6 },
-    ...DESTS.map((d) => ({ path: `/destinations/${d.slug}`, priority: 0.8 })),
+    ...DESTS.map((d) => ({ path: `/destinations/${d.slug}`, priority: d.slug === 'dolomites' ? 0.9 : 0.8 })),
     ...BLOGS.map((p) => ({ path: `/journal/${p.slug}`, priority: 0.5 })),
     ...LIVE_TOURS.map((t) => ({ path: `/trips/${t.slug}`, priority: 0.6 })),
   ];

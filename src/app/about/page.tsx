@@ -51,7 +51,7 @@ export default function About() {
             {DESTS.map((d) => (
               <Link className="dcard rv" href={`/destinations/${d.slug}`} key={d.slug}>
                 <div className="im"><Img k={d.img} sizes="(max-width: 809px) 50vw, 20vw" /><span className="pill pill-sm pill-white">{d.season}</span></div>
-                <b>{d.name}</b><span>{d.country}</span>
+                <b>{d.linkLabel}</b><span>{d.country}</span>
               </Link>
             ))}
           </div>
