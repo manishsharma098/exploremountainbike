@@ -1,9 +1,16 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { LiveTourCard, GuideCard, PageHero, Split } from '@/components/ui';
+import { JsonLd } from '@/components/JsonLd';
+import { LiveTourCard, GuideCard, PageHero, Split, StoryCard } from '@/components/ui';
+import { blogsForPlace } from '@/data/blogs';
 import { DESTS, GUIDES, byId } from '@/lib/data';
 import { LIVE_TOURS } from '@/lib/liveTours';
-import { pageMeta } from '@/lib/seo';
+import { crumbList, pageMeta } from '@/lib/seo';
+
+const PLACE_TERMS: Record<string, string[]> = {
+  'st-moritz': ['st. moritz', 'st moritz', 'engadin'],
+  lucerne: ['lake lucerne'],
+};
 
 type Params = { params: { slug: string } };
 
@@ -17,14 +24,16 @@ export default function Destination({ params }: Params) {
   const d = byId(DESTS, 'slug', params.slug);
   if (!d) notFound();
   const guides = GUIDES.filter((g) => g.dest === d.slug);
-  const needle = d.name.toLowerCase();
+  const notes = blogsForPlace(d.slug);
+  const terms = [d.name.toLowerCase(), ...(PLACE_TERMS[d.slug] || [])];
   const live = LIVE_TOURS.filter((t) => {
-    const hay = `${t.city} ${t.country} ${t.title}`.toLowerCase();
-    return hay.includes(needle) || (d.country && hay.includes(d.country.toLowerCase()));
+    const hay = `${t.city} ${t.title}`.toLowerCase();
+    return terms.some((term) => hay.includes(term));
   }).slice(0, 6);
 
   return (
     <>
+      <JsonLd data={crumbList([{ name: 'Home', path: '/' }, { name: d.name, path: `/destinations/${d.slug}` }])} />
       <PageHero k={d.img}>
         <div>
           <span className="pill pill-sm pill-white rv">{d.country}</span>
@@ -79,6 +88,18 @@ export default function Destination({ params }: Params) {
           )}
         </div>
       </section>
+
+      {notes.length > 0 && (
+        <section className="sec" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 className="h-l"><Split text="Notes from here." /></h2>
+              <Link className="btn btn-line rv" href="/journal">Journal</Link>
+            </div>
+            <div className="story-grid">{notes.map((p) => <StoryCard key={p.slug} p={p} excerpt />)}</div>
+          </div>
+        </section>
+      )}
 
       {guides.length > 0 && (
         <section className="sec" style={{ paddingTop: 0 }}>

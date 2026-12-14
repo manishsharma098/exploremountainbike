@@ -2,6 +2,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { DateRange } from 'react-day-picker';
+import { track } from '@/lib/analytics';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { DESTS, FAQ, SITE, dest } from '@/lib/data';
 import { BookCalendar } from './BookCalendar';
@@ -62,6 +63,11 @@ export function ContactForm() {
     const email = String(fd.get('email') || '');
     const where = String(fd.get('where') || '');
     const msg = String(fd.get('msg') || '');
+    track('form_submit', {
+      form_name: 'contact',
+      tour_name: where,
+      button_location: 'contact_form',
+    });
 
     try {
       if (!WEB3FORMS_KEY) throw new Error('missing-key');
@@ -83,6 +89,16 @@ export function ContactForm() {
       });
       const data = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
       if (!res.ok || !data?.success) throw new Error(data?.message || 'send failed');
+      track('form_success', {
+        form_name: 'contact',
+        tour_name: where,
+        button_location: 'contact_form',
+      });
+      track('tour_enquiry', {
+        form_name: 'contact',
+        tour_name: where,
+        button_location: 'contact_form',
+      });
       setSent(true);
     } catch {
       // Fallback so the enquiry still reaches hello@ if the API is down / not keyed

@@ -1,7 +1,8 @@
 import Image, { type ImageProps } from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
-import { IMG, fmtPrice, dest, imgAlt, type Trip, type Guide, type Post, type Review } from '@/lib/data';
+import type { Blog } from '@/data/blogs';
+import { IMG, fmtPrice, dest, imgAlt, type Trip, type Guide, type Review } from '@/lib/data';
 import { displayTitle, liveMoney, livePlace, type LiveTour } from '@/lib/liveTours';
 
 export const Arrow = () => (
@@ -85,7 +86,7 @@ export const TripCard = ({ t }: { t: Trip }) => {
 export const LiveTourCard = ({ t }: { t: LiveTour }) => (
   <Link className="tcard rv" href={`/trips/${t.slug}`}>
     <div className="im">
-      {t.image ? <img className="cover" src={t.image} alt="" /> : <div className="ph cover" />}
+        {t.image ? <img className="cover" src={t.image} alt={displayTitle(t.title)} /> : <div className="ph cover" />}
       <div className="pills">
         {t.duration ? <span className="pill pill-sm pill-glass">{t.duration}</span> : null}
         {t.rating != null ? <span className="pill pill-sm pill-lime">{t.rating.toFixed(1)}</span> : null}
@@ -127,7 +128,7 @@ export const DestTourCard = ({ t }: { t: Trip }) => {
   );
 };
 
-export const StoryCard = ({ p, excerpt }: { p: Post; excerpt?: boolean }) => (
+export const StoryCard = ({ p, excerpt }: { p: Blog; excerpt?: boolean }) => (
   <Link className="story rv" href={`/journal/${p.slug}`}>
     <div className="im"><Img k={p.img} sizes="(max-width: 809px) 100vw, 33vw" /><span className="pill pill-white">{p.cat}</span></div>
     <div className="h-s">{p.title}</div>

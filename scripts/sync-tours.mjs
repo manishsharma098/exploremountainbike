@@ -1,10 +1,32 @@
 /**
  * Pull bike tours from Horizon and write src/data/live-tours.json.
- * Key stays in the environment — never written to the JSON.
+ * Reads HORIZON_API_KEY from the environment or from .env. The key is never written to the JSON.
  *
- *   HORIZON_API_KEY=... node scripts/sync-tours.mjs
+ *   node scripts/sync-tours.mjs
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+function loadDotEnv() {
+  try {
+    const text = readFileSync(new URL('../.env', import.meta.url), 'utf8');
+    for (const line of text.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eq = trimmed.indexOf('=');
+      if (eq < 1) continue;
+      const name = trimmed.slice(0, eq).trim();
+      let value = trimmed.slice(eq + 1).trim();
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      if (!process.env[name]) process.env[name] = value;
+    }
+  } catch {
+    // .env is optional when HORIZON_API_KEY is already exported.
+  }
+}
+
+loadDotEnv();
 
 const key = process.env.HORIZON_API_KEY;
 if (!key) {

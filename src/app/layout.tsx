@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import localFont from 'next/font/local';
+import Script from 'next/script';
 import './globals.css';
-import Analytics from '@/components/Analytics';
+import Analytics, { PageViewTracker } from '@/components/Analytics';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { GA_MEASUREMENT_ID, GTM_ID } from '@/lib/analytics';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 import { SITE } from '@/lib/data';
 
@@ -39,7 +41,6 @@ export const metadata: Metadata = {
   },
   description,
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: '/' },
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png' },
@@ -76,6 +77,7 @@ const jsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       description,
+      inLanguage: 'en',
     },
   ],
 };
@@ -84,6 +86,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
+          }}
+        />
+        <Script id="gtm" strategy="afterInteractive">{`
+          window.dataLayer=window.dataLayer||[];
+          window.dataLayer.push({ga_measurement_id:${JSON.stringify(GA_MEASUREMENT_ID)}});
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer',${JSON.stringify(GTM_ID)});
+        `}</Script>
         <script
           dangerouslySetInnerHTML={{
             // No intro loader — mark ready immediately so hero / scroll / FX boot without waiting.
@@ -92,6 +108,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Analytics />
+        <Suspense fallback={null}>
+          <PageViewTracker />
+        </Suspense>
         <SmoothScroll />
         <Nav />
         <main>{children}</main>

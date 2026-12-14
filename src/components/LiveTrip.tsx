@@ -7,6 +7,8 @@ import {
   livePlace,
   type LiveTour,
 } from '@/lib/liveTours';
+import { JsonLd } from './JsonLd';
+import { crumbList } from '@/lib/seo';
 import { LiveTourCard, PageHero, Split } from './ui';
 
 export default function LiveTrip({ t }: { t: LiveTour }) {
@@ -42,7 +44,12 @@ export default function LiveTrip({ t }: { t: LiveTour }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={schema} />
+      <JsonLd data={crumbList([
+        { name: 'Home', path: '/' },
+        { name: 'Trips', path: '/trips' },
+        { name: title, path: `/trips/${t.slug}` },
+      ])} />
       <PageHero src={t.image} alt={title}>
         <div className="phero-main">
           {place ? <p className="small rv" style={{ marginBottom: 14, opacity: 0.9 }}>{place}</p> : null}

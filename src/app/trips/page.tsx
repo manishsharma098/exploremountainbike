@@ -6,8 +6,8 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta(
   '/trips',
-  'Mountain Bike Tours',
-  'Mountain bike tours, e-bike rides and cycling holidays you can book. See the place, the time and the live price.',
+  'Live Cycling Tours You Can Book',
+  'Book live cycling tours and e-bike rides. See the place, the time and the price, then continue on the operator page.',
 );
 
 export default function Trips() {

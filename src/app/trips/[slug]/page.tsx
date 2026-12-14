@@ -13,7 +13,12 @@ export const generateMetadata = ({ params }: Params) => {
   const title = displayTitle(live.title);
   const place = livePlace(live);
   const description = [title, place, live.duration].filter(Boolean).join('. ') + '. Book this cycling tour.';
-  return pageMeta(`/trips/${live.slug}`, title, description);
+  return pageMeta(
+    `/trips/${live.slug}`,
+    title,
+    description,
+    live.image ? { url: live.image, alt: title } : undefined,
+  );
 };
 
 export default function Trip({ params }: Params) {

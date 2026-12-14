@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Arrow, Split, StoryCard } from '@/components/ui';
 import LazyMount from '@/components/LazyMount';
 import FlyHero from '@/components/home/FlyHero';
-import { POSTS } from '@/lib/data';
+import { BLOGS } from '@/data/blogs';
 import { DEFAULT_HERO, heroSrc828, heroSrcSet, HERO_SIZES } from '@/lib/heroStart';
 import { pageMeta } from '@/lib/seo';
 
@@ -85,7 +85,7 @@ export default function Home() {
             <h2 className="h-l"><Split text="Field notes." /></h2>
             <Link className="btn btn-line rv" href="/journal">Read the journal</Link>
           </div>
-          <div className="story-grid">{POSTS.slice(0, 3).map((p) => <StoryCard key={p.slug} p={p} excerpt />)}</div>
+          <div className="story-grid">{BLOGS.slice(0, 3).map((p) => <StoryCard key={p.slug} p={p} excerpt />)}</div>
         </div>
       </section>
 

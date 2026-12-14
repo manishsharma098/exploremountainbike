@@ -7,6 +7,7 @@ declare global {
     __lenis?: Lenis | null;
     __loaderDone?: boolean;
     __heroStart?: string;
+    dataLayer?: Array<Record<string, unknown>>;
   }
 }
 

@@ -224,35 +224,6 @@ export const ACTIVITIES = [
   { name: 'Cycling holidays', line: 'A full week of riding, with the logistics already done.', thrill: 2, trips: 10, img: 'a-holiday' },
 ];
 
-export const POSTS = [
-  { slug: 'the-rain-jacket-test-that-matters', title: 'The rain jacket test that matters', cat: 'Gear', date: 'October 5, 2026', img: 'j1',
-    excerpt: 'Skip the lab numbers. Our guides rate a jacket by one wet descent into Lauterbrunnen.' },
-  { slug: 'train-for-a-hard-trek-in-eight-weeks', title: 'Train for a hard ride in eight weeks', cat: 'Notes', date: 'October 19, 2026', img: 'j2',
-    excerpt: 'The simple plan we send before a Hard trip. Hills, a weekly long ride and one rest day you must not skip.' },
-  { slug: 'five-swims-worth-the-cold', title: 'Five lakes worth the stop', cat: 'Places', date: 'November 3, 2026', img: 'j3',
-    excerpt: 'From Brienz to the Engadin. The swim spots our groups actually use after a climb.' },
-  { slug: 'the-guide-who-reads-the-wind', title: 'The guide who reads the wind', cat: 'Stories', date: 'September 21, 2026', img: 'j4',
-    excerpt: 'Lukas has led the Matterhorn loop for fourteen years. He still looks at the ridge before the forecast.' },
-  { slug: 'what-we-pack-for-ten-days-on-the-trail', title: 'What we pack for eight days on the bike', cat: 'Gear', date: 'September 8, 2026', img: 'j5',
-    excerpt: 'A light kit, one luxury and the three things we always leave at the hotel.' },
-  { slug: 'mountain-huts-worth-the-climb', title: 'Huts worth the last climb', cat: 'Places', date: 'August 24, 2026', img: 'j6',
-    excerpt: 'Hot soup, a bike cellar and the best sunrise seats in the Alps and the Dolomites.' },
-  { slug: 'a-night-with-no-signal-above-zermatt', title: 'A night with no signal above Zermatt', cat: 'Stories', date: 'August 10, 2026', img: 'j7',
-    excerpt: 'Tea on the hut stove, a sky full of stars and a quiet you forgot existed.' },
-  { slug: 'walking-the-bernese-fog', title: 'Riding the Bernese fog', cat: 'Places', date: 'July 27, 2026', img: 'j8',
-    excerpt: 'In the Oberland the weather changes every ten minutes. That is the whole point of the route.' },
-  { slug: 'how-we-choose-a-guide', title: 'How we choose a guide', cat: 'Notes', date: 'July 13, 2026', img: 'j9',
-    excerpt: 'Local, certified for the riding, and the first to turn the group around when it matters.' },
-];
-
-export const POST_BODY = [
-  { p: 'Some of the best moments on our rides come in the minute after something hard. Here is what the guides talk about when the day is done.' },
-  { h: 'Start slower than you think', p: 'The first day sets the tone. Ride at a pace where you can still talk, and let the mountain decide when to push.' },
-  { h: 'Listen to the locals', p: 'The person who grew up on the route knows which pass is still closed and where the light lands at six. Ask them everything.' },
-  { h: 'Leave room for nothing', p: 'One big ride a day, then the afternoon belongs to the lake, the village or a long lunch. Some of the best hours are the ones off the bike.' },
-  { p: 'Bring a layer, a honest pair of shoes and no fixed plan for the weather. The rest tends to sort itself out.' },
-];
-
 export const REVIEWS = [
   { who: 'Hannah Weiss', city: 'Berlin', trip: 'Matterhorn MTB Circuit', img: 'gal-matterhorn', text: 'Nine days and I organised nothing. Lukas timed every climb to the light. The ridge above Zermatt is still my lock screen.' },
   { who: 'Tom Okafor', city: 'London', trip: 'Lauterbrunnen Singletrack', img: 'gal-lauterbrunnen', text: 'I came for the descents and stayed for the fog in the trees. Small group, warm chalets and a guide who knew every trail by name.' },
@@ -317,6 +288,5 @@ export type Trip = (typeof TRIPS)[number];
 export type Dest = (typeof DESTS)[number];
 export type Guide = (typeof GUIDES)[number];
 export type Activity = (typeof ACTIVITIES)[number];
-export type Post = (typeof POSTS)[number];
 export type Review = (typeof REVIEWS)[number];
 export type Postcard = (typeof POSTCARDS)[number];

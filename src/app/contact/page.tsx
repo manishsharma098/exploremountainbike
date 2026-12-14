@@ -1,7 +1,8 @@
 import { Suspense } from 'react';
 import { ContactForm, Faq } from '@/components/Interactive';
 import { Img, Split } from '@/components/ui';
-import { SITE } from '@/lib/data';
+import { JsonLd } from '@/components/JsonLd';
+import { FAQ, SITE } from '@/lib/data';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta(
@@ -11,8 +12,19 @@ export const metadata = pageMeta(
 );
 
 export default function Contact() {
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map(([name, text]) => ({
+      '@type': 'Question',
+      name,
+      acceptedAnswer: { '@type': 'Answer', text },
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={faqLd} />
       <section className="contact">
         <div className="wrap"><div className="contact-grid">
           <div>
