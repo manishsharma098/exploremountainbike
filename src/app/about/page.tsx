@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AboutFx } from '@/components/Interactive';
+import { Crumbs } from '@/components/Crumbs';
 import { GuideCard, Img, Split } from '@/components/ui';
 import { DESTS, GUIDES, SITE } from '@/lib/data';
 import { pageMeta } from '@/lib/seo';
@@ -22,6 +23,7 @@ export default function About() {
     <AboutFx>
       <section className="about-hero">
         <div className="wrap">
+          <Crumbs items={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]} />
           <div className="top">
             <h1 className="h-xl"><Split text="We ride every | route before you | do." /></h1>
             <p className="lead rv">{SITE.brand} is a small team of planners and a long list of alpine guides. If we would not ride it ourselves, we do not sell it.</p>
@@ -79,6 +81,13 @@ export default function About() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 0 }}>
+        <div className="wrap trip-intent">
+          <h2 className="h-s">How a week is chosen</h2>
+          <p>The weeks are guided, capped at eight riders, and rated Easy, Moderate or Hard. <Link href="/blog/guided-or-self-guided-mountain-bike-tours">Guided or self-guided</Link> explains the difference. <Link href="/blog/how-to-choose-a-mountain-bike-trip">How to choose a trip</Link> and <Link href="/blog/how-to-choose-a-mountain-bike-retreat">how to choose a retreat week</Link> are the longer versions. For the Dolomites, start at <Link href="/destinations/dolomites">Dolomites cycling tours</Link>.</p>
         </div>
       </section>
     </AboutFx>

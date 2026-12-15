@@ -8,7 +8,7 @@ import Analytics, { PageViewTracker } from '@/components/Analytics';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { GA_MEASUREMENT_ID, GTM_ID } from '@/lib/analytics';
-import { SITE_NAME, SITE_URL } from '@/lib/seo';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo';
 import { SITE } from '@/lib/data';
 
 const SmoothScroll = dynamic(() => import('@/components/SmoothScroll'), { ssr: false });
@@ -32,7 +32,7 @@ const body = localFont({
   preload: false, // display font is enough for LCP; body can swap in
 });
 
-const description = 'Book mountain bike tours, gravel rides, road cycling and bikepacking holidays. Live prices, small groups, and guides who know the trails.';
+const description = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: {
@@ -66,11 +66,19 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
+      '@type': ['Organization', 'TravelAgency'],
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       email: SITE.email,
+      description,
+      areaServed: 'The Alps and the Dolomites',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: SITE.email,
+        contactType: 'customer support',
+        availableLanguage: 'English',
+      },
     },
     {
       '@type': 'WebSite',

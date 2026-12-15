@@ -18,8 +18,8 @@ baklava-next/
 │   │   ├── about/          # → /about
 │   │   ├── contact/        # → /contact
 │   │   ├── experiences/    # → /experiences
-│   │   ├── journal/        # → /journal
-│   │   │   └── [slug]/     # → /journal/some-post
+│   │   ├── blog/           # → /blog
+│   │   │   └── [slug]/     # → /blog/some-post
 │   │   ├── trips/          # → /trips
 │   │   │   └── [slug]/     # → /trips/some-trip
 │   │   └── destinations/

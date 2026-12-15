@@ -8,7 +8,8 @@ import {
   type LiveTour,
 } from '@/lib/liveTours';
 import { JsonLd } from './JsonLd';
-import { crumbList } from '@/lib/seo';
+import { Crumbs } from './Crumbs';
+import { absoluteUrl, crumbList } from '@/lib/seo';
 import { LiveTourCard, PageHero, Split } from './ui';
 
 export default function LiveTrip({ t }: { t: LiveTour }) {
@@ -20,6 +21,9 @@ export default function LiveTrip({ t }: { t: LiveTour }) {
     (x) => x.slug !== t.slug && x.city && t.city && x.city.toLowerCase() === t.city.toLowerCase(),
   );
   const more = (sameCity.length ? sameCity : LIVE_TOURS.filter((x) => x.slug !== t.slug)).slice(0, 3);
+  const italyNote = (t.country || '').toLowerCase() === 'italy';
+  const barcelonaNote = (t.city || '').toLowerCase() === 'barcelona';
+  const barcelonaEbike = barcelonaNote && /e-?bike|ebike|e-private/i.test(`${t.title} ${t.slug}`);
 
   const facts: [string, string][] = [];
   if (place) facts.push(['Location', place]);
@@ -35,6 +39,7 @@ export default function LiveTrip({ t }: { t: LiveTour }) {
     '@type': 'TouristTrip',
     name: title,
     description: [title, place, t.duration].filter(Boolean).join(' · '),
+    url: absoluteUrl(`/trips/${t.slug}`),
     image: t.image || undefined,
     touristType: 'Cycling',
     offers: t.price != null && t.bookUrl
@@ -52,6 +57,11 @@ export default function LiveTrip({ t }: { t: LiveTour }) {
       ])} />
       <PageHero src={t.image} alt={title}>
         <div className="phero-main">
+          <Crumbs items={[
+            { name: 'Home', path: '/' },
+            { name: 'Trips', path: '/trips' },
+            { name: title, path: `/trips/${t.slug}` },
+          ]} />
           {place ? <p className="small rv" style={{ marginBottom: 14, opacity: 0.9 }}>{place}</p> : null}
           <h1 className="h-xl"><Split text={title} /></h1>
           <div className="pills rv" style={{ marginTop: 22 }}>
@@ -68,7 +78,7 @@ export default function LiveTrip({ t }: { t: LiveTour }) {
       <section className="sec gallery-sec">
         <div className="wrap split trip-split">
           <div className="im rv">
-            {t.image ? <img className="cover" src={t.image} alt={title} /> : null}
+            {t.image ? <img className="cover" src={t.image} alt={title} loading="lazy" decoding="async" /> : null}
           </div>
           <div className="side rv trip-about">
             <h2 className="h-s">Tour details</h2>
@@ -100,6 +110,31 @@ export default function LiveTrip({ t }: { t: LiveTour }) {
           </div>
         </div>
       </section>
+
+      {(italyNote || barcelonaNote) && (
+        <section className="sec" style={{ paddingTop: 0 }}>
+          <div className="wrap trip-intent">
+            {italyNote && (
+              <>
+                <h2 className="h-s">This Italy ride, and the Dolomites</h2>
+                <p>This page is the operator’s listing for the place in the title. A Dolomites cycling tour is a different week and is not booked here.</p>
+                <p>
+                  <Link href="/destinations/dolomites">Dolomites cycling tours</Link>
+                  {' · '}
+                  <Link href="/blog/how-to-plan-a-mountain-bike-holiday-in-italy">How to plan a mountain bike holiday in Italy</Link>
+                </p>
+              </>
+            )}
+            {barcelonaNote && (
+              <>
+                <h2 className="h-s">{barcelonaEbike ? 'An e-bike tour in Barcelona' : 'A bike tour in Barcelona'}</h2>
+                <p>This is a Barcelona listing from the live catalogue. It is a city ride, not an alpine electric mountain bike holiday.</p>
+                <p><Link href="/trips">All cycling trips</Link></p>
+              </>
+            )}
+          </div>
+        </section>
+      )}
 
       {more.length > 0 && (
         <section className="sec">

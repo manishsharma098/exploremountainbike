@@ -1,5 +1,7 @@
 import { Suspense } from 'react';
 import { ContactForm, Faq } from '@/components/Interactive';
+import Link from 'next/link';
+import { Crumbs } from '@/components/Crumbs';
 import { Img, Split } from '@/components/ui';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQ, SITE } from '@/lib/data';
@@ -28,8 +30,9 @@ export default function Contact() {
       <section className="contact">
         <div className="wrap"><div className="contact-grid">
           <div>
+            <Crumbs items={[{ name: 'Home', path: '/' }, { name: 'Plan a ride', path: '/contact' }]} />
             <h1 className="h-l"><Split text="Tell us how | you want | to ride." /></h1>
-            <p className="lead rv">Pick a destination and tour, send a few lines, and we hold a spot for free. A planner replies within a day with dates and price.</p>
+            <p className="lead rv">Pick a destination and tour, send a few lines, and we hold a spot for free. A planner replies within a day with dates and price. If you are still choosing, read <Link href="/blog/how-to-choose-a-mountain-bike-trip">how to choose a mountain bike trip</Link>.</p>
             <Suspense fallback={null}><ContactForm /></Suspense>
           </div>
           <div className="pin-center">

@@ -3,6 +3,8 @@ export const SITE_URL = 'https://www.exploremountainbike.com';
 
 export const SITE_NAME = 'Explore Mountain Bike';
 
+export const SITE_DESCRIPTION = 'Book mountain bike tours and cycling adventures in the Alps and the Dolomites. Gravel, road and bikepacking holidays, with live prices and small guided groups.';
+
 const OG_IMAGE = {
   url: '/og.png',
   width: 1200,
@@ -56,7 +58,11 @@ export const crumbList = (items: { name: string; path: string }[]) => ({
   })),
 });
 
+/** Calendar date in local time, so a label like "December 15, 2026" does not shift a day in ISO. */
 export const publishedIso = (label: string) => {
   const d = new Date(label);
-  return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
+  if (Number.isNaN(d.getTime())) return undefined;
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${month}-${day}`;
 };

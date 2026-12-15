@@ -29,7 +29,8 @@ export default function NotFoundView() {
         <div className="btns">
           <Link className="btn btn-lime btn-sm" href="/">Back home</Link>
           <Link className="btn btn-glass btn-sm" href="/trips">Browse trips</Link>
-          <Link className="btn btn-glass btn-sm" href="/experiences">Experiences</Link>
+          <Link className="btn btn-glass btn-sm" href="/blog">Guides</Link>
+          <Link className="btn btn-glass btn-sm" href="/destinations/dolomites">Dolomites</Link>
         </div>
       </div>
     </section>

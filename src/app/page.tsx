@@ -6,10 +6,10 @@ import FlyHero from '@/components/home/FlyHero';
 import { BLOGS } from '@/data/blogs';
 import { DESTS } from '@/lib/data';
 import { DEFAULT_HERO, heroSrc828, heroSrcSet, HERO_SIZES } from '@/lib/heroStart';
-import { pageMeta } from '@/lib/seo';
+import { SITE_DESCRIPTION, pageMeta } from '@/lib/seo';
 
 const homeTitle = 'Mountain Bike Tours & Cycling Holidays | Explore Mountain Bike';
-const homeDescription = 'Book mountain bike tours, gravel rides, road cycling and bikepacking holidays. Live prices, small groups, and guides who know the trails.';
+const homeDescription = SITE_DESCRIPTION;
 
 export const metadata = {
   ...pageMeta('/', homeTitle, homeDescription),
@@ -62,7 +62,7 @@ export default function Home() {
           <div className="sec-head">
             <div>
               <h2 className="h-l"><Split text="Where we ride." /></h2>
-              <p className="lead rv">Mountain bike tours and cycling holidays in the Alps. The Dolomites week is the one people ask for first.</p>
+              <p className="lead rv">Mountain bike adventures and cycling holidays in the Alps. The Dolomites cycling tour is the week people ask for first.</p>
             </div>
           </div>
           <div className="dest-grid">
@@ -105,7 +105,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 className="h-l"><Split text="Field notes." /></h2>
-            <Link className="btn btn-line rv" href="/journal">Read the journal</Link>
+            <Link className="btn btn-line rv" href="/blog">Read the journal</Link>
           </div>
           <div className="story-grid">{BLOGS.slice(0, 3).map((p) => <StoryCard key={p.slug} p={p} excerpt />)}</div>
         </div>

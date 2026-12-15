@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
+import { Crumbs } from '@/components/Crumbs';
 import { LiveTourCard, GuideCard, PageHero, Split, StoryCard } from '@/components/ui';
-import { blogsForPlace } from '@/data/blogs';
+import { blogsForPlace, type Blog } from '@/data/blogs';
 import { DESTS, GUIDES, byId, type Dest, type Guide } from '@/lib/data';
 import { LIVE_TOURS } from '@/lib/liveTours';
 import { crumbList, pageMeta } from '@/lib/seo';
@@ -13,6 +14,9 @@ const PLACE_TERMS: Record<string, string[]> = {
 };
 
 type Params = { params: { slug: string } };
+
+const noteRank = (post: Blog, destSlug: string) =>
+  (post.places?.[0] === destSlug ? 2 : 0) + ((post.places?.length || 0) === 1 ? 1 : 0);
 
 export const generateStaticParams = () => DESTS.map((d) => ({ slug: d.slug }));
 const destFaqs = (d: Dest, guide: Guide | undefined, hasLive: boolean): [string, string][] => {
@@ -49,13 +53,19 @@ export default function Destination({ params }: Params) {
   const d = byId(DESTS, 'slug', params.slug);
   if (!d) notFound();
   const guides = GUIDES.filter((g) => g.dest === d.slug);
-  const notes = blogsForPlace(d.slug);
+  const notes = [...blogsForPlace(d.slug)].sort((a, b) => noteRank(b, d.slug) - noteRank(a, d.slug)).slice(0, 6);
   const terms = [d.name.toLowerCase(), ...(PLACE_TERMS[d.slug] || [])];
   const live = LIVE_TOURS.filter((t) => {
     const hay = `${t.city} ${t.title}`.toLowerCase();
     return terms.some((term) => hay.includes(term));
   }).slice(0, 6);
   const faqs = destFaqs(d, guides[0], live.length > 0);
+  if (d.slug === 'dolomites') {
+    faqs.unshift(
+      ['Is this a Dolomites cycling tour or a city ride?', 'This page is the Dolomites week: the Sella, June to September, a guide and a small group. The live trip list is a different catalogue. A Rome, Puglia or Barcelona listing is not this week.'],
+      ['Is the riding mountain biking?', 'Yes. Moderate mountain biking, with road cols while they are quiet and trail later in the day. It is not a downhill park and it is not a self-guided route pack.'],
+    );
+  }
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -72,6 +82,7 @@ export default function Destination({ params }: Params) {
       <JsonLd data={faqLd} />
       <PageHero k={d.img}>
         <div className="phero-copy">
+          <Crumbs items={[{ name: 'Home', path: '/' }, { name: d.name, path: `/destinations/${d.slug}` }]} />
           <span className="pill pill-sm pill-white rv">{d.country}</span>
           <h1 className="h-xl place-title"><Split text={d.h1} /></h1>
           <p className="rv" style={{ maxWidth: 420, fontSize: 16, color: 'rgba(255,255,255,.86)' }}>{d.blurb}</p>
@@ -99,6 +110,28 @@ export default function Destination({ params }: Params) {
           </div>
         </div>
       </section>
+
+      {d.slug === 'dolomites' && (
+        <section className="sec" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <h2 className="h-l"><Split text="The cycling | tour." /></h2>
+            <div className="dest-long">
+              <p>A Dolomites cycling tour on this page is a guided week in northern Italy, around the Sella. Four passes, rifugio dinners, and moderate mountain biking. Mornings often take the road cols while they are still quiet. Later the ride can move onto trail. Maya Keller is the guide named for this place. She starts early so the Sella is still empty. The season we publish is June to September.</p>
+              <h3>Mountain biking in the Italian Dolomites</h3>
+              <p>The rock is pale limestone. The circuit riders look up before they book is the Sella Ronda: Passo Sella, Passo Gardena, Passo Pordoi and Passo Campolongo. Treat that as the geography of the massif, not as a promise that a given morning follows the signs in a fixed order. The guide sets the day, and changes it when the weather changes. We do not publish a trail-by-trail file, because those lines move with the month.</p>
+              <p>There is no live catalogue departure for the Dolomites yet. Ask for a private week and we send three options. The trips list is a separate catalogue of operator rides, many of them city and e-bike tours. Do not book one of those and expect the towers.</p>
+              <h3>Read before you write</h3>
+              <ul>
+                <li><Link href="/blog/dolomites-cycling-tour-guide">Dolomites cycling tours: the complete adventure guide</Link></li>
+                <li><Link href="/blog/mountain-biking-in-the-italian-dolomites">Mountain biking in the Italian Dolomites</Link></li>
+                <li><Link href="/blog/best-time-to-cycle-the-dolomites">The best time to cycle the Dolomites</Link></li>
+                <li><Link href="/blog/before-you-mountain-bike-the-dolomites">What to know before you go</Link></li>
+                <li><Link href="/blog/why-the-dolomites-are-a-cycling-destination">Why these mountains hold cyclists</Link></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
@@ -132,7 +165,7 @@ export default function Destination({ params }: Params) {
           <div className="wrap">
             <div className="sec-head">
               <h2 className="h-l"><Split text="Notes from here." /></h2>
-              <Link className="btn btn-line rv" href="/journal">Journal</Link>
+              <Link className="btn btn-line rv" href="/blog">Journal</Link>
             </div>
             <div className="story-grid">{notes.map((p) => <StoryCard key={p.slug} p={p} excerpt />)}</div>
           </div>

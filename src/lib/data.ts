@@ -227,11 +227,11 @@ export const DESTS = [
       ['Pace', 'Hard descent days with uplift between runs'],
     ] },
   { slug: 'dolomites', name: 'Dolomites', country: 'Italy', season: 'Jun to Sep', img: 'd-dolomites', hero: 'DOLOMITES',
-    seoTitle: 'Dolomites Bike Tours',
-    seoDescription: 'Guided Dolomites bike tours around the Sella passes, June to September. Small groups. Tell us your dates and we reply with a week that is open.',
-    linkLabel: 'Dolomites bike tours',
-    h1: 'Dolomites|bike tours',
-    blurb: 'Sella, Gardena and the pale towers. Road cols in the morning, trail when the light drops.',
+    seoTitle: 'Dolomites Cycling Tours',
+    seoDescription: 'Dolomites cycling tours in northern Italy. Guided mountain biking around the Sella, June to September, in small groups. Ask and we reply with open dates.',
+    linkLabel: 'Dolomites cycling tours',
+    h1: 'Dolomites|cycling tours',
+    blurb: 'Sella, Gardena and the pale towers. A cycling tour of quiet cols and trail.',
     about: 'The Dolomites give you pale towers, four passes around the Sella and rifugio dinners that feel earned. Mornings often take the classic road cols while they are still quiet; afternoons can drop onto trail when the light softens. It sits just over the border from our Swiss bases, so it fits as a week on its own or a second chapter after the Oberland.',
     facts: [
       ['Terrain', 'Sella Ronda cols, rifugio links and high trail'],
@@ -310,7 +310,7 @@ export const guide = (id: string) => byId(GUIDES, 'id', id);
 export const LINKS: [string, string][] = [
   ['/trips', 'Trips'],
   ['/experiences', 'Experiences'],
-  ['/journal', 'Journal'],
+  ['/blog', 'Journal'],
   ['/about', 'About'],
 ];
 

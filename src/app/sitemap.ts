@@ -2,23 +2,47 @@ import type { MetadataRoute } from 'next';
 import { BLOGS } from '@/data/blogs';
 import { DESTS } from '@/lib/data';
 import { LIVE_TOURS } from '@/lib/liveTours';
-import { SITE_URL, absoluteUrl } from '@/lib/seo';
+import { SITE_URL, absoluteUrl, publishedIso } from '@/lib/seo';
+
+const PILLARS = new Set([
+  'dolomites-cycling-tour-guide',
+  'mountain-biking-in-the-italian-dolomites',
+  'best-mountain-bike-adventures-in-europe',
+  'how-to-plan-a-mountain-bike-holiday-in-italy',
+  'best-time-to-cycle-the-dolomites',
+  'how-to-choose-a-mountain-bike-retreat',
+  'guided-or-self-guided-mountain-bike-tours',
+  'beginners-guide-to-mountain-biking-holidays',
+  'how-to-choose-a-mountain-bike-trip',
+  'why-the-dolomites-are-a-cycling-destination',
+  'before-you-mountain-bike-the-dolomites',
+  'what-we-pack-for-ten-days-on-the-trail',
+]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries: { path: string; priority: number }[] = [
-    { path: '/', priority: 1 },
-    { path: '/trips', priority: 0.9 },
-    { path: '/experiences', priority: 0.8 },
-    { path: '/journal', priority: 0.7 },
-    { path: '/about', priority: 0.6 },
-    { path: '/contact', priority: 0.6 },
-    ...DESTS.map((d) => ({ path: `/destinations/${d.slug}`, priority: d.slug === 'dolomites' ? 0.9 : 0.8 })),
-    ...BLOGS.map((p) => ({ path: `/journal/${p.slug}`, priority: 0.5 })),
-    ...LIVE_TOURS.map((t) => ({ path: `/trips/${t.slug}`, priority: 0.6 })),
+  const pages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, priority: 1 },
+    { url: absoluteUrl('/trips'), priority: 0.8 },
+    { url: absoluteUrl('/experiences'), priority: 0.7 },
+    { url: absoluteUrl('/blog'), priority: 0.8 },
+    { url: absoluteUrl('/about'), priority: 0.5 },
+    { url: absoluteUrl('/contact'), priority: 0.5 },
+    ...DESTS.map((d) => ({
+      url: absoluteUrl(`/destinations/${d.slug}`),
+      priority: d.slug === 'dolomites' ? 0.9 : 0.7,
+    })),
+    ...BLOGS.map((post) => {
+      const date = publishedIso(post.updated || post.date);
+      return {
+        url: absoluteUrl(`/blog/${post.slug}`),
+        priority: PILLARS.has(post.slug) ? 0.7 : 0.4,
+        ...(date ? { lastModified: date } : {}),
+      };
+    }),
+    ...LIVE_TOURS.map((t) => ({
+      url: absoluteUrl(`/trips/${t.slug}`),
+      priority: 0.5,
+    })),
   ];
-
-  return entries.map(({ path, priority }) => ({
-    url: path === '/' ? SITE_URL : absoluteUrl(path),
-    priority,
-  }));
+  return pages;
 }

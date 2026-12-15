@@ -86,7 +86,7 @@ export const TripCard = ({ t }: { t: Trip }) => {
 export const LiveTourCard = ({ t }: { t: LiveTour }) => (
   <Link className="tcard rv" href={`/trips/${t.slug}`}>
     <div className="im">
-        {t.image ? <img className="cover" src={t.image} alt={displayTitle(t.title)} /> : <div className="ph cover" />}
+        {t.image ? <img className="cover" src={t.image} alt={displayTitle(t.title)} loading="lazy" decoding="async" /> : <div className="ph cover" />}
       <div className="pills">
         {t.duration ? <span className="pill pill-sm pill-glass">{t.duration}</span> : null}
         {t.rating != null ? <span className="pill pill-sm pill-lime">{t.rating.toFixed(1)}</span> : null}
@@ -129,7 +129,7 @@ export const DestTourCard = ({ t }: { t: Trip }) => {
 };
 
 export const StoryCard = ({ p, excerpt }: { p: Blog; excerpt?: boolean }) => (
-  <Link className="story rv" href={`/journal/${p.slug}`}>
+  <Link className="story rv" href={`/blog/${p.slug}`}>
     <div className="im"><Img k={p.img} sizes="(max-width: 809px) 100vw, 33vw" /><span className="pill pill-white">{p.cat}</span></div>
     <div className="h-s">{p.title}</div>
     {excerpt && <p>{p.excerpt}</p>}
@@ -163,7 +163,7 @@ export const Thrill = ({ n }: { n: number }) => (
 export const PageHero = ({ k, src, alt = '', children, style }: { k?: string; src?: string; alt?: string; children: ReactNode; style?: CSSProperties }) => (
   <section className="phero" style={style}>
     <div className="bg">
-      {src ? <img className="cover" src={src} alt={alt} /> : k ? <Img k={k} priority sizes="100vw" quality={68} alt={alt} /> : null}
+      {src ? <img className="cover" src={src} alt={alt} fetchPriority="high" decoding="async" /> : k ? <Img k={k} priority sizes="100vw" quality={68} alt={alt} /> : null}
     </div>
     <div className="wrap">{children}</div>
   </section>
