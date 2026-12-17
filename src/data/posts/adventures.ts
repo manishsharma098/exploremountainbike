@@ -134,7 +134,7 @@ export const planItaly: Blog = {
 export const guidedOrSelf: Blog = {
   slug: 'guided-or-self-guided-mountain-bike-tours',
   title: 'Guided or self-guided mountain bike tours',
-  seoTitle: 'Guided or Self-Guided Bike Tours',
+  seoTitle: 'Guided or Self-Guided MTB Tours',
   description: 'How to choose between a guided mountain bike week and a self-guided route. These trips are guided. The live list is a third kind of booking.',
   excerpt: 'Eight riders at most, a local guide, and the day changed when the weather moves. How that differs from a self-guided week and from a catalogue booking.',
   cat: 'Adventures',
@@ -160,6 +160,8 @@ export const guidedOrSelf: Blog = {
   body: [
     p('Guided or self-guided is the first real fork in a mountain bike tour, and it is often skipped because both are sold with the same photographs. A guided week means a person who rides that route all season is in the group and can change the day. A self-guided week means the route and the beds are arranged, and you make that call yourself. The trips on our destination pages are guided. We do not sell the self-guided version under a different name.'),
     p('There is a third booking that confuses the search “guided mountain bike tours”. The [live trip list](/trips) is operator tours. Some are guided by that operator’s staff. They are not automatically a week with one of our alpine guides. Read the page you are actually buying.'),
+    h2('A self-guided Dolomites bike tour'),
+    p('People search for a self-guided Dolomites bike tour because the Sella circuit is famous enough to ride from a GPS file. That product exists in the wider market. It is not a week we sell. Our [Dolomites bike tours](/destinations/dolomites) put a guide in the group, cap the group at eight, and start early because the passes get busy. If you want the route and the beds without that person, say so in the first message. We will not rename the guided week to catch the search.'),
     h2('What you are paying a guide to do'),
     p('The published job is specific. Guides are local, certified for the terrain of that week, and paid properly. They ride the route all season, so they know which pass is shut and where the light is. They are the first to turn the group around. That last part is the one that matters when a cloud drops onto a col you had planned to cross.'),
     p('You are also paying for the size of the group the guide can still steer. Eight riders at most, plus the guide. Many departures run with five or six. About half of guests travel alone, which only works if the group is small enough that arriving without a friend is not a problem. A convoy of thirty is a different product, even if a person with a flag is walking at the front.'),
@@ -345,10 +347,69 @@ export const chooseTrip: Blog = {
   ],
 };
 
+export const dolomitesOrAlps: Blog = {
+  slug: 'dolomites-or-the-swiss-alps',
+  title: 'Dolomites or the Swiss Alps for mountain biking',
+  seoTitle: 'Dolomites or the Swiss Alps',
+  description: 'How a Dolomites bike tour differs from Zermatt, Grindelwald and the other Swiss weeks. Seasons and difficulty from the pages we publish.',
+  excerpt: 'Pale towers and the Sella, or the Matterhorn, the Eiger and the Oberland. A straight comparison of the weeks this site actually describes.',
+  cat: 'Adventures',
+  date: 'December 17, 2026',
+  img: 'd-dolomites',
+  imageAlt: 'Pale Dolomite towers above a summer meadow',
+  places: ['dolomites', 'zermatt', 'grindelwald', 'lauterbrunnen'],
+  cluster: 'adventures',
+  faqs: [
+    {
+      q: 'Is a Switzerland mountain bike holiday the same as a Dolomites bike tour?',
+      a: 'No. The Dolomites week is in northern Italy: the Sella, moderate mountain biking, June to September. The Swiss weeks are separate pages. Zermatt is hard high singletrack. Grindelwald is gravel under the Eiger. Lauterbrunnen is forest trail.',
+    },
+    {
+      q: 'Which is easier?',
+      a: 'Of the high weeks, Grindelwald and the Dolomites are moderate. Zermatt and the Engadin are hard. Lucerne and Zurich are the easy Swiss gates, and they are road weeks, not the Dolomites.',
+    },
+    {
+      q: 'Can one trip do both?',
+      a: 'The Dolomites sit just over the border from the Swiss bases, so a week there can follow a week in the Bernese Oberland. The seasons have to overlap. Zermatt, Grindelwald and the Dolomites are published from June.',
+    },
+  ],
+  body: [
+    p('Dolomites or the Swiss Alps is a real choice, and it is not settled by calling one of them the best mountain bike holiday. This site describes both. The Dolomites week is a guided bike tour around the Sella, in Italy. The Swiss weeks are Zermatt, Grindelwald, Lauterbrunnen, Interlaken, the Engadin, Jungfrau, Lucerne, Zurich and Ticino. Each has its own page, season and difficulty. This note only uses those published facts.'),
+    p('If you already know the place, skip ahead and open it. [Dolomites bike tours](/destinations/dolomites), [Zermatt bike tours](/destinations/zermatt) and [Grindelwald bike tours](/destinations/grindelwald) are the three pages people compare most often.'),
+    h2('What the Dolomites week is'),
+    p('Northern Italy, pale limestone, four passes around the Sella, rifugio dinners. Moderate mountain biking, with road cols in the quiet morning and trail later. Maya Keller guides it and starts early so the passes are still empty. June to September. It can stand alone or follow time in the Bernese Oberland. There is no live catalogue checkout. You ask, and we send three options.'),
+    p('It is the right week when the towers are the reason you are going, and when you can climb. It is the wrong week if you wanted a first easy holiday, a downhill park, or a self-guided GPS lap. Self-guided Dolomites tours are a real product elsewhere. [We do not sell that version](/blog/guided-or-self-guided-mountain-bike-tours).'),
+    figure('t-dolomites', 'Riders on a road beneath the Dolomite towers', 'The Dolomites week is the towers and the Sella, at a moderate pace.'),
+    h2('What the Swiss weeks actually are'),
+    p('[Zermatt](/destinations/zermatt) is the hard one. Car-free village, Matterhorn, high singletrack, hut nights, June to September. Lukas Meier has ridden that loop for fourteen years. Choose it when thin air is the point. Do not choose it to find out whether you like the Alps.'),
+    p('[Grindelwald](/destinations/grindelwald) is gravel under the Eiger. Farm tracks, meadow paths, a bakery rather than a finish banner, June to September, moderate. Toni Gerber picks the track by the cloud and the drainage. This is the Swiss week that feels most like a day with room to look around. It is not downhill.'),
+    p('[Lauterbrunnen](/destinations/lauterbrunnen) is the trail week: waterfalls, forest, cliff paths, May to October, moderate. It opens earlier than Zermatt and the Dolomites. [Interlaken](/destinations/interlaken) is the base where road, gravel and trail leave from one town, May to September. [Jungfrau](/destinations/jungfrau) is lift-assisted downhill, July to September, and it is hard in a different way.'),
+    p('The easy Swiss weeks are [Lucerne](/destinations/lucerne) and [Zurich](/destinations/zurich), April to October, on the road. [Ticino](/destinations/ticino) is warmer gravel, also April to October. The [Engadin](/destinations/st-moritz) is a loaded hut-to-hut traverse, hard, June to September. None of these is a Dolomites week with a Swiss postcode.'),
+    h2('A short way to choose'),
+    ul([
+      'You want the Italian towers and a moderate bike tour: Dolomites.',
+      'You want the Matterhorn and hard singletrack: Zermatt.',
+      'You want gravel, the Eiger and an unhurried lunch: Grindelwald.',
+      'You want forest trail and a longer season: Lauterbrunnen.',
+      'You want one Swiss town and several kinds of riding: Interlaken.',
+      'You want your first alpine week: Lucerne or Zurich, not the Dolomites.',
+      'You want uplifts and downhill: Jungfrau, and only in high summer.',
+      'You want a loaded bike and hut nights: the Engadin.',
+    ]),
+    p('The [adventures guide](/blog/best-mountain-bike-adventures-in-europe) writes the same list with more of the day. The [season note](/blog/best-time-to-mountain-bike-in-the-alps) is how you check the month before you fall in love with the wrong page.'),
+    h2('Season, because the countries do not open together'),
+    p('June is the shared start for Zermatt, Grindelwald, St. Moritz and the Dolomites. Lauterbrunnen and Interlaken are published from May. The lakes open in April. Jungfrau downhill is July to September. A “Switzerland mountain bike holiday” in May can be true of Lauterbrunnen and false of Zermatt. An “Italy bike tour” in the same month is not automatically the Sella. Use the date on the page, then write.'),
+    h2('What we will not decide for you'),
+    p('We will not call the Dolomites better than Switzerland, or the reverse. The rock is different, the difficulty is printed, and the right week is the one whose day you can already describe. We also will not invent a trail ranking, a hut list, or a luxury Switzerland tour. Those are not on the pages.'),
+    p('Send the place and the dates through [Plan a ride](/contact). If you are still between Italy and a Swiss valley, name both. The reply should pick one, and say why the other one waits.'),
+  ],
+};
+
 export const ADVENTURE_POSTS: Blog[] = [
   adventuresEurope,
   planItaly,
   guidedOrSelf,
   beginners,
   chooseTrip,
+  dolomitesOrAlps,
 ];

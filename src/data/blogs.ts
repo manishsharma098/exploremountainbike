@@ -60,8 +60,9 @@ const NOTES: Blog[] = [
   {
     slug: 'best-time-to-mountain-bike-in-the-alps',
     title: 'When to mountain bike in the Alps',
-    seoTitle: 'When to Mountain Bike in the Alps',
-    description: 'Published seasons for Zermatt, the Dolomites, the Oberland, Lucerne and the other weeks. No invented weather stats.',
+    seoTitle: 'Best Time to Mountain Bike the Alps',
+    description: 'The best time to mountain bike in the Alps is the season on the page you want. Zermatt and Grindelwald from June. Lakes from April. No invented weather stats.',
+    updated: 'December 17, 2026',
     excerpt: 'Lake roads open earlier. High valleys and Jungfrau downhill open later. These are the seasons printed on each destination page.',
     cat: 'Places',
     date: 'December 8, 2026',
@@ -73,7 +74,8 @@ const NOTES: Blog[] = [
       { h: 'April to October', p: 'Lucerne, Zurich and Ticino open the published window in April and run through October. These are the easier gates: lakeside roads, warm valleys, a first alpine week rather than a high hut traverse.' },
       { h: 'May, then June', p: 'Lauterbrunnen and Interlaken are published from May. Zermatt, Grindelwald, St. Moritz and the Dolomites are published from June through September. That is when those pages say the riding is on.' },
       { h: 'July to September', p: 'Jungfrau downhill is the shortest published window, July to September. It is lift-assisted height, not a long col day, so the season is the one on that page.' },
-      { p: 'In the Bernese Oberland the weather can change in minutes, and the guide changes the day when it does. Pick the place whose season matches when you can travel, then ask. The live city tours on the trips page have their own durations. They do not inherit these alpine dates. For the Dolomites window on its own, read [the best time to cycle the Dolomites](/blog/best-time-to-cycle-the-dolomites).' },
+      { h: 'How to use the list', p: 'Match the dates you can travel to the place, then write. A May trip can be [Lauterbrunnen](/destinations/lauterbrunnen), [Interlaken](/destinations/interlaken), [Lucerne](/destinations/lucerne) or [Zurich](/destinations/zurich). It cannot be sold as [Zermatt](/destinations/zermatt), [Grindelwald](/destinations/grindelwald) or the [Dolomites](/destinations/dolomites), because those pages open in June. [Jungfrau downhill](/destinations/jungfrau) waits until July. We do not rank a single best week of the summer, and we do not borrow one valley’s season for another.' },
+      { p: 'In the Bernese Oberland the weather can change in minutes, and the guide changes the day when it does. Pick the place whose season matches when you can travel, then ask. The live city tours on the trips page have their own durations. They do not inherit these alpine dates. For the Dolomites window on its own, read [the best time to cycle the Dolomites](/blog/best-time-to-cycle-the-dolomites). If you are choosing the range, not the month, read [Dolomites or the Swiss Alps](/blog/dolomites-or-the-swiss-alps).' },
     ],
   },
   {
@@ -147,7 +149,7 @@ const NOTES: Blog[] = [
     slug: 'mountain-huts-worth-the-climb',
     title: 'Huts worth the last climb',
     seoTitle: 'Mountain Huts Worth the Last Climb',
-    description: 'Rifugio nights in the Dolomites and hut beds on Zermatt and Engadin weeks. The hut has to earn the climb.',
+    description: 'Hut-to-hut biking here means rifugio nights in the Dolomites and hut beds on Zermatt and Engadin weeks. No invented hut list.',
     excerpt: 'Hot soup, a bike cellar and the best sunrise seats in the Alps and the Dolomites.',
     cat: 'Places',
     date: 'August 24, 2026',
@@ -157,7 +159,8 @@ const NOTES: Blog[] = [
     body: [
       { p: 'The huts we keep in the plan earn the last climb: hot soup, a bike cellar, and a seat for sunrise in the Alps or the Dolomites.' },
       { h: 'Where that shows up on a week', p: 'In the Dolomites the days can finish at a rifugio after the Sella passes. Around Zermatt and the Engadin, hut nights are part of the longer riding, including a loaded traverse that uses hut beds.' },
-      { p: 'The standard is simple: the hut has to be worth the climb that gets you there, and the bike has to have somewhere to go for the night. For the Dolomites week, start from [Dolomites cycling tours](/destinations/dolomites).' },
+      { h: 'Hut to hut, as we actually run it', p: 'A search for hut-to-hut mountain biking usually wants a chain of named refuges. We do not publish that chain. On the [Dolomites bike tours](/destinations/dolomites) page, a day can finish at a rifugio after the Sella passes. On the [Engadin bikepacking](/destinations/st-moritz) week the bike is loaded and the nights are huts, including one night outside. Around [Zermatt](/destinations/zermatt) some longer riding stays up. The hut still has to earn the climb, and the bike still needs a cellar. If you need the names before you book, ask. A closed hut is worse than a name we refused to invent.' },
+      { p: 'The standard is simple: the hut has to be worth the climb that gets you there, and the bike has to have somewhere to go for the night. For the Dolomites week, start from [Dolomites bike tours](/destinations/dolomites).' },
     ],
   },
   {

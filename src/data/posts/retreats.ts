@@ -43,6 +43,7 @@ export const retreats: Blog = {
       'A traverse that changes valley every night. The [Engadin bikepacking](/destinations/st-moritz) week is a fine adventure and a poor retreat if you wanted one bed.',
       'A luxury tier we have not defined. No secret inclusions live in this article.',
     ]),
+    p('“Luxury mountain bike tours” is a neighbouring search. We do not publish a luxury tier, a hotel star rating, or a list of inclusions beyond stays, local transfers, guides, support where the route needs it, and most meals. If luxury means a bike cellar and a small group, the weeks already do that. If it means a standard we have not described, ask before you book. Do not read this page as that product.'),
     p('“Mountain bike retreats” as a search sits near “mountain bike holidays” and “mountain bike adventures”. Use retreat when the base and the pace matter. Use [adventure](/blog/best-mountain-bike-adventures-in-europe) when the route is the point. Use the [beginner’s guide](/blog/beginners-guide-to-mountain-biking-holidays) when the real issue is that the famous weeks look too big.'),
     h2('Base, loop, or one-way'),
     p('Ask where you sleep on night three. If the answer is the same inn, you have a base. Interlaken is published that way: road, gravel and trail leaving from one town, so the group can mix days without packing up. Grindelwald’s gravel loops finish back among the meadows. Lucerne is a lake you return to. Those are the retreat-shaped weeks on the site.'),

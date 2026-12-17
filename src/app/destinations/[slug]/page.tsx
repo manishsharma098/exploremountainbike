@@ -62,9 +62,17 @@ export default function Destination({ params }: Params) {
   const faqs = destFaqs(d, guides[0], live.length > 0);
   if (d.slug === 'dolomites') {
     faqs.unshift(
-      ['Is this a Dolomites cycling tour or a city ride?', 'This page is the Dolomites week: the Sella, June to September, a guide and a small group. The live trip list is a different catalogue. A Rome, Puglia or Barcelona listing is not this week.'],
-      ['Is the riding mountain biking?', 'Yes. Moderate mountain biking, with road cols while they are quiet and trail later in the day. It is not a downhill park and it is not a self-guided route pack.'],
+      ['Is this a Dolomites bike tour or a city ride?', 'This page is the Dolomites bike tour: the Sella, June to September, a guide and a small group. It is also the cycling holiday in Italy we describe. The live trip list is a different catalogue. A Rome, Puglia or Barcelona listing is not this week.'],
+      ['Is the riding mountain biking?', 'Yes. A Dolomites MTB tour here is moderate mountain biking, with road cols while they are quiet and trail later. It is not a downhill park.'],
+      ['Is there a self-guided Dolomites bike tour?', 'Not from us. These weeks are guided. A self-guided route pack is a different product, and we will not rename this week to match that search.'],
+      ['Can this be a Dolomites bike holiday?', 'Yes. A bike holiday, a bicycle tour and an Italy bike tour in the Dolomites are the same week on this page: the Sella, June to September, a guide, a small group.'],
     );
+  }
+  if (d.slug === 'zermatt' || d.slug === 'grindelwald' || d.slug === 'jungfrau' || d.slug === 'st-moritz') {
+    faqs.push([
+      `Can I hire a bike in ${d.name}?`,
+      'Bring your own, or ask us to arrange a mountain, gravel or road bike in your size before you arrive. We are not a walk-in rental shop, and we do not publish another shop’s prices. If you want an e-bike, ask and we will say whether that week can take one.',
+    ]);
   }
   const faqLd = {
     '@context': 'https://schema.org',
@@ -114,9 +122,9 @@ export default function Destination({ params }: Params) {
       {d.slug === 'dolomites' && (
         <section className="sec" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <h2 className="h-l"><Split text="The cycling | tour." /></h2>
+            <h2 className="h-l"><Split text="The bike | tour." /></h2>
             <div className="dest-long">
-              <p>A Dolomites cycling tour on this page is a guided week in northern Italy, around the Sella. Four passes, rifugio dinners, and moderate mountain biking. Mornings often take the road cols while they are still quiet. Later the ride can move onto trail. Maya Keller is the guide named for this place. She starts early so the Sella is still empty. The season we publish is June to September.</p>
+              <p>A Dolomites bike tour on this page is a guided week in northern Italy, around the Sella. The same week is a Dolomites bike holiday, a Dolomites bicycle tour, and an Italy bike tour in the Dolomites. People also say Dolomites cycling tour. Four passes, rifugio dinners, and moderate mountain biking. Mornings often take the road cols while they are still quiet. Later the ride can move onto trail. Maya Keller is the guide named for this place. She starts early so the Sella is still empty. The season we publish is June to September.</p>
               <h3>Mountain biking in the Italian Dolomites</h3>
               <p>The rock is pale limestone. The circuit riders look up before they book is the Sella Ronda: Passo Sella, Passo Gardena, Passo Pordoi and Passo Campolongo. Treat that as the geography of the massif, not as a promise that a given morning follows the signs in a fixed order. The guide sets the day, and changes it when the weather changes. We do not publish a trail-by-trail file, because those lines move with the month.</p>
               <p>There is no live catalogue departure for the Dolomites yet. Ask for a private week and we send three options. The trips list is a separate catalogue of operator rides, many of them city and e-bike tours. Do not book one of those and expect the towers.</p>
@@ -127,7 +135,33 @@ export default function Destination({ params }: Params) {
                 <li><Link href="/blog/best-time-to-cycle-the-dolomites">The best time to cycle the Dolomites</Link></li>
                 <li><Link href="/blog/before-you-mountain-bike-the-dolomites">What to know before you go</Link></li>
                 <li><Link href="/blog/why-the-dolomites-are-a-cycling-destination">Why these mountains hold cyclists</Link></li>
+                <li><Link href="/blog/dolomites-or-the-swiss-alps">Dolomites or the Swiss Alps</Link></li>
+                <li><Link href="/blog/guided-or-self-guided-mountain-bike-tours">Guided or self-guided</Link></li>
               </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {d.slug === 'zermatt' && (
+        <section className="sec" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <h2 className="h-l"><Split text="The bike | tour." /></h2>
+            <div className="dest-long">
+              <p>A Zermatt bike tour here is hard mountain biking in a car-free village, with the Matterhorn in view. Days start on quiet lanes, climb onto high singletrack, and can finish at a hut. Lukas Meier is the guide named for this place. The season we publish is June to September. We plan around weather and the snowline.</p>
+              <p>We do not publish a named-trail list, so this is not a Zermatt bike-trails directory. The lines change with snow and the day, and the guide changes the ride when the ridge says so. Bike hire can be arranged before you arrive. We are not a walk-in hire shop in the village. This is a poor first alpine week. If the Dolomites are the other place you are weighing, read <Link href="/blog/dolomites-or-the-swiss-alps">Dolomites or the Swiss Alps</Link>.</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {d.slug === 'grindelwald' && (
+        <section className="sec" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <h2 className="h-l"><Split text="The bike | tour." /></h2>
+            <div className="dest-long">
+              <p>A Grindelwald bike tour here is gravel under the Eiger, not a downhill park and not a road race. Farm tracks, meadow paths, and descents that finish at a bakery. Toni Gerber picks the track by the cloud on the face and how the gravel is draining. The season we publish is June to September. The pace is moderate, with a long lunch.</p>
+              <p>There is no live catalogue departure yet. Ask for a private week. For how this week sits next to Zermatt or the Dolomites, read <Link href="/blog/dolomites-or-the-swiss-alps">Dolomites or the Swiss Alps</Link>.</p>
             </div>
           </div>
         </section>

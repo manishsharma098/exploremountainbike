@@ -7,8 +7,8 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta(
   '/about',
-  'About Our Mountain Bike Tours',
-  'Small-group mountain bike tours and cycling holidays with local guides. Eight riders at most.',
+  'Guided Mountain Bike Tours',
+  'Guided mountain bike tours in small groups. Eight riders at most, local guides, and no self-guided week under another name.',
 );
 
 const STATS = [['10', '', 'routes, each one ridden first'], ['8', '', 'riders at most in a group'], ['24', 'h', 'to reply to every message'], ['0', '', 'coach tours or surprise detours']];

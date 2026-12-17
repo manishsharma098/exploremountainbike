@@ -3,7 +3,7 @@ export const SITE_URL = 'https://www.exploremountainbike.com';
 
 export const SITE_NAME = 'Explore Mountain Bike';
 
-export const SITE_DESCRIPTION = 'Book mountain bike tours and cycling adventures in the Alps and the Dolomites. Gravel, road and bikepacking holidays, with live prices and small guided groups.';
+export const SITE_DESCRIPTION = 'Mountain bike tours for biking in the mountains. Guided adventures in the Alps and the Dolomites, plus live prices on bookable rides.';
 
 const OG_IMAGE = {
   url: '/og.png',

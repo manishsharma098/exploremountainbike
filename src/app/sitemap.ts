@@ -17,6 +17,8 @@ const PILLARS = new Set([
   'why-the-dolomites-are-a-cycling-destination',
   'before-you-mountain-bike-the-dolomites',
   'what-we-pack-for-ten-days-on-the-trail',
+  'dolomites-or-the-swiss-alps',
+  'best-time-to-mountain-bike-in-the-alps',
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {

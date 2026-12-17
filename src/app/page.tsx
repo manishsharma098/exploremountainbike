@@ -62,7 +62,7 @@ export default function Home() {
           <div className="sec-head">
             <div>
               <h2 className="h-l"><Split text="Where we ride." /></h2>
-              <p className="lead rv">Mountain bike adventures and cycling holidays in the Alps. The Dolomites cycling tour is the week people ask for first.</p>
+              <p className="lead rv">Mountain bike adventures and cycling holidays in the Alps. The Dolomites bike tour is the week people ask for first.</p>
             </div>
           </div>
           <div className="dest-grid">
