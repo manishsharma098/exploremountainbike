@@ -155,6 +155,18 @@ export default function Destination({ params }: Params) {
         </section>
       )}
 
+      {d.slug === 'st-moritz' && (
+        <section className="sec" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <h2 className="h-l"><Split text="Cycling from | St. Moritz." /></h2>
+            <div className="dest-long">
+              <p>Cycling in St. Moritz on this page is the Engadin bikepacking week. You start in St. Moritz, then the riding is high lakes, the Bernina and hut nights with a loaded bike. Ingrid Caduff is the guide named for this place. The season we publish is June to September. It is hard riding, not an easy lake loop and not a city e-bike tour.</p>
+              <p>There is no live catalogue departure yet. Ask for a private week. Bike hire can be arranged before you arrive. We are not a walk-in rental shop. For how this week sits next to Zermatt or the Dolomites, read <Link href="/blog/dolomites-or-the-swiss-alps">Dolomites or the Swiss Alps</Link>.</p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {d.slug === 'grindelwald' && (
         <section className="sec" style={{ paddingTop: 0 }}>
           <div className="wrap">
