@@ -20,6 +20,13 @@ export const LIVE_TOURS = raw as LiveTour[];
 
 export const liveBySlug = (slug: string) => LIVE_TOURS.find((t) => t.slug === slug);
 
+/** Keep catalogue titles, and add the booking code only when two tours share a title. */
+export const liveSeoTitle = (t: LiveTour) => {
+  const title = displayTitle(t.title);
+  const clash = LIVE_TOURS.some((other) => other.slug !== t.slug && displayTitle(other.title) === title);
+  return clash && t.linkId ? `${title} (${t.linkId})` : title;
+};
+
 /** Catalogue titles often arrive in all caps. */
 export const displayTitle = (title: string) => {
   const letters = title.replace(/[^A-Za-z]/g, '');

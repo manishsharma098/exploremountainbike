@@ -1,17 +1,61 @@
+const CANONICAL_HOST = 'www.exploremountainbike.com';
+const APEX_HOST = 'exploremountainbike.com';
+
+const requestScheme = (request, url) => {
+  const forwarded = request.headers.get('x-forwarded-proto');
+  if (forwarded) return forwarded.split(',')[0].trim().toLowerCase();
+  const visitor = request.headers.get('cf-visitor');
+  if (visitor) {
+    try {
+      const scheme = JSON.parse(visitor).scheme;
+      if (scheme) return String(scheme).toLowerCase();
+    } catch {
+      // Ignore a malformed Cloudflare header and fall back to the request URL.
+    }
+  }
+  return url.protocol.replace(':', '').toLowerCase();
+};
+
+const canonicalUrl = (request) => {
+  const url = new URL(request.url);
+  const prodHost = url.hostname === CANONICAL_HOST || url.hostname === APEX_HOST;
+  let changed = false;
+
+  if (prodHost && (url.hostname !== CANONICAL_HOST || requestScheme(request, url) !== 'https')) {
+    changed = true;
+  }
+
+  if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+    url.pathname = url.pathname.replace(/\/+$/, '');
+    changed = true;
+  }
+
+  const path = url.pathname || '/';
+  if (path === '/journal' || path.startsWith('/journal/')) {
+    url.pathname = path.replace(/^\/journal/, '/blog');
+    changed = true;
+  }
+
+  if (!changed) return null;
+
+  if (prodHost) {
+    url.hostname = CANONICAL_HOST;
+    url.protocol = 'https:';
+  }
+  return url;
+};
+
 export default {
   async fetch(request, env) {
+    const redirectTo = canonicalUrl(request);
+    if (redirectTo) {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: redirectTo.toString() },
+      });
+    }
+
     const url = new URL(request.url);
-    if (url.hostname === 'exploremountainbike.com') {
-      url.hostname = 'www.exploremountainbike.com';
-      return Response.redirect(url.toString(), 301);
-    }
-
-    const path = url.pathname.replace(/\/+$/, '') || '/';
-    if (path === '/journal' || path.startsWith('/journal/')) {
-      url.pathname = path.replace(/^\/journal/, '/blog');
-      return Response.redirect(url.toString(), 301);
-    }
-
     const response = await env.ASSETS.fetch(request);
     if (!response.ok) return response;
 

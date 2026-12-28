@@ -120,7 +120,7 @@ export const TRIPS = [
 export const DESTS = [
   { slug: 'zermatt', name: 'Zermatt', country: 'Valais', season: 'Jun to Sep', img: 'd-zermatt', hero: 'ZERMATT',
     seoTitle: 'Zermatt Bike Tours',
-    seoDescription: 'Zermatt bike tours with the Matterhorn in view. Car-free mountain biking, high singletrack, June to September, small guided groups.',
+    seoDescription: 'Alpine bike tours in Zermatt with the Matterhorn in view. Car-free mountain biking, high singletrack, June to September, small guided groups.',
     linkLabel: 'Zermatt bike tours',
     h1: 'Zermatt|mountain bike|tours',
     blurb: 'Car-free village, high singletrack and the Matterhorn at the end of almost every climb.',

@@ -124,7 +124,7 @@ export default function Destination({ params }: Params) {
           <div className="wrap">
             <h2 className="h-l"><Split text="The bike | tour." /></h2>
             <div className="dest-long">
-              <p>A Dolomites bike tour on this page is a guided week in northern Italy, around the Sella. The same week is a Dolomites bike holiday, a Dolomites bicycle tour, and an Italy bike tour in the Dolomites. People also say Dolomites cycling tour. Four passes, rifugio dinners, and moderate mountain biking. Mornings often take the road cols while they are still quiet. Later the ride can move onto trail. Maya Keller is the guide named for this place. She starts early so the Sella is still empty. The season we publish is June to September.</p>
+              <p>A Dolomites bike tour on this page is a guided week in northern Italy, around the Sella. Call it a bike holiday, a bike trip, a bicycle tour or a cycling tour: it is the same week, and it is the Italy bike tour we mean when the Dolomites are the point. Four passes, rifugio dinners, and moderate mountain biking. Mornings often take the road cols while they are still quiet. Later the ride can move onto trail. Maya Keller is the guide named for this place. She starts early so the Sella is still empty. The season we publish is June to September.</p>
               <h3>Mountain biking in the Italian Dolomites</h3>
               <p>The rock is pale limestone. The circuit riders look up before they book is the Sella Ronda: Passo Sella, Passo Gardena, Passo Pordoi and Passo Campolongo. Treat that as the geography of the massif, not as a promise that a given morning follows the signs in a fixed order. The guide sets the day, and changes it when the weather changes. We do not publish a trail-by-trail file, because those lines move with the month.</p>
               <p>There is no live catalogue departure for the Dolomites yet. Ask for a private week and we send three options. The trips list is a separate catalogue of operator rides, many of them city and e-bike tours. Do not book one of those and expect the towers.</p>
@@ -136,6 +136,7 @@ export default function Destination({ params }: Params) {
                 <li><Link href="/blog/before-you-mountain-bike-the-dolomites">What to know before you go</Link></li>
                 <li><Link href="/blog/why-the-dolomites-are-a-cycling-destination">Why these mountains hold cyclists</Link></li>
                 <li><Link href="/blog/dolomites-or-the-swiss-alps">Dolomites or the Swiss Alps</Link></li>
+                <li><Link href="/blog/how-to-plan-a-mountain-bike-holiday-in-italy">How to plan a mountain bike holiday in Italy</Link></li>
                 <li><Link href="/blog/guided-or-self-guided-mountain-bike-tours">Guided or self-guided</Link></li>
               </ul>
             </div>
@@ -148,7 +149,7 @@ export default function Destination({ params }: Params) {
           <div className="wrap">
             <h2 className="h-l"><Split text="The bike | tour." /></h2>
             <div className="dest-long">
-              <p>A Zermatt bike tour here is hard mountain biking in a car-free village, with the Matterhorn in view. Days start on quiet lanes, climb onto high singletrack, and can finish at a hut. Lukas Meier is the guide named for this place. The season we publish is June to September. We plan around weather and the snowline.</p>
+              <p>A Zermatt bike tour here is an alpine bike week: hard mountain biking in a car-free village, with the Matterhorn in view. Days start on quiet lanes, climb onto high singletrack, and can finish at a hut. Lukas Meier is the guide named for this place. The season we publish is June to September. We plan around weather and the snowline.</p>
               <p>We do not publish a named-trail list, so this is not a Zermatt bike-trails directory. The lines change with snow and the day, and the guide changes the ride when the ridge says so. Bike hire can be arranged before you arrive. We are not a walk-in hire shop in the village. This is a poor first alpine week. If the Dolomites are the other place you are weighing, read <Link href="/blog/dolomites-or-the-swiss-alps">Dolomites or the Swiss Alps</Link>.</p>
             </div>
           </div>
